@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متجر شاكر 123 | Shaker 123 Store</title>
+  <script src="https://sdk.minepi.com/pi-sdk.js"></script>
+  <style>
+    :root {
+      --primary: #5a2d82;
+      --primary-dark: #431f63;
+      --accent: #f4b41a;
+      --bg: #f6f5f9;
+      --card: #ffffff;
+      --text: #1f1f24;
+      --muted: #666675;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 90px;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 22px 16px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    }
+    header h1 { margin: 0 0 6px; font-size: 24px; }
+    header p { margin: 0; font-size: 14px; opacity: 0.92; }
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(255,255,255,0.16);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 14px;
+    }
+    .section-title {
+      font-size: 18px;
+      color: var(--primary);
+      margin: 0 0 14px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .product-icon {
+      font-size: 40px;
+      background: #f2ecf8;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 16px; }
+    .card p { margin: 0 0 12px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+    .price {
+      font-weight: bold;
+      color: var(--primary);
+      font-size: 16px;
+    }
+    button.btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.btn:active { background: var(--primary-dark); }
+    .cart-box {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px;
+      margin-top: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 14px;
+    }
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: bold;
+      font-size: 16px;
+      margin-top: 12px;
+      color: var(--primary);
+    }
+    .checkout-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: bold;
+      background: var(--accent);
+      color: #1f1f24;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--primary);
+      text-align: center;
+    }
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer a { color: var(--primary); text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>متجر شاكر 123</h1>
+    <p>تسوق منتجاتك بسهولة وأمان عبر شبكة Pi Network</p>
+    <div class="badge" id="piStatus">جارٍ الاتصال ببيئة Pi Browser...</div>
+  </header>
+
+  <div class="container">
+    <h2 class="section-title">المنتجات المتوفرة</h2>
+    <div class="grid" id="productsGrid"></div>
+
+    <div class="cart-box">
+      <h2 class="section-title" style="margin-bottom:8px;">سلة المشتريات</h2>
+      <div id="cartItems"><p style="color:#777;font-size:13px;">السلة فارغة حالياً. أضف منتجاً للبدء.</p></div>
+      <div class="cart-total">
+        <span>الإجمالي:</span>
+        <span id="totalPrice">0 π</span>
+      </div>
+      <button class="checkout-btn" onclick="submitOrder()">إتمام الطلب</button>
+      <div class="status-msg" id="orderStatus"></div>
+    </div>
+
+    <footer>
+      <p>© 2026 متجر شاكر 123 - جميع الحقوق محفوظة</p>
+      <p>
+        <a href="privacy.html">سياسة الخصوصية</a> |
+        <a href="terms.html">شروط الاستخدام</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const products = [
+      { id: 1, name: "منتج تجريبي 1", desc: "وصف مختصر للمنتج الأول عالي الجودة.", price: 5, icon: "📦" },
+      { id: 2, name: "منتج تجريبي 2", desc: "وصف مختصر للمنتج الثاني المتوفر حالياً.", price: 10, icon: "🛍️" },
+      { id: 3, name: "منتج تجريبي 3", desc: "عرض خاص لرواد متجر شاكر 123.", price: 15, icon: "⭐" },
+      { id: 4, name: "منتج تجريبي 4", desc: "خدمة أو منتج مميز قابل للتخصيص.", price: 20, icon: "🎁" }
+    ];
+
+    let cart = [];
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = products.map(p => `
+        <div class="card">
+          <div>
+            <div class="product-icon">${p.icon}</div>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+          </div>
+          <div class="price-row">
+            <span class="price">${p.price} π</span>
+            <button class="btn" onclick="addToCart(${p.id})">إضافة للسلة</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      const item = products.find(p => p.id === id);
+      cart.push(item);
+      renderCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cartItems");
+      const totalEl = document.getElementById("totalPrice");
+      if (cart.length === 0) {
+        box.innerHTML = '<p style="color:#777;font-size:13px;">السلة فارغة حالياً. أضف منتجاً للبدء.</p>';
+        totalEl.textContent = "0 π";
+        return;
+      }
+      let total = 0;
+      box.innerHTML = cart.map((item, idx) => {
+        total += item.price;
+        return `
+          <div class="cart-item">
+            <span>${item.name} (${item.price} π)</span>
+            <button style="background:#eee;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;" onclick="removeFromCart(${idx})">حذف</button>
+          </div>
+        `;
+      }).join("");
+      totalEl.textContent = total + " π";
+    }
+
+    function submitOrder() {
+      const status = document.getElementById("orderStatus");
+      if (cart.length === 0) {
+        status.textContent = "يرجى إضافة منتج واحد على الأقل إلى السلة أولاً.";
+        return;
+      }
+      const total = cart.reduce((sum, i) => sum + i.price, 0);
+      status.textContent = "تم تجهيز طلبك بقيمة " + total + " π بنجاح. يمكنك تخصيص الدفع عبر Pi SDK بعد ربط الخادم.";
+    }
+
+    window.addEventListener("load", () => {
+      renderProducts();
+      const statusBadge = document.getElementById("piStatus");
+      if (window.Pi) {
+        try {
+          window.Pi.init({ version: "2.0", sandbox: true });
+          statusBadge.textContent = "متصل ببيئة Pi Browser";
+        } catch (e) {
+          statusBadge.textContent = "وضع المعاينة المباشرة";
+        }
+      } else {
+        statusBadge.textContent = "وضع المتصفح القياسي";
+      }
+    });
+  </script>
+</body>
+</html>
