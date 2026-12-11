@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجر شاكر 123 | ملابس رجالية ونسائية ومستلزمات</title>
+  <title>متجر شاكر 123 | ملابس رجالية ونسائية وداخلية ومستلزمات</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
@@ -167,7 +167,7 @@
 <body>
   <header>
     <h1>متجر شاكر 123</h1>
-    <p>ملابس رجالية • ملابس نسائية • مستلزمات يومية وأنيقة</p>
+    <p>ملابس رجالية • ملابس نسائية • ملابس داخلية • مستلزمات</p>
   </header>
 
   <main class="container">
@@ -175,6 +175,7 @@
       <button class="filter-btn active" onclick="filterProducts('الكل', this)">الكل</button>
       <button class="filter-btn" onclick="filterProducts('ملابس رجالية', this)">ملابس رجالية</button>
       <button class="filter-btn" onclick="filterProducts('ملابس نسائية', this)">ملابس نسائية</button>
+      <button class="filter-btn" onclick="filterProducts('ملابس داخلية', this)">ملابس داخلية</button>
       <button class="filter-btn" onclick="filterProducts('مستلزمات', this)">مستلزمات</button>
     </div>
 
@@ -236,6 +237,22 @@
       },
       {
         id: 5,
+        category: "ملابس داخلية",
+        icon: "👕",
+        name: "طقم ملابس داخلية قطنية رجالي",
+        desc: "قطن ناعم عالي الجودة ومريح للاستخدام اليومي.",
+        price: 10
+      },
+      {
+        id: 6,
+        category: "ملابس داخلية",
+        icon: "🎽",
+        name: "طقم ملابس داخلية نسائي مريح",
+        desc: "خامة لطيفة ومرنة تمنح راحة طوال اليوم.",
+        price: 12
+      },
+      {
+        id: 7,
         category: "مستلزمات",
         icon: "👜",
         name: "حقيبة يد عملية",
@@ -243,7 +260,7 @@
         price: 20
       },
       {
-        id: 6,
+        id: 8,
         category: "مستلزمات",
         icon: "🕶️",
         name: "نظارة شمسية وإكسسوارات",
