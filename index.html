@@ -3,210 +3,297 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجر شاكر 123 | Shaker 123 Store</title>
+  <title>متجر شاكر 123 | ملابس رجالية ونسائية ومستلزمات</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
-    :root {
-      --primary: #5a2d82;
-      --primary-dark: #431f63;
-      --accent: #f4b41a;
-      --bg: #f6f5f9;
-      --card: #ffffff;
-      --text: #1f1f24;
-      --muted: #666675;
-    }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
     body {
       margin: 0;
-      font-family: Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 90px;
+      background: #f5f3fa;
+      color: #1f1b2e;
+      line-height: 1.6;
+      padding-bottom: 30px;
     }
     header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      background: linear-gradient(135deg, #4b1d95, #6d28d9);
       color: #fff;
-      padding: 22px 16px;
+      padding: 24px 16px;
       text-align: center;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.12);
     }
-    header h1 { margin: 0 0 6px; font-size: 24px; }
-    header p { margin: 0; font-size: 14px; opacity: 0.92; }
-    .badge {
-      display: inline-block;
-      margin-top: 10px;
-      background: rgba(255,255,255,0.16);
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 12px;
-    }
+    header h1 { margin: 0 0 6px; font-size: 26px; }
+    header p { margin: 0; opacity: 0.92; font-size: 14px; }
     .container {
       max-width: 960px;
       margin: 20px auto;
       padding: 0 14px;
     }
-    .section-title {
-      font-size: 18px;
-      color: var(--primary);
-      margin: 0 0 14px;
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    .filter-btn {
+      border: 1px solid #6d28d9;
+      background: #fff;
+      color: #4b1d95;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: #5b21b6;
+      color: #fff;
     }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
     }
     .card {
-      background: var(--card);
+      background: #fff;
       border-radius: 14px;
       padding: 16px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      box-shadow: 0 4px 14px rgba(31, 27, 46, 0.06);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-    .product-icon {
-      font-size: 40px;
-      background: #f2ecf8;
-      border-radius: 10px;
-      padding: 16px;
-      text-align: center;
-      margin-bottom: 12px;
+    .badge {
+      display: inline-block;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      width: fit-content;
     }
-    .card h3 { margin: 0 0 6px; font-size: 16px; }
-    .card p { margin: 0 0 12px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+    .icon { font-size: 32px; margin-bottom: 8px; }
+    .card h3 { margin: 0 0 6px; font-size: 18px; }
+    .card p { margin: 0 0 14px; color: #524b6b; font-size: 14px; }
     .price-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: auto;
+      gap: 8px;
     }
-    .price {
-      font-weight: bold;
-      color: var(--primary);
-      font-size: 16px;
-    }
-    button.btn {
-      background: var(--primary);
+    .price { font-weight: bold; color: #4b1d95; font-size: 17px; }
+    .add-btn {
+      background: #5b21b6;
       color: #fff;
       border: none;
-      border-radius: 8px;
       padding: 9px 14px;
-      font-size: 13px;
+      border-radius: 8px;
       cursor: pointer;
+      font-weight: bold;
+      font-size: 13px;
     }
-    button.btn:active { background: var(--primary-dark); }
+    .add-btn:hover { background: #4c1d95; }
     .cart-box {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 16px;
       margin-top: 24px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      background: #fff;
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 4px 14px rgba(31, 27, 46, 0.06);
     }
+    .cart-box h2 { margin: 0 0 12px; font-size: 20px; }
     .cart-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 8px 0;
-      border-bottom: 1px solid #eee;
+      border-bottom: 1px solid #eee9f7;
       font-size: 14px;
+      gap: 8px;
     }
-    .cart-total {
+    .remove-btn {
+      background: #fee2e2;
+      color: #991b1b;
+      border: none;
+      border-radius: 6px;
+      padding: 4px 9px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .total-row {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      font-size: 18px;
       font-weight: bold;
-      font-size: 16px;
-      margin-top: 12px;
-      color: var(--primary);
     }
     .checkout-btn {
-      width: 100%;
       margin-top: 14px;
-      padding: 12px;
-      font-size: 15px;
-      font-weight: bold;
-      background: var(--accent);
-      color: #1f1f24;
+      width: 100%;
+      background: #eab308;
+      color: #1f1b2e;
       border: none;
+      padding: 12px;
       border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
       cursor: pointer;
     }
+    .checkout-btn:hover { background: #ca8a04; }
     .status-msg {
       margin-top: 10px;
-      font-size: 13px;
-      color: var(--primary);
-      text-align: center;
+      font-size: 14px;
+      color: #4b1d95;
+      font-weight: bold;
+      min-height: 20px;
     }
     footer {
       text-align: center;
-      margin-top: 30px;
-      font-size: 13px;
-      color: var(--muted);
+      padding: 24px 14px 16px;
+      color: #524b6b;
+      font-size: 14px;
     }
-    footer a { color: var(--primary); text-decoration: none; margin: 0 8px; }
+    footer a {
+      color: #4b1d95;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 0 8px;
+    }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-
   <header>
     <h1>متجر شاكر 123</h1>
-    <p>تسوق منتجاتك بسهولة وأمان عبر شبكة Pi Network</p>
-    <div class="badge" id="piStatus">جارٍ الاتصال ببيئة Pi Browser...</div>
+    <p>ملابس رجالية • ملابس نسائية • مستلزمات يومية وأنيقة</p>
   </header>
 
-  <div class="container">
-    <h2 class="section-title">المنتجات المتوفرة</h2>
-    <div class="grid" id="productsGrid"></div>
-
-    <div class="cart-box">
-      <h2 class="section-title" style="margin-bottom:8px;">سلة المشتريات</h2>
-      <div id="cartItems"><p style="color:#777;font-size:13px;">السلة فارغة حالياً. أضف منتجاً للبدء.</p></div>
-      <div class="cart-total">
-        <span>الإجمالي:</span>
-        <span id="totalPrice">0 π</span>
-      </div>
-      <button class="checkout-btn" onclick="submitOrder()">إتمام الطلب</button>
-      <div class="status-msg" id="orderStatus"></div>
+  <main class="container">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterProducts('الكل', this)">الكل</button>
+      <button class="filter-btn" onclick="filterProducts('ملابس رجالية', this)">ملابس رجالية</button>
+      <button class="filter-btn" onclick="filterProducts('ملابس نسائية', this)">ملابس نسائية</button>
+      <button class="filter-btn" onclick="filterProducts('مستلزمات', this)">مستلزمات</button>
     </div>
 
-    <footer>
-      <p>© 2026 متجر شاكر 123 - جميع الحقوق محفوظة</p>
-      <p>
-        <a href="privacy.html">سياسة الخصوصية</a> |
-        <a href="terms.html">شروط الاستخدام</a>
-      </p>
-    </footer>
-  </div>
+    <section class="grid" id="productsGrid"></section>
+
+    <section class="cart-box">
+      <h2>سلة المشتريات</h2>
+      <div id="cartItems">السلة فارغة حالياً. أضف منتجاً للبدء.</div>
+      <div class="total-row">
+        <span>الإجمالي:</span>
+        <span id="cartTotal">π 0</span>
+      </div>
+      <button class="checkout-btn" onclick="checkoutDemo()">إتمام الطلب</button>
+      <div class="status-msg" id="statusMsg"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© 2026 متجر شاكر 123 - جميع الحقوق محفوظة</div>
+    <div style="margin-top: 8px;">
+      <a href="privacy.html">سياسة الخصوصية</a> |
+      <a href="terms.html">شروط الاستخدام</a>
+    </div>
+  </footer>
 
   <script>
     const products = [
-      { id: 1, name: "منتج تجريبي 1", desc: "وصف مختصر للمنتج الأول عالي الجودة.", price: 5, icon: "📦" },
-      { id: 2, name: "منتج تجريبي 2", desc: "وصف مختصر للمنتج الثاني المتوفر حالياً.", price: 10, icon: "🛍️" },
-      { id: 3, name: "منتج تجريبي 3", desc: "عرض خاص لرواد متجر شاكر 123.", price: 15, icon: "⭐" },
-      { id: 4, name: "منتج تجريبي 4", desc: "خدمة أو منتج مميز قابل للتخصيص.", price: 20, icon: "🎁" }
+      {
+        id: 1,
+        category: "ملابس رجالية",
+        icon: "👔",
+        name: "قميص رجالي كلاسيك",
+        desc: "قماش مريح مناسب للإطلالات اليومية والرسمية.",
+        price: 15
+      },
+      {
+        id: 2,
+        category: "ملابس رجالية",
+        icon: "🧥",
+        name: "جاكيت رجالي عملي",
+        desc: "تصميم عصري خفيف ومناسب لمختلف الأوقات.",
+        price: 25
+      },
+      {
+        id: 3,
+        category: "ملابس نسائية",
+        icon: "👗",
+        name: "فستان نسائي أنيق",
+        desc: "قصة انسيابية وخامة ناعمة بمظهر راقٍ.",
+        price: 28
+      },
+      {
+        id: 4,
+        category: "ملابس نسائية",
+        icon: "👚",
+        name: "بلوزة نسائية عصرية",
+        desc: "مناسبة للتنسيق اليومي بلمسة بسيطة وأنيقة.",
+        price: 18
+      },
+      {
+        id: 5,
+        category: "مستلزمات",
+        icon: "👜",
+        name: "حقيبة يد عملية",
+        desc: "مساحة مناسبة للأغراض اليومية والسفر القصير.",
+        price: 20
+      },
+      {
+        id: 6,
+        category: "مستلزمات",
+        icon: "🕶️",
+        name: "نظارة شمسية وإكسسوارات",
+        desc: "إضافة أنيقة تكمل إطلالتك اليومية.",
+        price: 12
+      }
     ];
 
     let cart = [];
+    let currentCategory = "الكل";
+
+    function filterProducts(category, btn) {
+      currentCategory = category;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderProducts();
+    }
 
     function renderProducts() {
       const grid = document.getElementById("productsGrid");
-      grid.innerHTML = products.map(p => `
-        <div class="card">
+      const filtered = currentCategory === "الكل"
+        ? products
+        : products.filter(p => p.category === currentCategory);
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="card">
           <div>
-            <div class="product-icon">${p.icon}</div>
+            <span class="badge">${p.category}</span>
+            <div class="icon">${p.icon}</div>
             <h3>${p.name}</h3>
             <p>${p.desc}</p>
           </div>
           <div class="price-row">
-            <span class="price">${p.price} π</span>
-            <button class="btn" onclick="addToCart(${p.id})">إضافة للسلة</button>
+            <span class="price">π ${p.price}</span>
+            <button class="add-btn" onclick="addToCart(${p.id})">إضافة للسلة</button>
           </div>
-        </div>
+        </article>
       `).join("");
     }
 
     function addToCart(id) {
       const item = products.find(p => p.id === id);
-      cart.push(item);
+      if (!item) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      document.getElementById("statusMsg").textContent = "";
       renderCart();
     }
 
@@ -217,49 +304,37 @@
 
     function renderCart() {
       const box = document.getElementById("cartItems");
-      const totalEl = document.getElementById("totalPrice");
+      const totalEl = document.getElementById("cartTotal");
       if (cart.length === 0) {
-        box.innerHTML = '<p style="color:#777;font-size:13px;">السلة فارغة حالياً. أضف منتجاً للبدء.</p>';
-        totalEl.textContent = "0 π";
+        box.innerHTML = "السلة فارغة حالياً. أضف منتجاً للبدء.";
+        totalEl.textContent = "π 0";
         return;
       }
-      let total = 0;
-      box.innerHTML = cart.map((item, idx) => {
-        total += item.price;
-        return `
-          <div class="cart-item">
-            <span>${item.name} (${item.price} π)</span>
-            <button style="background:#eee;border:none;border-radius:6px;padding:4px 8px;cursor:pointer;" onclick="removeFromCart(${idx})">حذف</button>
+      box.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <span>${item.name} × ${item.qty}</span>
+          <div>
+            <strong>π ${item.price * item.qty}</strong>
+            <button class="remove-btn" onclick="removeFromCart(${idx})">حذف</button>
           </div>
-        `;
-      }).join("");
-      totalEl.textContent = total + " π";
+        </div>
+      `).join("");
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      totalEl.textContent = `π ${total}`;
     }
 
-    function submitOrder() {
-      const status = document.getElementById("orderStatus");
+    function checkoutDemo() {
+      const msg = document.getElementById("statusMsg");
       if (cart.length === 0) {
-        status.textContent = "يرجى إضافة منتج واحد على الأقل إلى السلة أولاً.";
+        msg.textContent = "أضف منتجاً واحداً على الأقل قبل إتمام الطلب.";
         return;
       }
-      const total = cart.reduce((sum, i) => sum + i.price, 0);
-      status.textContent = "تم تجهيز طلبك بقيمة " + total + " π بنجاح. يمكنك تخصيص الدفع عبر Pi SDK بعد ربط الخادم.";
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      msg.textContent = `تم تجهيز طلبك التجريبي بإجمالي π ${total} — جاهز لربط الدفع لاحقاً.`;
     }
 
-    window.addEventListener("load", () => {
-      renderProducts();
-      const statusBadge = document.getElementById("piStatus");
-      if (window.Pi) {
-        try {
-          window.Pi.init({ version: "2.0", sandbox: true });
-          statusBadge.textContent = "متصل ببيئة Pi Browser";
-        } catch (e) {
-          statusBadge.textContent = "وضع المعاينة المباشرة";
-        }
-      } else {
-        statusBadge.textContent = "وضع المتصفح القياسي";
-      }
-    });
+    renderProducts();
+    renderCart();
   </script>
 </body>
 </html>
