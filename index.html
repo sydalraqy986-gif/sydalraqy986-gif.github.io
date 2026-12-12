@@ -388,6 +388,17 @@
       font-size: 0.85rem;
     }
 
+    .payment-note {
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--text-dark);
+    }
+
     .checkout-btn {
       width: 100%;
       background: var(--primary);
@@ -469,6 +480,9 @@
       <div style="margin-top: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center;">
         <span>المجموع الكلي (GCV):</span>
         <span id="cartTotal" style="direction: ltr; color: var(--primary-dark);">0 π</span>
+      </div>
+      <div class="payment-note">
+        <strong>تنويه الدفع والتحقق:</strong> يُقبل الدفع بعملة <strong>Pi الحقيقية على شبكة Mainnet</strong> فقط، ويتم تجهيز أو تسليم الطلب بعد وصول المبلغ وتأكيده فعليًا في المحفظة.
       </div>
       <button class="checkout-btn" onclick="checkoutOrder()">تأكيد الطلب عبر واتساب</button>
     </div>
@@ -826,9 +840,10 @@
       });
 
       const message =
-        `مرحباً، أود تأكيد طلبي من متجر ركن الأناقة (الدفع بعملة Pi بسعر الإجماع GCV):\n\n` +
+        `مرحباً، أود تأكيد طلبي من متجر ركن الأناقة (الدفع بعملة Pi الحقيقية على Mainnet):\n\n` +
         lines.join("\n") +
-        `\n\nالمجموع الكلي: ${formatPi(totalPi)}`;
+        `\n\nالمجموع الكلي: ${formatPi(totalPi)}\n` +
+        `ملاحظة: سيتم إرسال تفاصيل التحويل وتأكيد وصول المبلغ في المحفظة قبل التسليم.`;
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
