@@ -32,7 +32,7 @@
     header {
       background: linear-gradient(135deg, var(--purple-main), var(--purple-dark));
       color: #fff;
-      padding: 14px 12px;
+      padding: 18px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -46,28 +46,28 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-shrink: 0;
     }
 
     .cart-circle {
       background-color: #ffffff;
       color: var(--purple-main);
-      width: 74px;
-      height: 74px;
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       font-weight: bold;
-      font-size: 0.78rem;
+      font-size: 0.92rem;
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
       flex-shrink: 0;
       transition: transform 0.2s;
       text-align: center;
-      line-height: 1.15;
+      line-height: 1.2;
     }
 
     .cart-circle:active {
@@ -75,50 +75,41 @@
     }
 
     .cart-icon {
-      font-size: 1.1rem;
+      font-size: 1.3rem;
       margin-bottom: 2px;
     }
 
-    .wa-circle {
+    .wa-badge-circle {
       background-color: #22c55e;
       color: #ffffff;
       text-decoration: none;
-      width: 88px;
-      height: 88px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
-      padding: 5px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      font-weight: 800;
+      font-size: 0.72rem;
+      line-height: 1.15;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
       flex-shrink: 0;
       text-align: center;
       transition: transform 0.2s, background-color 0.2s;
     }
 
-    .wa-circle:hover {
+    .wa-badge-circle:hover {
       background-color: #16a34a;
     }
 
-    .wa-circle:active {
+    .wa-badge-circle:active {
       transform: scale(0.95);
     }
 
-    .wa-label {
-      font-size: 0.68rem;
-      font-weight: 800;
-      line-height: 1.1;
+    .wa-badge-icon {
+      font-size: 1.15rem;
       margin-bottom: 2px;
-    }
-
-    .wa-phone {
-      font-size: 0.56rem;
-      font-weight: 700;
-      direction: ltr;
-      line-height: 1.15;
-      color: #f0fdf4;
-      letter-spacing: -0.2px;
     }
 
     .header-info {
@@ -128,20 +119,27 @@
     }
 
     .header-info h1 {
-      font-size: 1.25rem;
+      font-size: 1.65rem;
       font-weight: 800;
-      margin-bottom: 3px;
-      white-space: nowrap;
+      margin-bottom: 4px;
     }
 
     .header-info .pi-rate {
-      font-size: 0.74rem;
+      font-size: 0.88rem;
       color: #e9d5ff;
       font-weight: 600;
-      line-height: 1.25;
+      line-height: 1.3;
     }
 
-    /* رسالة ترحيبية وتأكيد الدفع */
+    .header-info .wa-number-line {
+      font-size: 0.78rem;
+      color: #bbf7d0;
+      font-weight: 700;
+      direction: ltr;
+      margin-top: 2px;
+    }
+
+    /* رسالة ترحيبية */
     .welcome-banner {
       background: #fff;
       margin: 16px;
@@ -474,6 +472,28 @@
       font-weight: bold;
       cursor: pointer;
     }
+
+    .modal-wa-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 10px;
+      background: #22c55e;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgba(34, 197, 94, 0.25);
+      transition: background-color 0.2s;
+    }
+
+    .modal-wa-btn:hover {
+      background: #16a34a;
+    }
   </style>
 </head>
 <body>
@@ -487,18 +507,20 @@
       </div>
       <a
         id="whatsapp-link"
-        class="wa-circle"
+        class="wa-badge-circle"
         href="https://wa.me/9647707831539?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B1%D9%83%D9%86%20%D8%A7%D9%84%D8%A3%D9%86%D8%A7%D9%82%D8%A9%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%B7%D9%84%D8%A8%D9%8A."
         target="_blank"
         rel="noopener noreferrer"
+        title="تواصل واتساب: 0096407707831539"
       >
-        <span class="wa-label">💬 واتساب</span>
-        <span class="wa-phone">0096407707831539</span>
+        <span class="wa-badge-icon">💬</span>
+        <span>واتساب</span>
       </a>
     </div>
     <div class="header-info">
       <h1>ركن الأناقة</h1>
       <div class="pi-rate">معتمد بسعر الإجماع: 1 π = $314,159</div>
+      <div class="wa-number-line">0096407707831539</div>
     </div>
   </header>
 
@@ -557,7 +579,16 @@
         <span>المجموع الكلي:</span>
         <span id="cart-total-price" style="direction: ltr;">0 π</span>
       </div>
-      <button class="checkout-btn" onclick="checkoutPi()">إتمام الطلب عبر Pi / واتساب</button>
+      <button class="checkout-btn" onclick="checkoutPi()">إتمام الطلب عبر Pi</button>
+      <a
+        id="modal-whatsapp-link"
+        class="modal-wa-btn"
+        href="https://wa.me/9647707831539"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>💬 تواصل واتساب (0096407707831539)</span>
+      </a>
     </div>
   </div>
 
@@ -565,7 +596,6 @@
     const WHATSAPP_NUMBER = "9647707831539";
 
     const products = [
-      /* قسم ملابس نسائية */
       {
         id: 1,
         category: "ملابس نسائية",
@@ -607,8 +637,6 @@
           { name: "رمادي فاتح", hex: "#cbd5e1" }
         ]
       },
-
-      /* قسم ملابس رجالية */
       {
         id: 4,
         category: "ملابس رجالية",
@@ -650,8 +678,6 @@
           { name: "عنابي", hex: "#7f1d1d" }
         ]
       },
-
-      /* قسم ملابس داخلية */
       {
         id: 7,
         category: "ملابس داخلية",
@@ -679,8 +705,6 @@
           { name: "أبيض", hex: "#f3f4f6" }
         ]
       },
-
-      /* قسم عطور */
       {
         id: 9,
         category: "عطور",
@@ -720,8 +744,6 @@
           { name: "كريمي", hex: "#fde68a" }
         ]
       },
-
-      /* قسم إكسسوارات */
       {
         id: 12,
         category: "إكسسوارات",
@@ -762,8 +784,6 @@
           { name: "فضي", hex: "#cbd5e1" }
         ]
       },
-
-      /* قسم هدايا */
       {
         id: 15,
         category: "هدايا",
@@ -790,8 +810,6 @@
           { name: "بنفسجي", hex: "#581c87" }
         ]
       },
-
-      /* قسم مستلزمات */
       {
         id: 17,
         category: "مستلزمات",
@@ -828,10 +846,7 @@
     let cart = [];
     let currentCategory = "الكل";
 
-    function updateWhatsAppLink() {
-      const waEl = document.getElementById("whatsapp-link");
-      if (!waEl) return;
-
+    function buildWhatsAppUrl() {
       let msg = "مرحباً ركن الأناقة ✨\n";
       if (cart.length > 0) {
         const total = cart.reduce((sum, item) => sum + item.price, 0);
@@ -844,8 +859,15 @@
         msg += "أرغب بالتواصل بخصوص منتجات المتجر.\n";
       }
       msg += "تحقيق الدفع عملة بأي المعدنه تصل للمحفضه قبل التسليم";
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
 
-      waEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    function updateWhatsAppLink() {
+      const url = buildWhatsAppUrl();
+      const waEl = document.getElementById("whatsapp-link");
+      const modalWaEl = document.getElementById("modal-whatsapp-link");
+      if (waEl) waEl.href = url;
+      if (modalWaEl) modalWaEl.href = url;
     }
 
     function renderProducts() {
@@ -950,6 +972,7 @@
     }
 
     function toggleCart() {
+      updateWhatsAppLink();
       document.getElementById("cart-modal").classList.toggle("open");
       updateCartUI();
     }
@@ -965,9 +988,7 @@
         alert("يرجى إضافة منتج واحد على الأقل إلى السلة.");
         return;
       }
-      updateWhatsAppLink();
-      const waHref = document.getElementById("whatsapp-link").href;
-      window.open(waHref, "_blank", "noopener,noreferrer");
+      alert("تم تجهيز طلبك بنجاح! يرجى إتمام عملية الدفع عبر Pi Network.");
     }
 
     renderProducts();
