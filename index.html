@@ -32,28 +32,36 @@
     header {
       background: linear-gradient(135deg, var(--purple-main), var(--purple-dark));
       color: #fff;
-      padding: 18px 16px;
+      padding: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       position: sticky;
       top: 0;
       z-index: 100;
       box-shadow: 0 4px 12px rgba(88, 28, 135, 0.25);
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
     .cart-circle {
       background-color: #ffffff;
       color: var(--purple-main);
-      width: 92px;
-      height: 92px;
+      width: 84px;
+      height: 84px;
       border-radius: 50%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       font-weight: bold;
-      font-size: 0.95rem;
+      font-size: 0.88rem;
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
       flex-shrink: 0;
@@ -67,28 +75,63 @@
     }
 
     .cart-icon {
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       margin-bottom: 2px;
+    }
+
+    .wa-btn {
+      background-color: #22c55e;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 12px;
+      border-radius: 16px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.25;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+      transition: transform 0.2s, background-color 0.2s;
+      text-align: center;
+    }
+
+    .wa-btn:hover {
+      background-color: #16a34a;
+    }
+
+    .wa-btn:active {
+      transform: scale(0.96);
+    }
+
+    .wa-phone {
+      font-size: 0.72rem;
+      font-weight: 600;
+      direction: ltr;
+      margin-top: 2px;
+      color: #dcfce7;
     }
 
     .header-info {
       text-align: left;
-      padding-right: 12px;
+      flex: 1;
+      min-width: 0;
     }
 
     .header-info h1 {
-      font-size: 1.75rem;
+      font-size: 1.55rem;
       font-weight: 800;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .header-info .pi-rate {
-      font-size: 0.9rem;
+      font-size: 0.84rem;
       color: #e9d5ff;
       font-weight: 600;
     }
 
-    /* رسالة ترحيبية */
+    /* رسالة ترحيبية وتأكيد الدفع */
     .welcome-banner {
       background: #fff;
       margin: 16px;
@@ -107,6 +150,18 @@
     .welcome-banner p {
       font-size: 0.92rem;
       color: var(--text-muted);
+    }
+
+    .payment-notice {
+      margin-top: 12px;
+      background-color: var(--purple-light);
+      color: var(--purple-main);
+      border: 1px solid #d8b4fe;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      text-align: center;
     }
 
     /* شريط الأقسام */
@@ -139,6 +194,28 @@
       background: var(--purple-main);
       color: #fff;
       border-color: var(--purple-main);
+    }
+
+    /* عنوان القسم الحالي */
+    .section-heading {
+      max-width: 1100px;
+      margin: 0 auto 12px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-heading h2 {
+      font-size: 1.15rem;
+      color: var(--purple-main);
+      font-weight: 800;
+    }
+
+    .section-heading span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
     }
 
     /* شبكة المنتجات */
@@ -280,6 +357,12 @@
       font-size: 0.88rem;
     }
 
+    footer .footer-payment {
+      margin-bottom: 8px;
+      color: var(--purple-main);
+      font-weight: 700;
+    }
+
     footer a {
       color: var(--purple-main);
       text-decoration: none;
@@ -349,8 +432,20 @@
       cursor: pointer;
     }
 
+    .modal-payment-note {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: #faf5ff;
+      border: 1px solid #e9d5ff;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--purple-main);
+      text-align: center;
+    }
+
     .cart-total {
-      margin-top: 16px;
+      margin-top: 14px;
       font-size: 1.15rem;
       font-weight: 800;
       display: flex;
@@ -375,9 +470,21 @@
 
   <!-- الهيدر -->
   <header>
-    <div class="cart-circle" onclick="toggleCart()">
-      <span class="cart-icon">🛒</span>
-      <span>السلة ( <span id="cart-count">0</span> )</span>
+    <div class="header-actions">
+      <div class="cart-circle" onclick="toggleCart()">
+        <span class="cart-icon">🛒</span>
+        <span>السلة ( <span id="cart-count">0</span> )</span>
+      </div>
+      <a
+        id="whatsapp-link"
+        class="wa-btn"
+        href="https://wa.me/9647707831539?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D8%B1%D9%83%D9%86%20%D8%A7%D9%84%D8%A3%D9%86%D8%A7%D9%82%D8%A9%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D8%A8%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%B7%D9%84%D8%A8%D9%8A."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>💬 واتساب</span>
+        <span class="wa-phone">0096407707831539</span>
+      </a>
     </div>
     <div class="header-info">
       <h1>ركن الأناقة</h1>
@@ -385,10 +492,13 @@
     </div>
   </header>
 
-  <!-- رسالة ترحيبية -->
+  <!-- رسالة ترحيبية وتنبيه الدفع -->
   <div class="welcome-banner">
     <h2>أهلاً بك في ركن الأناقة ✨</h2>
     <p>تسوق أحدث تشكيلات الملابس النسائية والرجالية، الملابس الداخلية، العطور الفاخرة، الإكسسوارات، والهدايا بكل سهولة عبر عملة Pi.</p>
+    <div class="payment-notice">
+      تحقيق الدفع عملة بأي المعدنه تصل للمحفضه قبل التسليم
+    </div>
   </div>
 
   <!-- أزرار التصنيفات -->
@@ -403,11 +513,18 @@
     <button class="cat-btn" onclick="filterCategory('مستلزمات', this)">مستلزمات</button>
   </div>
 
+  <!-- عنوان القسم النشط -->
+  <div class="section-heading">
+    <h2 id="active-section-title">جميع المنتجات</h2>
+    <span id="active-section-count"></span>
+  </div>
+
   <!-- قائمة المنتجات -->
   <div class="products-grid" id="products-grid"></div>
 
   <!-- التذييل -->
   <footer>
+    <p class="footer-payment">تحقيق الدفع عملة بأي المعدنه تصل للمحفضه قبل التسليم</p>
     <p>جميع الحقوق محفوظة لمتجر ركن الأناقة &copy; 2026</p>
     <div style="margin-top: 6px;">
       <a href="privacy.html">سياسة الخصوصية</a> |
@@ -423,16 +540,22 @@
         <button class="close-btn" onclick="toggleCart()">✕</button>
       </div>
       <div id="cart-items"></div>
+      <div class="modal-payment-note">
+        تحقيق الدفع عملة بأي المعدنه تصل للمحفضه قبل التسليم
+      </div>
       <div class="cart-total">
         <span>المجموع الكلي:</span>
         <span id="cart-total-price" style="direction: ltr;">0 π</span>
       </div>
-      <button class="checkout-btn" onclick="checkoutPi()">إتمام الطلب عبر Pi</button>
+      <button class="checkout-btn" onclick="checkoutPi()">إتمام الطلب عبر Pi / واتساب</button>
     </div>
   </div>
 
   <script>
+    const WHATSAPP_NUMBER = "9647707831539";
+
     const products = [
+      /* قسم ملابس نسائية */
       {
         id: 1,
         category: "ملابس نسائية",
@@ -449,6 +572,35 @@
       },
       {
         id: 2,
+        category: "ملابس نسائية",
+        badge: "جديد",
+        icon: "👚",
+        title: "بلوزة نسائية حريرية ناعمة",
+        desc: "قصة أنيقة وخفيفة تناسب العمل والسهرات الخفيفة مع تفاصيل ناعمة على الأكمام.",
+        price: 14,
+        colors: [
+          { name: "وردي هادئ", hex: "#fbcfe8" },
+          { name: "أبيض لؤلؤي", hex: "#f8fafc" },
+          { name: "بنفسجي فاتح", hex: "#e9d5ff" }
+        ]
+      },
+      {
+        id: 3,
+        category: "ملابس نسائية",
+        badge: "مختار",
+        icon: "🧥",
+        title: "بليزر نسائي عصري",
+        desc: "تصميم مرتب يمنح مظهراً رسمياً أنيقاً وسهل التنسيق مع مختلف الإطلالات.",
+        price: 22,
+        colors: [
+          { name: "أسود أنيق", hex: "#111827" },
+          { name: "رمادي فاتح", hex: "#cbd5e1" }
+        ]
+      },
+
+      /* قسم ملابس رجالية */
+      {
+        id: 4,
         category: "ملابس رجالية",
         badge: "جديد",
         icon: "🧥",
@@ -462,7 +614,36 @@
         ]
       },
       {
-        id: 3,
+        id: 5,
+        category: "ملابس رجالية",
+        badge: "عملي",
+        icon: "👔",
+        title: "قميص رجالي قطني رسمي",
+        desc: "قصة مريحة وقماش ناعم لا يتجعد بسهولة ومناسب للإطلالات اليومية والرسمية.",
+        price: 13,
+        colors: [
+          { name: "أزرق سماوي", hex: "#7dd3fc" },
+          { name: "أبيض ناصع", hex: "#f1f5f9" },
+          { name: "كحلي", hex: "#1e3a8a" }
+        ]
+      },
+      {
+        id: 6,
+        category: "ملابس رجالية",
+        badge: "الأكثر طلباً",
+        icon: "👕",
+        title: "هودي رجالي شتوي مريح",
+        desc: "بطانة داخلية دافئة وقبعة عملية مثالية لأيام البرد والطلعات المريحة.",
+        price: 16,
+        colors: [
+          { name: "رمادي داكن", hex: "#374151" },
+          { name: "عنابي", hex: "#7f1d1d" }
+        ]
+      },
+
+      /* قسم ملابس داخلية */
+      {
+        id: 7,
         category: "ملابس داخلية",
         badge: "قطن 100%",
         icon: "🧶",
@@ -476,7 +657,22 @@
         ]
       },
       {
-        id: 4,
+        id: 8,
+        category: "ملابس داخلية",
+        badge: "ناعم",
+        icon: "🧦",
+        title: "مجموعة جوارب قطنية مريحة",
+        desc: "مرونة عالية وحافة مريحة لا تسبب ضغطاً أثناء المشي أو الحركة اليومية.",
+        price: 5,
+        colors: [
+          { name: "أسود", hex: "#1f2937" },
+          { name: "أبيض", hex: "#f3f4f6" }
+        ]
+      },
+
+      /* قسم عطور */
+      {
+        id: 9,
         category: "عطور",
         badge: "فواح",
         icon: "✨",
@@ -489,7 +685,35 @@
         ]
       },
       {
-        id: 5,
+        id: 10,
+        category: "عطور",
+        badge: "منعش",
+        icon: "🌸",
+        title: "عطر زهور البنفسج والياسمين",
+        desc: "رائحة زهرية ناعمة ومنعشة تمنح إحساساً بالحيوية والأناقة طوال اليوم.",
+        price: 14,
+        colors: [
+          { name: "بنفسجي", hex: "#7e22ce" },
+          { name: "وردي", hex: "#ec4899" }
+        ]
+      },
+      {
+        id: 11,
+        category: "عطور",
+        badge: "ثبات عالي",
+        icon: "🪵",
+        title: "عطر خشب الصندل والفانيليا",
+        desc: "تركيبة متوازنة تجمع بين دفء الأخشاب ولمسة فانيليا ناعمة جذابة.",
+        price: 17,
+        colors: [
+          { name: "بني دافئ", hex: "#78350f" },
+          { name: "كريمي", hex: "#fde68a" }
+        ]
+      },
+
+      /* قسم إكسسوارات */
+      {
+        id: 12,
         category: "إكسسوارات",
         badge: "مميز",
         icon: "⌚",
@@ -503,7 +727,35 @@
         ]
       },
       {
-        id: 6,
+        id: 13,
+        category: "إكسسوارات",
+        badge: "أنيق",
+        icon: "🕶️",
+        title: "نظارة شمسية عصرية",
+        desc: "عدسات مريحة للعين مع إطار خفيف وعصري يناسب مختلف أشكال الوجه.",
+        price: 9,
+        colors: [
+          { name: "أسود", hex: "#09090b" },
+          { name: "بني شفاف", hex: "#92400e" }
+        ]
+      },
+      {
+        id: 14,
+        category: "إكسسوارات",
+        badge: "جديد",
+        icon: "💍",
+        title: "طقم أساور وخواتم أنيقة",
+        desc: "تصميم ناعم يضيف لمسة فخامة بسيطة لإطلالتك اليومية أو في المناسبات.",
+        price: 11,
+        colors: [
+          { name: "ذهبي", hex: "#f59e0b" },
+          { name: "فضي", hex: "#cbd5e1" }
+        ]
+      },
+
+      /* قسم هدايا */
+      {
+        id: 15,
         category: "هدايا",
         badge: "تغليف مجاني",
         icon: "🎁",
@@ -516,7 +768,22 @@
         ]
       },
       {
-        id: 7,
+        id: 16,
+        category: "هدايا",
+        badge: "خاص",
+        icon: "🎀",
+        title: "باقة إهداء فاخرة للمناسبات",
+        desc: "تشكيلة مختارة بعناية ومغلفة بشريط أنيق لتقديمها كهدية مميزة.",
+        price: 22,
+        colors: [
+          { name: "أحمر مخملي", hex: "#991b1b" },
+          { name: "بنفسجي", hex: "#581c87" }
+        ]
+      },
+
+      /* قسم مستلزمات */
+      {
+        id: 17,
         category: "مستلزمات",
         badge: "عملي",
         icon: "👜",
@@ -526,6 +793,19 @@
         colors: [
           { name: "بيج", hex: "#d6c5a9" },
           { name: "كحلي", hex: "#1e3a8a" }
+        ]
+      },
+      {
+        id: 18,
+        category: "مستلزمات",
+        badge: "يومي",
+        icon: "🧴",
+        title: "مجموعة عناية شخصية يومية",
+        desc: "مستلزمات عملية ومرتبة للعناية اليومية في المنزل أو أثناء التنقل.",
+        price: 12,
+        colors: [
+          { name: "أبيض", hex: "#f1f5f9" },
+          { name: "بنفسجي فاتح", hex: "#ddd6fe" }
         ]
       }
     ];
@@ -538,11 +818,37 @@
     let cart = [];
     let currentCategory = "الكل";
 
+    function updateWhatsAppLink() {
+      const waEl = document.getElementById("whatsapp-link");
+      if (!waEl) return;
+
+      let msg = "مرحباً ركن الأناقة ✨\n";
+      if (cart.length > 0) {
+        const total = cart.reduce((sum, item) => sum + item.price, 0);
+        msg += "طلبي من السلة:\n";
+        cart.forEach((item, index) => {
+          msg += `${index + 1}. ${item.title} - اللون: ${item.chosenColor} (${item.price} π)\n`;
+        });
+        msg += `المجموع: ${total} π\n`;
+      } else {
+        msg += "أرغب بالتواصل بخصوص منتجات المتجر.\n";
+      }
+      msg += "تحقيق الدفع عملة بأي المعدنه تصل للمحفضه قبل التسليم";
+
+      waEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
     function renderProducts() {
       const grid = document.getElementById("products-grid");
+      const titleEl = document.getElementById("active-section-title");
+      const countEl = document.getElementById("active-section-count");
+
       const filtered = currentCategory === "الكل"
         ? products
         : products.filter(p => p.category === currentCategory);
+
+      titleEl.textContent = currentCategory === "الكل" ? "جميع المنتجات" : `قسم ${currentCategory}`;
+      countEl.textContent = `${filtered.length} منتج`;
 
       grid.innerHTML = filtered.map(product => {
         const currentColor = selectedColors[product.id];
@@ -589,6 +895,7 @@
       document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
       renderProducts();
+      document.querySelector(".section-heading").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     function addToCart(productId) {
@@ -610,6 +917,7 @@
       if (cart.length === 0) {
         itemsContainer.innerHTML = '<p style="text-align:center; color:#6b7280; padding:20px 0;">السلة فارغة حالياً</p>';
         document.getElementById("cart-total-price").textContent = "0 π";
+        updateWhatsAppLink();
         return;
       }
 
@@ -628,6 +936,7 @@
       }).join("");
 
       document.getElementById("cart-total-price").textContent = `${total} π`;
+      updateWhatsAppLink();
     }
 
     function toggleCart() {
@@ -646,13 +955,13 @@
         alert("يرجى إضافة منتج واحد على الأقل إلى السلة.");
         return;
       }
-      alert("تم تجهيز طلبك بنجاح! يرجى إتمام عملية الدفع عبر Pi Network.");
-      cart = [];
-      updateCartUI();
-      toggleCart();
+      updateWhatsAppLink();
+      const waHref = document.getElementById("whatsapp-link").href;
+      window.open(waHref, "_blank", "noopener,noreferrer");
     }
 
     renderProducts();
+    updateWhatsAppLink();
   </script>
 </body>
 </html>
