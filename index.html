@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجر الأناقة | ملابس، عطور ومستلزمات</title>
+  <title>متجر الأناقة | الدفع بعملة Pi بسعر الإجماع</title>
   <style>
     :root {
       --primary: #5b21b6;
       --primary-dark: #4c1d95;
       --primary-light: #ede9fe;
       --primary-soft: #f5f3ff;
+      --gold-accent: #f59e0b;
       --text-dark: #1f2937;
       --text-muted: #6b7280;
       --bg-page: #faf8ff;
@@ -34,7 +35,7 @@
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: var(--white);
-      padding: 16px 20px;
+      padding: 14px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -44,9 +45,21 @@
       box-shadow: 0 2px 10px rgba(91, 33, 182, 0.2);
     }
 
+    .brand-area {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
     header h1 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
+    }
+
+    .gcv-tag {
+      font-size: 0.75rem;
+      color: #fde68a;
+      font-weight: 600;
     }
 
     .cart-btn {
@@ -67,6 +80,19 @@
       max-width: 1100px;
       margin: 0 auto;
       padding: 16px;
+    }
+
+    /* شريط تنويه سعر الإجماع */
+    .gcv-banner {
+      background: linear-gradient(90deg, #4c1d95, #6d28d9);
+      color: var(--white);
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      border: 1px solid #8b5cf6;
     }
 
     /* بطاقة الترحيب التفاعلية */
@@ -277,12 +303,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .price {
       font-weight: 800;
       color: var(--primary-dark);
-      font-size: 1.05rem;
+      font-size: 0.92rem;
       direction: ltr;
     }
 
@@ -290,11 +317,12 @@
       background: var(--primary);
       color: var(--white);
       border: none;
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 12px;
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
+      white-space: nowrap;
     }
 
     .add-btn:hover {
@@ -378,13 +406,21 @@
 <body>
 
   <header>
-    <h1>ركن الأناقة</h1>
+    <div class="brand-area">
+      <h1>ركن الأناقة</h1>
+      <span class="gcv-tag">معتمد بسعر الإجماع: 1 π = $314,159</span>
+    </div>
     <button class="cart-btn" onclick="toggleCart()">
       🛒 السلة (<span id="cartCount">0</span>)
     </button>
   </header>
 
   <div class="container">
+    <!-- تنويه سعر الإجماع -->
+    <div class="gcv-banner">
+      ✨ جميع الأسعار في المتجر مسعّرة بعملة الباي نتوورك (π) وفق سعر الإجماع العالمي (GCV)
+    </div>
+
     <!-- بطاقة الترحيب -->
     <div class="welcome-card">
       <p class="welcome-text" id="welcomeText">
@@ -427,13 +463,13 @@
   <div class="modal" id="cartModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>سلة المشتريات</h3>
+        <h3>سلة المشتريات (سعر الإجماع)</h3>
         <button class="close-btn" onclick="toggleCart()">&times;</button>
       </div>
       <div id="cartItems"></div>
-      <div style="margin-top: 12px; font-weight: 700; display: flex; justify-content: space-between;">
-        <span>المجموع التقديري:</span>
-        <span id="cartTotal" style="direction: ltr;">0 π (Pi)</span>
+      <div style="margin-top: 12px; font-weight: 700; display: flex; justify-content: space-between; align-items: center;">
+        <span>المجموع الكلي (GCV):</span>
+        <span id="cartTotal" style="direction: ltr; color: var(--primary-dark);">0 π</span>
       </div>
       <button class="checkout-btn" onclick="checkoutOrder()">تأكيد الطلب عبر واتساب</button>
     </div>
@@ -441,11 +477,12 @@
 
   <script>
     const WHATSAPP_NUMBER = "9647752963780";
+    const GCV_RATE = 314159; // سعر الإجماع العالمي للباي الواحد بالدولار
 
     const welcomeMessages = [
       "يسعدنا حضورك! أي ركن من أركان الأناقة يستهويك اليوم: الملابس النسائية أم الرجالية أم العطور والمكياج والإكسسوارات والمستلزمات؟",
       "أهلاً بك في تشكيلتنا الجديدة! هل تبحث عن إطلالة شتوية بألوان دافئة أم هدية فاخرة لمن تحب؟",
-      "أناقتك تبدأ من هنا! تصفح أحدث ألوان الملابس، العطور الفاخرة، والبكجات الجاهزة."
+      "أناقتك تبدأ من هنا! تسوّق بعملة الباي نتوورك بسعر الإجماع العالمي."
     ];
     let welcomeIdx = 0;
 
@@ -454,11 +491,17 @@
       document.getElementById("welcomeText").textContent = welcomeMessages[welcomeIdx];
     }
 
-    // دالة تنسيق السعر بعملة Pi Network
-    function formatPi(amount) {
-      return `${Number(amount.toFixed(2))} π (Pi)`;
+    // تحويل القيمة الدولارية التقديرية للمنتج إلى عملة Pi بسعر الإجماع
+    function usdToGcvPi(usdValue) {
+      return usdValue / GCV_RATE;
     }
 
+    function formatGcvPi(piAmount) {
+      if (piAmount === 0) return "0 π";
+      return `${piAmount.toFixed(6)} π`;
+    }
+
+    // المنتجات مسعرة بـ Pi وفق معادلة سعر الإجماع (usdValue = القيمة المعادلة)
     const products = [
       // ملابس نسائية
       {
@@ -467,7 +510,7 @@
         category: "ملابس نسائية",
         badge: "وصل حديثاً",
         icon: "🧥",
-        price: 12,
+        pricePi: usdToGcvPi(28),
         desc: "قصة مريحة وخامة دافئة ناعمة مناسبة للطلعات اليومية.",
         colorGroups: ["أساسية", "دافئة"],
         colors: [
@@ -482,7 +525,7 @@
         category: "ملابس نسائية",
         badge: "الأكثر طلباً",
         icon: "👗",
-        price: 15,
+        pricePi: usdToGcvPi(35),
         desc: "تصميم راقٍ يمنح إطلالة شتوية فخمة وسهلة التنسيق.",
         colorGroups: ["أساسية", "دافئة"],
         colors: [
@@ -497,7 +540,7 @@
         category: "ملابس نسائية",
         badge: "ألوان مميزة",
         icon: "👚",
-        price: 7.5,
+        pricePi: usdToGcvPi(18),
         desc: "ملمس ناعم ومثالي للارتداء بمفرده أو تحت المعاطف.",
         colorGroups: ["أساسية", "مميزة"],
         colors: [
@@ -512,7 +555,7 @@
         category: "ملابس نسائية",
         badge: "أساسي",
         icon: "👖",
-        price: 8.5,
+        pricePi: usdToGcvPi(20),
         desc: "يناسب جميع القمصان والبلوفرات لإطلالة أنيقة ومريحة.",
         colorGroups: ["أساسية", "دافئة"],
         colors: [
@@ -529,7 +572,7 @@
         category: "ملابس رجالية",
         badge: "الأكثر مبيعاً",
         icon: "🧥",
-        price: 14,
+        pricePi: usdToGcvPi(32),
         desc: "تدفئة ممتازة وتصميم عملي يناسب الأجواء الباردة.",
         colorGroups: ["أساسية", "دافئة"],
         colors: [
@@ -544,7 +587,7 @@
         category: "ملابس رجالية",
         badge: "يومي",
         icon: "👕",
-        price: 8,
+        pricePi: usdToGcvPi(19),
         desc: "قطن مبطن ناعم بقصة عصرية مريحة للشباب.",
         colorGroups: ["أساسية", "دافئة"],
         colors: [
@@ -559,7 +602,7 @@
         category: "ملابس رجالية",
         badge: "جديد",
         icon: "👔",
-        price: 7.5,
+        pricePi: usdToGcvPi(18),
         desc: "مناسب للخرجات اليومية والمناسبات البسيطة.",
         colorGroups: ["أساسية", "دافئة", "مميزة"],
         colors: [
@@ -574,7 +617,7 @@
         category: "ملابس رجالية",
         badge: "أساسي",
         icon: "👖",
-        price: 9,
+        pricePi: usdToGcvPi(21),
         desc: "خامة متينة وتفصيل مريح يتناسق مع الجاكيتات والهودي.",
         colorGroups: ["أساسية", "دافئة"],
         colors: [
@@ -591,7 +634,7 @@
         category: "عطور",
         badge: "عملي",
         icon: "🧴",
-        price: 5,
+        pricePi: usdToGcvPi(12),
         desc: "ثبات عالٍ وحجم مثالي للحقيبة والسيارة.",
         colors: [{ name: "نسائي زهري", hex: "#c084fc" }, { name: "رجالي خشبي", hex: "#4c1d95" }]
       },
@@ -601,7 +644,7 @@
         category: "مكياج",
         badge: "مكمّل",
         icon: "💄",
-        price: 4.5,
+        pricePi: usdToGcvPi(11),
         desc: "فرش ناعمة عالية الجودة لدمج مثالي مع حقيبة منظمة.",
         colors: [{ name: "بنفسجي لؤلؤي", hex: "#8b5cf6" }, { name: "وردي ناعم", hex: "#f472b6" }]
       },
@@ -611,7 +654,7 @@
         category: "إكسسوارات",
         badge: "شتوي",
         icon: "🧣",
-        price: 4,
+        pricePi: usdToGcvPi(9),
         desc: "ملمس كشميري ناعم يكمل أناقة المعاطف والجاكيتات.",
         colors: [
           { name: "بيج", hex: "#e5d3b3" },
@@ -625,7 +668,7 @@
         category: "ملابس داخلية",
         badge: "توفير",
         icon: "🧦",
-        price: 2.5,
+        pricePi: usdToGcvPi(6),
         desc: "تشكيلة ألوان يومية مريحة ودافئة للرجال والنساء.",
         colors: [{ name: "ألوان أساسية مشكلة", hex: "#374151" }, { name: "ألوان ترابية دافئة", hex: "#a88b73" }]
       },
@@ -635,7 +678,7 @@
         category: "مستلزمات",
         badge: "تنظيم",
         icon: "💼",
-        price: 5.5,
+        pricePi: usdToGcvPi(13),
         desc: "حافظة مبطنة لحماية الخواتم والساعات أثناء السفر وفي المنزل.",
         colors: [{ name: "موف ملكي", hex: "#7c3aed" }, { name: "أبيض عاجي", hex: "#f8fafc" }]
       },
@@ -645,7 +688,7 @@
         category: "بكجات وهدايا",
         badge: "هدية جاهزة",
         icon: "🎁",
-        price: 10,
+        pricePi: usdToGcvPi(24),
         desc: "تغليف فاخر جاهز للإهداء الفوري في جميع المناسبات.",
         colors: [{ name: "تغليف بنفسجي فاخر", hex: "#5b21b6" }, { name: "تغليف ذهبي وبيج", hex: "#d6c3a5" }]
       }
@@ -729,7 +772,7 @@
               </div>
             </div>
             <div class="product-footer">
-              <span class="price">${formatPi(p.price)}</span>
+              <span class="price">${formatGcvPi(p.pricePi)}</span>
               <button class="add-btn" onclick="addToCart(${p.id})">+ أضف للسلة</button>
             </div>
           </div>
@@ -752,18 +795,18 @@
     function updateCartUI() {
       document.getElementById("cartCount").textContent = cart.length;
       const itemsContainer = document.getElementById("cartItems");
-      let total = 0;
+      let totalPi = 0;
 
       if (cart.length === 0) {
         itemsContainer.innerHTML = `<p style="color:#6b7280; text-align:center; padding:16px 0;">السلة فارغة حالياً</p>`;
       } else {
         itemsContainer.innerHTML = cart.map((item, idx) => {
-          total += item.price;
+          totalPi += item.pricePi;
           return `
             <div class="cart-item">
               <div>
                 <strong>${item.title}</strong><br/>
-                <small style="color:#6b7280;">اللون: ${item.chosenColor} — ${formatPi(item.price)}</small>
+                <small style="color:#6b7280;">اللون: ${item.chosenColor} — <span dir="ltr">${formatGcvPi(item.pricePi)}</span></small>
               </div>
               <button class="remove-item" onclick="removeFromCart(${idx})">حذف</button>
             </div>
@@ -771,7 +814,7 @@
         }).join("");
       }
 
-      document.getElementById("cartTotal").textContent = formatPi(total);
+      document.getElementById("cartTotal").textContent = formatGcvPi(totalPi);
     }
 
     function toggleCart() {
@@ -784,16 +827,16 @@
         return;
       }
 
-      let total = 0;
+      let totalPi = 0;
       const lines = cart.map((item, i) => {
-        total += item.price;
-        return `${i + 1}. ${item.title} — اللون: ${item.chosenColor} (${formatPi(item.price)})`;
+        totalPi += item.pricePi;
+        return `${i + 1}. ${item.title} — اللون: ${item.chosenColor} (${formatGcvPi(item.pricePi)})`;
       });
 
       const message =
-        `مرحباً، أود تأكيد طلبي من متجر ركن الأناقة (الدفع بالباي نتوورك):\n\n` +
+        `مرحباً، أود تأكيد طلبي من متجر ركن الأناقة (الدفع بعملة Pi بسعر الإجماع GCV):\n\n` +
         lines.join("\n") +
-        `\n\nالمجموع التقديري: ${formatPi(total)}`;
+        `\n\nالمجموع الكلي: ${formatGcvPi(totalPi)}`;
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
