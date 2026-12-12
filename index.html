@@ -282,7 +282,8 @@
     .price {
       font-weight: 800;
       color: var(--primary-dark);
-      font-size: 1rem;
+      font-size: 1.05rem;
+      direction: ltr;
     }
 
     .add-btn {
@@ -432,7 +433,7 @@
       <div id="cartItems"></div>
       <div style="margin-top: 12px; font-weight: 700; display: flex; justify-content: space-between;">
         <span>المجموع التقديري:</span>
-        <span id="cartTotal">0 د.ع</span>
+        <span id="cartTotal" style="direction: ltr;">0 π (Pi)</span>
       </div>
       <button class="checkout-btn" onclick="checkoutOrder()">تأكيد الطلب عبر واتساب</button>
     </div>
@@ -453,6 +454,11 @@
       document.getElementById("welcomeText").textContent = welcomeMessages[welcomeIdx];
     }
 
+    // دالة تنسيق السعر بعملة Pi Network
+    function formatPi(amount) {
+      return `${Number(amount.toFixed(2))} π (Pi)`;
+    }
+
     const products = [
       // ملابس نسائية
       {
@@ -461,7 +467,7 @@
         category: "ملابس نسائية",
         badge: "وصل حديثاً",
         icon: "🧥",
-        price: 35000,
+        price: 12,
         desc: "قصة مريحة وخامة دافئة ناعمة مناسبة للطلعات اليومية.",
         colorGroups: ["أساسية", "دافئة"],
         colors: [
@@ -476,7 +482,7 @@
         category: "ملابس نسائية",
         badge: "الأكثر طلباً",
         icon: "👗",
-        price: 45000,
+        price: 15,
         desc: "تصميم راقٍ يمنح إطلالة شتوية فخمة وسهلة التنسيق.",
         colorGroups: ["أساسية", "دافئة"],
         colors: [
@@ -491,7 +497,7 @@
         category: "ملابس نسائية",
         badge: "ألوان مميزة",
         icon: "👚",
-        price: 22000,
+        price: 7.5,
         desc: "ملمس ناعم ومثالي للارتداء بمفرده أو تحت المعاطف.",
         colorGroups: ["أساسية", "مميزة"],
         colors: [
@@ -506,7 +512,7 @@
         category: "ملابس نسائية",
         badge: "أساسي",
         icon: "👖",
-        price: 25000,
+        price: 8.5,
         desc: "يناسب جميع القمصان والبلوفرات لإطلالة أنيقة ومريحة.",
         colorGroups: ["أساسية", "دافئة"],
         colors: [
@@ -523,7 +529,7 @@
         category: "ملابس رجالية",
         badge: "الأكثر مبيعاً",
         icon: "🧥",
-        price: 42000,
+        price: 14,
         desc: "تدفئة ممتازة وتصميم عملي يناسب الأجواء الباردة.",
         colorGroups: ["أساسية", "دافئة"],
         colors: [
@@ -538,7 +544,7 @@
         category: "ملابس رجالية",
         badge: "يومي",
         icon: "👕",
-        price: 24000,
+        price: 8,
         desc: "قطن مبطن ناعم بقصة عصرية مريحة للشباب.",
         colorGroups: ["أساسية", "دافئة"],
         colors: [
@@ -553,7 +559,7 @@
         category: "ملابس رجالية",
         badge: "جديد",
         icon: "👔",
-        price: 23000,
+        price: 7.5,
         desc: "مناسب للخرجات اليومية والمناسبات البسيطة.",
         colorGroups: ["أساسية", "دافئة", "مميزة"],
         colors: [
@@ -568,7 +574,7 @@
         category: "ملابس رجالية",
         badge: "أساسي",
         icon: "👖",
-        price: 26000,
+        price: 9,
         desc: "خامة متينة وتفصيل مريح يتناسق مع الجاكيتات والهودي.",
         colorGroups: ["أساسية", "دافئة"],
         colors: [
@@ -585,7 +591,7 @@
         category: "عطور",
         badge: "عملي",
         icon: "🧴",
-        price: 15000,
+        price: 5,
         desc: "ثبات عالٍ وحجم مثالي للحقيبة والسيارة.",
         colors: [{ name: "نسائي زهري", hex: "#c084fc" }, { name: "رجالي خشبي", hex: "#4c1d95" }]
       },
@@ -595,7 +601,7 @@
         category: "مكياج",
         badge: "مكمّل",
         icon: "💄",
-        price: 14000,
+        price: 4.5,
         desc: "فرش ناعمة عالية الجودة لدمج مثالي مع حقيبة منظمة.",
         colors: [{ name: "بنفسجي لؤلؤي", hex: "#8b5cf6" }, { name: "وردي ناعم", hex: "#f472b6" }]
       },
@@ -605,7 +611,7 @@
         category: "إكسسوارات",
         badge: "شتوي",
         icon: "🧣",
-        price: 12000,
+        price: 4,
         desc: "ملمس كشميري ناعم يكمل أناقة المعاطف والجاكيتات.",
         colors: [
           { name: "بيج", hex: "#e5d3b3" },
@@ -619,7 +625,7 @@
         category: "ملابس داخلية",
         badge: "توفير",
         icon: "🧦",
-        price: 8000,
+        price: 2.5,
         desc: "تشكيلة ألوان يومية مريحة ودافئة للرجال والنساء.",
         colors: [{ name: "ألوان أساسية مشكلة", hex: "#374151" }, { name: "ألوان ترابية دافئة", hex: "#a88b73" }]
       },
@@ -629,7 +635,7 @@
         category: "مستلزمات",
         badge: "تنظيم",
         icon: "💼",
-        price: 16000,
+        price: 5.5,
         desc: "حافظة مبطنة لحماية الخواتم والساعات أثناء السفر وفي المنزل.",
         colors: [{ name: "موف ملكي", hex: "#7c3aed" }, { name: "أبيض عاجي", hex: "#f8fafc" }]
       },
@@ -639,7 +645,7 @@
         category: "بكجات وهدايا",
         badge: "هدية جاهزة",
         icon: "🎁",
-        price: 30000,
+        price: 10,
         desc: "تغليف فاخر جاهز للإهداء الفوري في جميع المناسبات.",
         colors: [{ name: "تغليف بنفسجي فاخر", hex: "#5b21b6" }, { name: "تغليف ذهبي وبيج", hex: "#d6c3a5" }]
       }
@@ -723,7 +729,7 @@
               </div>
             </div>
             <div class="product-footer">
-              <span class="price">${p.price.toLocaleString()} د.ع</span>
+              <span class="price">${formatPi(p.price)}</span>
               <button class="add-btn" onclick="addToCart(${p.id})">+ أضف للسلة</button>
             </div>
           </div>
@@ -757,7 +763,7 @@
             <div class="cart-item">
               <div>
                 <strong>${item.title}</strong><br/>
-                <small style="color:#6b7280;">اللون: ${item.chosenColor} — ${item.price.toLocaleString()} د.ع</small>
+                <small style="color:#6b7280;">اللون: ${item.chosenColor} — ${formatPi(item.price)}</small>
               </div>
               <button class="remove-item" onclick="removeFromCart(${idx})">حذف</button>
             </div>
@@ -765,7 +771,7 @@
         }).join("");
       }
 
-      document.getElementById("cartTotal").textContent = `${total.toLocaleString()} د.ع`;
+      document.getElementById("cartTotal").textContent = formatPi(total);
     }
 
     function toggleCart() {
@@ -781,13 +787,13 @@
       let total = 0;
       const lines = cart.map((item, i) => {
         total += item.price;
-        return `${i + 1}. ${item.title} — اللون: ${item.chosenColor} (${item.price.toLocaleString()} د.ع)`;
+        return `${i + 1}. ${item.title} — اللون: ${item.chosenColor} (${formatPi(item.price)})`;
       });
 
       const message =
-        `مرحباً، أود تأكيد طلبي من متجر ركن الأناقة:\n\n` +
+        `مرحباً، أود تأكيد طلبي من متجر ركن الأناقة (الدفع بالباي نتوورك):\n\n` +
         lines.join("\n") +
-        `\n\nالمجموع التقديري: ${total.toLocaleString()} د.ع`;
+        `\n\nالمجموع التقديري: ${formatPi(total)}`;
 
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
       window.open(waUrl, "_blank", "noopener,noreferrer");
