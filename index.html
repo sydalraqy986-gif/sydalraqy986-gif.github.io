@@ -370,7 +370,7 @@
       margin: 0 8px;
     }
 
-    /* نافذة السلة */
+    /* النوافذ المنبثقة */
     .modal-overlay {
       display: none;
       position: fixed;
@@ -391,7 +391,7 @@
       max-width: 500px;
       border-radius: 24px 24px 0 0;
       padding: 22px;
-      max-height: 80vh;
+      max-height: 85vh;
       overflow-y: auto;
     }
 
@@ -412,6 +412,84 @@
       border-radius: 50%;
       font-size: 1.1rem;
       cursor: pointer;
+    }
+
+    /* حقول تفاصيل الإضافة للزبون */
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .field-input,
+    .field-select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+      color: #111827;
+    }
+
+    .field-input[readonly] {
+      background: #f9fafb;
+      color: var(--purple-main);
+      font-weight: 800;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid #d8b4fe;
+      background: var(--purple-light);
+      color: var(--purple-main);
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .qty-input {
+      width: 80px;
+      text-align: center;
+      padding: 9px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      font-family: inherit;
+    }
+
+    .confirm-add-btn {
+      width: 100%;
+      margin-top: 8px;
+      background: var(--purple-main);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .confirm-add-btn:hover {
+      background: var(--purple-dark);
     }
 
     .cart-item {
@@ -541,6 +619,46 @@
       <a href="terms.html">شروط الاستخدام</a>
     </div>
   </footer>
+
+  <!-- نافذة حقول اسم المنتج واللون والكمية عند الضغط على أضف للسلة -->
+  <div class="modal-overlay" id="product-modal" onclick="closeProductModalOutside(event)">
+    <div class="cart-modal">
+      <div class="modal-header">
+        <h3>تأكيد إضافة المنتج</h3>
+        <button class="close-btn" onclick="closeProductModal()">✕</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="modal-product-name">اسم المنتج</label>
+        <input type="text" id="modal-product-name" class="field-input" readonly />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="modal-product-color">اللون</label>
+        <select id="modal-product-color" class="field-select"></select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="modal-product-qty">الكمية</label>
+        <div class="qty-row">
+          <button type="button" class="qty-btn" onclick="changeModalQty(-1)">-</button>
+          <input type="number" id="modal-product-qty" class="qty-input" value="1" min="1" oninput="updateModalSubtotal()" />
+          <button type="button" class="qty-btn" onclick="changeModalQty(1)">+</button>
+        </div>
+      </div>
+
+      <div class="cart-total">
+        <span>سعر القطعة:</span>
+        <span id="modal-unit-price" style="direction: ltr;">0 π</span>
+      </div>
+      <div class="cart-total" style="margin-top: 6px;">
+        <span>المجموع:</span>
+        <span id="modal-subtotal-price" style="direction: ltr;">0 π</span>
+      </div>
+
+      <button type="button" class="confirm-add-btn" onclick="confirmAddToCart()">إضافة إلى السلة</button>
+    </div>
+  </div>
 
   <!-- نافذة السلة -->
   <div class="modal-overlay" id="cart-modal" onclick="closeCartOutside(event)">
@@ -822,14 +940,15 @@
 
     let cart = [];
     let currentCategory = "الكل";
+    let activeModalProduct = null;
 
     function buildWhatsAppUrl() {
       let msg = "مرحباً ركن الأناقة ✨\n";
       if (cart.length > 0) {
-        const total = cart.reduce((sum, item) => sum + item.price, 0);
+        const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
         msg += "طلبي من السلة:\n";
         cart.forEach((item, index) => {
-          msg += `${index + 1}. ${item.title} - اللون: ${item.chosenColor} (${item.price} π)\n`;
+          msg += `${index + 1}. ${item.title} - اللون: ${item.chosenColor} - الكمية: ${item.qty} (${item.price * item.qty} π)\n`;
         });
         msg += `المجموع: ${total} π\n`;
       } else {
@@ -885,7 +1004,7 @@
                 <div class="swatches">${swatchesHtml}</div>
               </div>
               <div class="card-footer">
-                <button class="add-btn" onclick="addToCart(${product.id})">+ أضف للسلة</button>
+                <button class="add-btn" onclick="openAddModal(${product.id})">+ أضف للسلة</button>
                 <div class="price">${product.price} π</div>
               </div>
             </div>
@@ -907,11 +1026,84 @@
       document.querySelector(".section-heading").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    function addToCart(productId) {
+    function openAddModal(productId) {
       const product = products.find(p => p.id === productId);
-      const color = selectedColors[productId];
-      cart.push({ ...product, chosenColor: color });
+      if (!product) return;
+
+      activeModalProduct = product;
+      document.getElementById("modal-product-name").value = product.title;
+
+      const colorSelect = document.getElementById("modal-product-color");
+      const currentColor = selectedColors[product.id];
+      colorSelect.innerHTML = product.colors.map(c => `
+        <option value="${c.name}" ${c.name === currentColor ? 'selected' : ''}>${c.name}</option>
+      `).join("");
+
+      document.getElementById("modal-product-qty").value = 1;
+      document.getElementById("modal-unit-price").textContent = `${product.price} π`;
+      updateModalSubtotal();
+
+      document.getElementById("product-modal").classList.add("open");
+    }
+
+    function closeProductModal() {
+      document.getElementById("product-modal").classList.remove("open");
+      activeModalProduct = null;
+    }
+
+    function closeProductModalOutside(e) {
+      if (e.target.id === "product-modal") {
+        closeProductModal();
+      }
+    }
+
+    function changeModalQty(delta) {
+      const qtyInput = document.getElementById("modal-product-qty");
+      let val = parseInt(qtyInput.value, 10) || 1;
+      val = Math.max(1, val + delta);
+      qtyInput.value = val;
+      updateModalSubtotal();
+    }
+
+    function updateModalSubtotal() {
+      if (!activeModalProduct) return;
+      const qtyInput = document.getElementById("modal-product-qty");
+      let qty = parseInt(qtyInput.value, 10);
+      if (isNaN(qty) || qty < 1) {
+        qty = 1;
+      }
+      document.getElementById("modal-subtotal-price").textContent = `${activeModalProduct.price * qty} π`;
+    }
+
+    function confirmAddToCart() {
+      if (!activeModalProduct) return;
+
+      const chosenColor = document.getElementById("modal-product-color").value;
+      const qtyInput = document.getElementById("modal-product-qty");
+      let qty = parseInt(qtyInput.value, 10);
+      if (isNaN(qty) || qty < 1) {
+        qty = 1;
+      }
+
+      selectedColors[activeModalProduct.id] = chosenColor;
+
+      const existingIndex = cart.findIndex(
+        item => item.id === activeModalProduct.id && item.chosenColor === chosenColor
+      );
+
+      if (existingIndex > -1) {
+        cart[existingIndex].qty += qty;
+      } else {
+        cart.push({
+          ...activeModalProduct,
+          chosenColor,
+          qty
+        });
+      }
+
       updateCartUI();
+      renderProducts();
+      closeProductModal();
     }
 
     function removeFromCart(index) {
@@ -920,7 +1112,8 @@
     }
 
     function updateCartUI() {
-      document.getElementById("cart-count").textContent = cart.length;
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cart-count").textContent = totalItems;
       const itemsContainer = document.getElementById("cart-items");
 
       if (cart.length === 0) {
@@ -932,12 +1125,13 @@
 
       let total = 0;
       itemsContainer.innerHTML = cart.map((item, idx) => {
-        total += item.price;
+        const lineTotal = item.price * item.qty;
+        total += lineTotal;
         return `
           <div class="cart-item">
             <div>
               <strong>${item.title}</strong>
-              <div style="font-size:0.85rem; color:#6b7280;">اللون: ${item.chosenColor} — ${item.price} π</div>
+              <div style="font-size:0.85rem; color:#6b7280;">اللون: ${item.chosenColor} — الكمية: ${item.qty} — ${lineTotal} π</div>
             </div>
             <button class="remove-btn" onclick="removeFromCart(${idx})">حذف</button>
           </div>
