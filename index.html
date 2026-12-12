@@ -207,19 +207,19 @@
 <body>
   <header>
     <h1>متجر شاكر 123</h1>
-    <p>ملابس رجالية • ملابس نسائية • ملابس داخلية • عطور • مكياج • مستلزمات</p>
+    <p>ملابس رجالية • ملابس نسائية • ملابس داخلية • عطور • مكياج • إكسسوارات • مستلزمات</p>
   </header>
 
   <main class="container">
     <section class="welcome-box" aria-label="ترحيب بالزوار">
       <div class="welcome-title">أهلاً ومرحباً بك في متجر شاكر 123 ✨</div>
       <div class="welcome-question" id="welcomeQuestion">
-        يسعدنا حضورك! أي ركن من أركان الأناقة يستهويك اليوم: الملابس الرجالية أم النسائية أم الداخلية أم العطور والمكياج والمستلزمات؟
+        يسعدنا حضورك! أي ركن من أركان الأناقة يستهويك اليوم: الملابس الرجالية أم النسائية أم الداخلية أم العطور والمكياج والإكسسوارات والمستلزمات؟
       </div>
       <div class="welcome-actions">
         <button class="welcome-btn" type="button" onclick="nextWelcomeQuestion()">سؤال ترحيبي آخر</button>
+        <button class="welcome-btn" type="button" onclick="selectCategoryFromWelcome('إكسسوارات')">جولة في الإكسسوارات</button>
         <button class="welcome-btn" type="button" onclick="selectCategoryFromWelcome('عطور')">جولة في العطور</button>
-        <button class="welcome-btn" type="button" onclick="selectCategoryFromWelcome('مكياج')">جولة في المكياج</button>
       </div>
     </section>
 
@@ -230,6 +230,7 @@
       <button class="filter-btn" onclick="filterProducts('ملابس داخلية', this)">ملابس داخلية</button>
       <button class="filter-btn" onclick="filterProducts('عطور', this)">عطور</button>
       <button class="filter-btn" onclick="filterProducts('مكياج', this)">مكياج</button>
+      <button class="filter-btn" onclick="filterProducts('إكسسوارات', this)">إكسسوارات</button>
       <button class="filter-btn" onclick="filterProducts('مستلزمات', this)">مستلزمات</button>
     </div>
 
@@ -257,7 +258,7 @@
 
   <script>
     const welcomeQuestions = [
-      "يسعدنا حضورك! أي ركن من أركان الأناقة يستهويك اليوم: الملابس الرجالية أم النسائية أم الداخلية أم العطور والمكياج والمستلزمات؟",
+      "يسعدنا حضورك! أي ركن من أركان الأناقة يستهويك اليوم: الملابس الرجالية أم النسائية أم الداخلية أم العطور والمكياج والإكسسوارات والمستلزمات؟",
       "أهلاً بك في عالم الذوق الرفيع! هل تبحث عن إطلالة يومية متقنة أم عن لمسة فاخرة تليق بمناسبة مميزة؟",
       "حياك الله في متجر شاكر 123! هل نساعدك في اختيار هدية راقية أو تنسيق قطعة تبرز حضورك اليوم؟",
       "مرحباً بك ضيفاً عزيزاً! ما أكثر قسم يلفت ذوقك اليوم في متجرنا؟"
@@ -360,6 +361,22 @@
       },
       {
         id: 11,
+        category: "إكسسوارات",
+        icon: "⌚",
+        name: "ساعة يد أنيقة",
+        desc: "تصميم عصري متين يضفي لمسة فخامة على معصمك.",
+        price: 24
+      },
+      {
+        id: 12,
+        category: "إكسسوارات",
+        icon: "💍",
+        name: "طقم أساور وخواتم لامعة",
+        desc: "قطع متناسقة خفيفة ومناسبة للإطلالات اليومية والمناسبات.",
+        price: 13
+      },
+      {
+        id: 13,
         category: "مستلزمات",
         icon: "👜",
         name: "حقيبة يد عملية",
@@ -367,10 +384,10 @@
         price: 20
       },
       {
-        id: 12,
+        id: 14,
         category: "مستلزمات",
         icon: "🕶️",
-        name: "نظارة شمسية وإكسسوارات",
+        name: "نظارة شمسية عملية",
         desc: "إضافة أنيقة تكمل إطلالتك اليومية.",
         price: 12
       }
