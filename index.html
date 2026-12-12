@@ -262,4 +262,397 @@
       border: none;
       padding: 11px 20px;
       border-radius: 14px;
-      font
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .add-btn:hover {
+      background-color: var(--purple-dark);
+    }
+
+    /* التذييل */
+    footer {
+      text-align: center;
+      padding: 28px 16px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    footer a {
+      color: var(--purple-main);
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0 8px;
+    }
+
+    /* نافذة السلة */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 200;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .cart-modal {
+      background: #fff;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 24px 24px 0 0;
+      padding: 22px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: #f3f4f6;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .remove-btn {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .cart-total {
+      margin-top: 16px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      margin-top: 14px;
+      background: var(--purple-main);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 14px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الهيدر -->
+  <header>
+    <div class="cart-circle" onclick="toggleCart()">
+      <span class="cart-icon">🛒</span>
+      <span>السلة ( <span id="cart-count">0</span> )</span>
+    </div>
+    <div class="header-info">
+      <h1>ركن الأناقة</h1>
+      <div class="pi-rate">معتمد بسعر الإجماع: 1 π = $314,159</div>
+    </div>
+  </header>
+
+  <!-- رسالة ترحيبية -->
+  <div class="welcome-banner">
+    <h2>أهلاً بك في ركن الأناقة ✨</h2>
+    <p>تسوق أحدث تشكيلات الملابس النسائية والرجالية، الملابس الداخلية، العطور الفاخرة، الإكسسوارات، والهدايا بكل سهولة عبر عملة Pi.</p>
+  </div>
+
+  <!-- أزرار التصنيفات -->
+  <div class="categories-bar" id="categories-bar">
+    <button class="cat-btn active" onclick="filterCategory('الكل', this)">الكل</button>
+    <button class="cat-btn" onclick="filterCategory('ملابس نسائية', this)">ملابس نسائية</button>
+    <button class="cat-btn" onclick="filterCategory('ملابس رجالية', this)">ملابس رجالية</button>
+    <button class="cat-btn" onclick="filterCategory('ملابس داخلية', this)">ملابس داخلية</button>
+    <button class="cat-btn" onclick="filterCategory('عطور', this)">عطور</button>
+    <button class="cat-btn" onclick="filterCategory('إكسسوارات', this)">إكسسوارات</button>
+    <button class="cat-btn" onclick="filterCategory('هدايا', this)">هدايا</button>
+    <button class="cat-btn" onclick="filterCategory('مستلزمات', this)">مستلزمات</button>
+  </div>
+
+  <!-- قائمة المنتجات -->
+  <div class="products-grid" id="products-grid"></div>
+
+  <!-- التذييل -->
+  <footer>
+    <p>جميع الحقوق محفوظة لمتجر ركن الأناقة &copy; 2026</p>
+    <div style="margin-top: 6px;">
+      <a href="privacy.html">سياسة الخصوصية</a> |
+      <a href="terms.html">شروط الاستخدام</a>
+    </div>
+  </footer>
+
+  <!-- نافذة السلة -->
+  <div class="modal-overlay" id="cart-modal" onclick="closeCartOutside(event)">
+    <div class="cart-modal">
+      <div class="modal-header">
+        <h3>سلة المشتريات</h3>
+        <button class="close-btn" onclick="toggleCart()">✕</button>
+      </div>
+      <div id="cart-items"></div>
+      <div class="cart-total">
+        <span>المجموع الكلي:</span>
+        <span id="cart-total-price" style="direction: ltr;">0 π</span>
+      </div>
+      <button class="checkout-btn" onclick="checkoutPi()">إتمام الطلب عبر Pi</button>
+    </div>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        category: "ملابس نسائية",
+        badge: "الأكثر طلباً",
+        icon: "👗",
+        title: "معطف طويل بقصة كلاسيكية",
+        desc: "تصميم راقٍ يمنح إطلالة شتوية فخمة وقصة مريحة وخامة دافئة ناعمة مناسبة للطلعات اليومية.",
+        price: 20,
+        colors: [
+          { name: "بيج رملي", hex: "#d6c5a9" },
+          { name: "بني داكن", hex: "#4a3525" },
+          { name: "كحلي ليلي", hex: "#0f172a" }
+        ]
+      },
+      {
+        id: 2,
+        category: "ملابس رجالية",
+        badge: "جديد",
+        icon: "🧥",
+        title: "جاكيت رجالي عصري",
+        desc: "خامة متينة وأنيقة تناسب العمل والمناسبات اليومية بتفصيل دقيق ومريح.",
+        price: 18,
+        colors: [
+          { name: "أسود فحمي", hex: "#18181b" },
+          { name: "رمادي دخاني", hex: "#52525b" },
+          { name: "زيتي", hex: "#3f6212" }
+        ]
+      },
+      {
+        id: 3,
+        category: "ملابس داخلية",
+        badge: "قطن 100%",
+        icon: "🧶",
+        title: "طقم ملابس داخلية قطنية",
+        desc: "نسيج قطني ناعم يسمح بالتهوية ويوفر راحة فائقة طوال اليوم.",
+        price: 8,
+        colors: [
+          { name: "أبيض ناصع", hex: "#e5e7eb" },
+          { name: "رمادي فاتح", hex: "#9ca3af" },
+          { name: "أسود", hex: "#111827" }
+        ]
+      },
+      {
+        id: 4,
+        category: "عطور",
+        badge: "فواح",
+        icon: "✨",
+        title: "عطر عود ملكي فاخر",
+        desc: "مزيج شرقي دافئ من العود والعنبر والمسك يدوم لساعات طويلة.",
+        price: 15,
+        colors: [
+          { name: "ذهبي ملكي", hex: "#ca8a04" },
+          { name: "عنبري", hex: "#9a3412" }
+        ]
+      },
+      {
+        id: 5,
+        category: "إكسسوارات",
+        badge: "مميز",
+        icon: "⌚",
+        title: "ساعة يد كلاسيكية أنيقة",
+        desc: "مقاومة للماء بتصميم معدني لامع يناسب الإطلالات الرسمية واليومية.",
+        price: 12,
+        colors: [
+          { name: "فضي", hex: "#94a3b8" },
+          { name: "ذهبي", hex: "#eab308" },
+          { name: "أسود", hex: "#1e293b" }
+        ]
+      },
+      {
+        id: 6,
+        category: "هدايا",
+        badge: "تغليف مجاني",
+        icon: "🎁",
+        title: "صندوق هدايا متكامل",
+        desc: "بوكس هدايا فاخر يضم عطراً وإكسسواراً مع بطاقة إهداء بتغليف أنيق.",
+        price: 25,
+        colors: [
+          { name: "بنفسجي ملكي", hex: "#6b21a8" },
+          { name: "وردي هادئ", hex: "#db2777" }
+        ]
+      },
+      {
+        id: 7,
+        category: "مستلزمات",
+        badge: "عملي",
+        icon: "👜",
+        title: "حقيبة تنظيم مستلزمات السفر",
+        desc: "حقيبة عملية متعددة الجيوب لترتيب المستلزمات الشخصية والعطور بسهولة.",
+        price: 10,
+        colors: [
+          { name: "بيج", hex: "#d6c5a9" },
+          { name: "كحلي", hex: "#1e3a8a" }
+        ]
+      }
+    ];
+
+    const selectedColors = {};
+    products.forEach(p => {
+      selectedColors[p.id] = p.colors[0].name;
+    });
+
+    let cart = [];
+    let currentCategory = "الكل";
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const filtered = currentCategory === "الكل"
+        ? products
+        : products.filter(p => p.category === currentCategory);
+
+      grid.innerHTML = filtered.map(product => {
+        const currentColor = selectedColors[product.id];
+        const swatchesHtml = product.colors.map(c => `
+          <span
+            class="swatch ${c.name === currentColor ? 'active' : ''}"
+            style="background-color: ${c.hex};"
+            title="${c.name}"
+            onclick="selectColor(${product.id}, '${c.name}')"
+          ></span>
+        `).join("");
+
+        return `
+          <div class="product-card">
+            <div class="card-top">
+              <span class="badge">${product.badge}</span>
+              <span>${product.icon}</span>
+            </div>
+            <div class="card-body">
+              <div class="category-label">${product.category}</div>
+              <h3 class="product-title">${product.title}</h3>
+              <p class="product-desc">${product.desc}</p>
+              <div class="color-section">
+                <div class="selected-color-text">اللون المختار: ${currentColor}</div>
+                <div class="swatches">${swatchesHtml}</div>
+              </div>
+              <div class="card-footer">
+                <button class="add-btn" onclick="addToCart(${product.id})">+ أضف للسلة</button>
+                <div class="price">${product.price} π</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectColor(productId, colorName) {
+      selectedColors[productId] = colorName;
+      renderProducts();
+    }
+
+    function filterCategory(category, btn) {
+      currentCategory = category;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      const color = selectedColors[productId];
+      cart.push({ ...product, chosenColor: color });
+      updateCartUI();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      document.getElementById("cart-count").textContent = cart.length;
+      const itemsContainer = document.getElementById("cart-items");
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = '<p style="text-align:center; color:#6b7280; padding:20px 0;">السلة فارغة حالياً</p>';
+        document.getElementById("cart-total-price").textContent = "0 π";
+        return;
+      }
+
+      let total = 0;
+      itemsContainer.innerHTML = cart.map((item, idx) => {
+        total += item.price;
+        return `
+          <div class="cart-item">
+            <div>
+              <strong>${item.title}</strong>
+              <div style="font-size:0.85rem; color:#6b7280;">اللون: ${item.chosenColor} — ${item.price} π</div>
+            </div>
+            <button class="remove-btn" onclick="removeFromCart(${idx})">حذف</button>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cart-total-price").textContent = `${total} π`;
+    }
+
+    function toggleCart() {
+      document.getElementById("cart-modal").classList.toggle("open");
+      updateCartUI();
+    }
+
+    function closeCartOutside(e) {
+      if (e.target.id === "cart-modal") {
+        toggleCart();
+      }
+    }
+
+    function checkoutPi() {
+      if (cart.length === 0) {
+        alert("يرجى إضافة منتج واحد على الأقل إلى السلة.");
+        return;
+      }
+      alert("تم تجهيز طلبك بنجاح! يرجى إتمام عملية الدفع عبر Pi Network.");
+      cart = [];
+      updateCartUI();
+      toggleCart();
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
