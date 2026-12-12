@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجر شاكر 123 | ملابس رجالية ونسائية وداخلية وعطور ومكياج ومستلزمات</title>
+  <title>متجر شاكر 123 | أناقة متكاملة وذوق رفيع</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
@@ -11,21 +11,61 @@
       margin: 0;
       background: #f5f3fa;
       color: #1f1b2e;
-      line-height: 1.6;
-      padding-bottom: 30px;
+      line-height: 1.65;
+      padding-bottom: 32px;
     }
     header {
       background: linear-gradient(135deg, #4b1d95, #6d28d9);
       color: #fff;
-      padding: 24px 16px;
+      padding: 26px 16px;
       text-align: center;
     }
-    header h1 { margin: 0 0 6px; font-size: 26px; }
-    header p { margin: 0; opacity: 0.92; font-size: 14px; }
+    header h1 { margin: 0 0 6px; font-size: 27px; letter-spacing: 0.3px; }
+    header p { margin: 0; opacity: 0.94; font-size: 14px; }
     .container {
       max-width: 960px;
       margin: 20px auto;
       padding: 0 14px;
+    }
+    .welcome-box {
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(31, 27, 46, 0.06);
+      text-align: center;
+      border-right: 4px solid #6d28d9;
+    }
+    .welcome-title {
+      color: #4b1d95;
+      font-weight: bold;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .welcome-question {
+      color: #373052;
+      font-size: 14.5px;
+      margin-bottom: 12px;
+    }
+    .welcome-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .welcome-btn {
+      background: #ede9fe;
+      color: #4b1d95;
+      border: 1px solid #ddd6fe;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .welcome-btn:hover {
+      background: #5b21b6;
+      color: #fff;
     }
     .filters {
       display: flex;
@@ -171,6 +211,18 @@
   </header>
 
   <main class="container">
+    <section class="welcome-box" aria-label="ترحيب بالزوار">
+      <div class="welcome-title">أهلاً ومرحباً بك في متجر شاكر 123 ✨</div>
+      <div class="welcome-question" id="welcomeQuestion">
+        يسعدنا حضورك! أي ركن من أركان الأناقة يستهويك اليوم: الملابس الرجالية أم النسائية أم الداخلية أم العطور والمكياج والمستلزمات؟
+      </div>
+      <div class="welcome-actions">
+        <button class="welcome-btn" type="button" onclick="nextWelcomeQuestion()">سؤال ترحيبي آخر</button>
+        <button class="welcome-btn" type="button" onclick="selectCategoryFromWelcome('عطور')">جولة في العطور</button>
+        <button class="welcome-btn" type="button" onclick="selectCategoryFromWelcome('مكياج')">جولة في المكياج</button>
+      </div>
+    </section>
+
     <div class="filters">
       <button class="filter-btn active" onclick="filterProducts('الكل', this)">الكل</button>
       <button class="filter-btn" onclick="filterProducts('ملابس رجالية', this)">ملابس رجالية</button>
@@ -204,6 +256,27 @@
   </footer>
 
   <script>
+    const welcomeQuestions = [
+      "يسعدنا حضورك! أي ركن من أركان الأناقة يستهويك اليوم: الملابس الرجالية أم النسائية أم الداخلية أم العطور والمكياج والمستلزمات؟",
+      "أهلاً بك في عالم الذوق الرفيع! هل تبحث عن إطلالة يومية متقنة أم عن لمسة فاخرة تليق بمناسبة مميزة؟",
+      "حياك الله في متجر شاكر 123! هل نساعدك في اختيار هدية راقية أو تنسيق قطعة تبرز حضورك اليوم؟",
+      "مرحباً بك ضيفاً عزيزاً! ما أكثر قسم يلفت ذوقك اليوم في متجرنا؟"
+    ];
+    let welcomeIndex = 0;
+
+    function nextWelcomeQuestion() {
+      welcomeIndex = (welcomeIndex + 1) % welcomeQuestions.length;
+      document.getElementById("welcomeQuestion").textContent = welcomeQuestions[welcomeIndex];
+    }
+
+    function selectCategoryFromWelcome(category) {
+      currentCategory = category;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.textContent.trim() === category);
+      });
+      renderProducts();
+    }
+
     const products = [
       {
         id: 1,
