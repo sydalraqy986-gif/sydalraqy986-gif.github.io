@@ -1,189 +1,265 @@
-
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>متجرنا الشامل للأناقة والهدايا</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ركن الأناقة - متجر Pi</title>
   <style>
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    :root {
+      --purple-main: #581c87;
+      --purple-dark: #4c1d95;
+      --purple-light: #f3e8ff;
+      --bg-gray: #f4f4f6;
+      --text-dark: #1f2937;
+      --text-muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      background-color: #f8f9fa;
-      color: #333;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-gray);
+      color: var(--text-dark);
       line-height: 1.6;
+      padding-bottom: 30px;
     }
+
+    /* الهيدر البنفسجي */
     header {
-      background: linear-gradient(135deg, #1e293b, #334155);
+      background: linear-gradient(135deg, var(--purple-main), var(--purple-dark));
       color: #fff;
-      padding: 40px 20px;
-      text-align: center;
+      padding: 18px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(88, 28, 135, 0.25);
     }
-    header h1 {
-      margin: 0 0 10px;
-      font-size: 2.2em;
-    }
-    header p {
-      margin: 0 auto;
-      max-width: 600px;
-      font-size: 1.1em;
-      color: #e2e8f0;
-    }
-    .container {
-      max-width: 1100px;
-      margin: 30px auto;
-      padding: 0 20px;
-    }
-    .welcome-box {
+
+    .cart-circle {
       background-color: #ffffff;
-      border-right: 5px solid #0ea5e9;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-      margin-bottom: 30px;
-    }
-    .welcome-box h2 {
-      margin-top: 0;
-      color: #0f172a;
-    }
-    .categories-title {
-      text-align: center;
-      margin-bottom: 25px;
-      color: #1e293b;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: #fff;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
-      transition: transform 0.2s ease;
-    }
-    .card:hover {
-      transform: translateY(-5px);
-    }
-    .card h3 {
-      margin-top: 0;
-      color: #0284c7;
-      border-bottom: 1px solid #f1f5f9;
-      padding-bottom: 10px;
-    }
-    .card p {
-      font-size: 0.95em;
-      color: #475569;
-    }
-    .product-guide-link {
-      text-align: center;
-      margin: 40px 0;
-      padding: 25px;
-      background-color: #e0f2fe;
-      border-radius: 10px;
-    }
-    .product-guide-link a {
-      display: inline-block;
-      background-color: #0284c7;
-      color: #fff;
-      text-decoration: none;
-      padding: 12px 25px;
-      border-radius: 6px;
+      color: var(--purple-main);
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       font-weight: bold;
-      transition: background-color 0.2s;
-    }
-    .product-guide-link a:hover {
-      background-color: #0369a1;
-    }
-    footer {
-      background-color: #1e293b;
-      color: #cbd5e1;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      flex-shrink: 0;
+      transition: transform 0.2s;
       text-align: center;
-      padding: 20px;
-      margin-top: 40px;
-      font-size: 0.9em;
+      line-height: 1.2;
     }
-    footer a {
-      color: #38bdf8;
-      text-decoration: none;
-      margin: 0 10px;
+
+    .cart-circle:active {
+      transform: scale(0.95);
     }
-  </style>
-</head>
-<body>
 
-  <header>
-    <h1>أهلاً بك في متجرنا</h1>
-    <p>وجهتك الأولى للأناقة، العطور الفاخرة، والهدايا المميزة لكل المناسبات</p>
-  </header>
+    .cart-icon {
+      font-size: 1.3rem;
+      margin-bottom: 2px;
+    }
 
-  <div class="container">
-    
-    <!-- رسالة ترحيبية -->
-    <div class="welcome-box">
-      <h2>مرحباً بزوارنا الكرام</h2>
-      <p>يسعدنا تواجدكم في متجرنا الإلكتروني. حرصنا على توفير تشكيلة واسعة ومتنوعة تلبي جميع أذواقكم واحتياجاتكم اليومية بأعلى جودة وأفضل الأسعار. تسوقوا بكل ثقة وراحة.</p>
-    </div>
+    .header-info {
+      text-align: left;
+      padding-right: 12px;
+    }
 
-    <h2 class="categories-title">أقسام المتجر</h2>
+    .header-info h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
 
-    <!-- شبكة الأقسام -->
-    <div class="grid">
-      <div class="card">
-        <h3>👗 ملابس نسائية</h3>
-        <p>تشكيلة عصرية وأنيقة من الأزياء النسائية التي تناسب الإطلالات اليومية والمناسبات الخاصة.</p>
-      </div>
+    .header-info .pi-rate {
+      font-size: 0.9rem;
+      color: #e9d5ff;
+      font-weight: 600;
+    }
 
-      <div class="card">
-        <h3>👔 ملابس رجالية</h3>
-        <p>أحدث صيحات الموضة الرجالية بتصاميم تجمع بين الراحة والفخامة لكل الأوقات.</p>
-      </div>
+    /* رسالة ترحيبية */
+    .welcome-banner {
+      background: #fff;
+      margin: 16px;
+      padding: 16px;
+      border-radius: 16px;
+      border-right: 5px solid var(--purple-main);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
 
-      <div class="card">
-        <h3>🧶 ملابس داخلية</h3>
-        <p>خامات قطنية ناعمة ومريحة عالية الجودة مصممة بعناية لراحتك طوال اليوم.</p>
-      </div>
+    .welcome-banner h2 {
+      font-size: 1.15rem;
+      color: var(--purple-main);
+      margin-bottom: 4px;
+    }
 
-      <div class="card">
-        <h3>✨ عطور</h3>
-        <p>باقة مختارة من أرقى العطور الشرقية والفرنسية الفواحة التي تدوم طويلاً.</p>
-      </div>
+    .welcome-banner p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
 
-      <div class="card">
-        <h3>⌚ إكسسوارات</h3>
-        <p>لمسات جمالية تكمل أناقتك من الساعات، الحقائب، والمجوهرات العصرية.</p>
-      </div>
+    /* شريط الأقسام */
+    .categories-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 16px 14px;
+      scrollbar-width: none;
+    }
 
-      <div class="card">
-        <h3>🎁 هدايا</h3>
-        <p>أفكار هدايا استثنائية ومغلفة بعناية لتسعد بها من تحب في كل مناسبة.</p>
-      </div>
+    .categories-bar::-webkit-scrollbar {
+      display: none;
+    }
 
-      <div class="card">
-        <h3>🛍️ مستلزمات متنوعة</h3>
-        <p>كل ما تحتاجه من مستلزمات شخصية ومنزلية عملية تسهل تفاصيل حياتك اليومية.</p>
-      </div>
-    </div>
+    .cat-btn {
+      background: #fff;
+      color: var(--text-dark);
+      border: 1px solid #e5e7eb;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
 
-    <!-- رابط دليل المنتج -->
-    <div class="product-guide-link">
-      <p>هل ترغب في التعرف أكثر على طريقة استخدام منتجاتنا؟</p>
-      <a href="https://github.com/sydalraqy986-gif/sydalraqy986-gif.github.io/blob/main/guides/first-product.md" target="_blank" rel="noopener noreferrer">
-        اقرأ دليل المنتج الأول
-      </a>
-    </div>
+    .cat-btn.active {
+      background: var(--purple-main);
+      color: #fff;
+      border-color: var(--purple-main);
+    }
 
-  </div>
+    /* شبكة المنتجات */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+      padding: 0 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
 
-  <footer>
-    <p>جميع الحقوق محفوظة &copy; 2026</p>
-    <div>
-      <a href="privacy.html">سياسة الخصوصية</a> | 
-      <a href="terms.html">شروط الاستخدام</a>
-    </div>
-  </footer>
+    .product-card {
+      background: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
 
-</body>
-</html>
+    .card-top {
+      background-color: #f3f0f8;
+      height: 175px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.5rem;
+    }
+
+    .badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background-color: var(--purple-main);
+      color: #fff;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: bold;
+    }
+
+    .card-body {
+      padding: 18px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .category-label {
+      color: var(--purple-main);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .product-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: #111827;
+    }
+
+    .product-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .color-section {
+      margin-bottom: 16px;
+    }
+
+    .selected-color-text {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #374151;
+    }
+
+    .swatches {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.15s;
+    }
+
+    .swatch.active {
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--purple-main);
+      transform: scale(1.08);
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #111827;
+      direction: ltr;
+    }
+
+    .add-btn {
+      background-color: var(--purple-main);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 14px;
+      font
