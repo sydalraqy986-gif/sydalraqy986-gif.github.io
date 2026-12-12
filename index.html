@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجر شاكر 123 | ملابس رجالية ونسائية وداخلية وعطور ومستلزمات</title>
+  <title>متجر شاكر 123 | ملابس رجالية ونسائية وداخلية وعطور ومكياج ومستلزمات</title>
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     * { box-sizing: border-box; font-family: Tahoma, Arial, sans-serif; }
@@ -167,7 +167,7 @@
 <body>
   <header>
     <h1>متجر شاكر 123</h1>
-    <p>ملابس رجالية • ملابس نسائية • ملابس داخلية • عطور • مستلزمات</p>
+    <p>ملابس رجالية • ملابس نسائية • ملابس داخلية • عطور • مكياج • مستلزمات</p>
   </header>
 
   <main class="container">
@@ -177,6 +177,7 @@
       <button class="filter-btn" onclick="filterProducts('ملابس نسائية', this)">ملابس نسائية</button>
       <button class="filter-btn" onclick="filterProducts('ملابس داخلية', this)">ملابس داخلية</button>
       <button class="filter-btn" onclick="filterProducts('عطور', this)">عطور</button>
+      <button class="filter-btn" onclick="filterProducts('مكياج', this)">مكياج</button>
       <button class="filter-btn" onclick="filterProducts('مستلزمات', this)">مستلزمات</button>
     </div>
 
@@ -270,6 +271,22 @@
       },
       {
         id: 9,
+        category: "مكياج",
+        icon: "💄",
+        name: "مجموعة أحمر شفاه مخملي",
+        desc: "ألوان غنية وثابتة بلمسة ناعمة ومريحة.",
+        price: 14
+      },
+      {
+        id: 10,
+        category: "مكياج",
+        icon: "🪞",
+        name: "باليت ظلال عيون وإضاءة",
+        desc: "درجات متناسقة سهلة الدمج لإطلالة يومية أو مسائية.",
+        price: 19
+      },
+      {
+        id: 11,
         category: "مستلزمات",
         icon: "👜",
         name: "حقيبة يد عملية",
@@ -277,7 +294,7 @@
         price: 20
       },
       {
-        id: 10,
+        id: 12,
         category: "مستلزمات",
         icon: "🕶️",
         name: "نظارة شمسية وإكسسوارات",
