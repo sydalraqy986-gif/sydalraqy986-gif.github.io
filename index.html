@@ -104,7 +104,24 @@
       min-width: 0;
     }
 
-    /* صورة واجهة المحل المصغرة في الجهة اليسرى */
+    /* حاوية كلمة shaker وصورة واجهة المحل المصغرة في الجهة اليسرى */
+    .storefront-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .storefront-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--purple-main);
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+      text-align: center;
+    }
+
     .storefront-thumb {
       width: 82px;
       height: 82px;
@@ -114,7 +131,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
       overflow: hidden;
       box-shadow: 0 3px 8px rgba(88, 28, 135, 0.12);
     }
@@ -611,25 +627,24 @@
         <h2>أهلاً بك في ركن الأناقة ✨</h2>
         <p>تسوق أحدث تشكيلات الملابس النسائية والرجالية، الملابس الداخلية، العطور الفاخرة، الإكسسوارات، والهدايا بكل سهولة عبر عملة Pi.</p>
       </div>
-      <div class="storefront-thumb" title="صورة واجهة المحل المصغرة">
-        <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
-          <rect x="4" y="4" width="88" height="88" rx="14" fill="#f3e8ff" />
-          <!-- لافتة المحل العلوية -->
-          <rect x="14" y="14" width="68" height="14" rx="5" fill="#581c87" />
-          <circle cx="24" cy="21" r="2.2" fill="#f3e8ff" />
-          <circle cx="72" cy="21" r="2.2" fill="#f3e8ff" />
-          <!-- مظلة واجهة المحل -->
-          <path d="M12 40 L18 28 H78 L84 40 Z" fill="#6b21a8" />
-          <path d="M14 40 Q21 48 28 40 Q35 48 42 40 Q49 48 56 40 Q63 48 70 40 Q76 46 82 40" fill="#9333ea" />
-          <!-- جسم الواجهة والفاترينة والباب -->
-          <rect x="16" y="43" width="64" height="39" rx="5" fill="#ffffff" stroke="#581c87" stroke-width="2" />
-          <rect x="22" y="50" width="24" height="19" rx="3" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.5" />
-          <circle cx="34" cy="59" r="4" fill="#d8b4fe" />
-          <rect x="53" y="50" width="20" height="32" rx="3" fill="#581c87" />
-          <circle cx="69" cy="67" r="2" fill="#f3e8ff" />
-          <!-- رصيف صغير أسفل المحل -->
-          <rect x="10" y="82" width="76" height="4" rx="2" fill="#c4b5fd" />
-        </svg>
+      <div class="storefront-box">
+        <span class="storefront-label">shaker</span>
+        <div class="storefront-thumb" title="واجهة المحل - shaker">
+          <svg viewBox="0 0 96 96" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="88" height="88" rx="14" fill="#f3e8ff" />
+            <rect x="14" y="14" width="68" height="14" rx="5" fill="#581c87" />
+            <circle cx="24" cy="21" r="2.2" fill="#f3e8ff" />
+            <circle cx="72" cy="21" r="2.2" fill="#f3e8ff" />
+            <path d="M12 40 L18 28 H78 L84 40 Z" fill="#6b21a8" />
+            <path d="M14 40 Q21 48 28 40 Q35 48 42 40 Q49 48 56 40 Q63 48 70 40 Q76 46 82 40" fill="#9333ea" />
+            <rect x="16" y="43" width="64" height="39" rx="5" fill="#ffffff" stroke="#581c87" stroke-width="2" />
+            <rect x="22" y="50" width="24" height="19" rx="3" fill="#faf5ff" stroke="#7e22ce" stroke-width="1.5" />
+            <circle cx="34" cy="59" r="4" fill="#d8b4fe" />
+            <rect x="53" y="50" width="20" height="32" rx="3" fill="#581c87" />
+            <circle cx="69" cy="67" r="2" fill="#f3e8ff" />
+            <rect x="10" y="82" width="76" height="4" rx="2" fill="#c4b5fd" />
+          </svg>
+        </div>
       </div>
     </div>
     <div class="payment-notice">
