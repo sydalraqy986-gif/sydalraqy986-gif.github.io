@@ -1,3 +1,4 @@
+UXUY🇮🇶 Shakwq:
 .cart-total {
       margin-top: 10px;
       font-size: 1.1rem;
@@ -98,3 +99,117 @@
       <a href="terms.html">شروط الاستخدام</a>
     </div>
   </footer>
+
+<div class="modal-overlay" id="product-modal" onclick="closeProductModalOutside(event)">
+    <div class="cart-modal">
+      <div class="modal-header">
+        <h3>تأكيد إضافة المنتج</h3>
+        <button type="button" class="close-btn" onclick="closeProductModal()">✕</button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="modal-product-name">اسم المنتج</label>
+        <input type="text" id="modal-product-name" class="field-input" readonly />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="modal-product-color">اللون</label>
+        <select id="modal-product-color" class="field-select"></select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="modal-product-qty">الكمية</label>
+        <div class="qty-row">
+          <button type="button" class="qty-btn" onclick="changeModalQty(-1)">-</button>
+          <input type="number" id="modal-product-qty" class="qty-input" value="1" min="1" oninput="updateModalSubtotal()" />
+          <button type="button" class="qty-btn" onclick="changeModalQty(1)">+</button>
+        </div>
+      </div>
+
+      <div class="cart-total">
+        <span>سعر القطعة:</span>
+        <span id="modal-unit-price" style="direction: ltr;">0 π</span>
+      </div>
+      <div class="cart-total" style="margin-top: 6px;">
+        <span>المجموع:</span>
+        <span id="modal-subtotal-price" style="direction: ltr;">0 π</span>
+      </div>
+
+      <button type="button" class="confirm-add-btn" onclick="confirmAddToCart()">إضافة إلى السلة</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="cart-modal" onclick="closeCartOutside(event)">
+    <div class="cart-modal">
+      <div class="modal-header">
+        <h3>سلة المشتريات</h3>
+        <button type="button" class="close-btn" onclick="toggleCart()">✕</button>
+      </div>
+      <div id="cart-items"></div>
+      <div class="modal-payment-note">
+        تحقيق الدفع عملة بأي تصل للمحفضه قبل التسليم
+      </div>
+      <div class="cart-total">
+        <span>المجموع الكلي:</span>
+        <span id="cart-total-price" style="direction: ltr;">0 π</span>
+      </div>
+      <a
+        id="modal-whatsapp-link"
+        class="modal-wa-btn"
+        href="https://wa.me/9647707831539"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>💬 تواصل واتساب</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "9647707831539";
+
+    const products = [
+      {
+        id: 1,
+        category: "ملابس نسائية",
+        badge: "الأكثر طلباً",
+        shapes: ["coat", "blazer"],
+        shapeLabels: ["شكل 1: معطف كلاسيكي", "شكل 2: بليزر أنيق"],
+        title: "معطف طويل بقصة كلاسيكية",
+        desc: "تصميم راقٍ يمنح إطلالة شتوية فخمة وقصة مريحة وخامة دافئة ناعمة مناسبة للطلعات اليومية.",
+        price: 20,
+        colors: [
+          { name: "بيج رملي", hex: "#d6c5a9" },
+          { name: "بني داكن", hex: "#4a3525" },
+          { name: "كحلي ليلي", hex: "#0f172a" }
+        ]
+      },
+      {
+        id: 2,
+        category: "ملابس نسائية",
+        badge: "جديد",
+        shapes: ["blouse", "shirt"],
+        shapeLabels: ["شكل 1: بلوزة ناعمة", "شكل 2: قصة رسمية"],
+        title: "بلوزة نسائية حريرية ناعمة",
+        desc: "قصة أنيقة وخفيفة تناسب العمل والسهرات الخفيفة مع تفاصيل ناعمة على الأكمام.",
+        price: 14,
+        colors: [
+          { name: "وردي هادئ", hex: "#fbcfe8" },
+          { name: "أبيض لؤلؤي", hex: "#f8fafc" },
+          { name: "بنفسجي فاتح", hex: "#e9d5ff" }
+        ]
+      },
+      {
+        id: 3,
+        category: "ملابس نسائية",
+        badge: "مختار",
+        shapes: ["blazer", "coat"],
+        shapeLabels: ["شكل 1: بليزر عصري", "شكل 2: معطف طويل"],
+        title: "بليزر نسائي عصري",
+        desc: "تصميم مرتب يمنح مظهراً رسمياً أنيقاً وسهل التنسيق مع مختلف الإطلالات.",
+        price: 22,
+        colors: [
+          { name: "أسود أنيق", hex: "#111827" },
+          { name: "رمادي فاتح", hex: "#cbd5e1" }
+        ]
+      },
