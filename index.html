@@ -146,7 +146,7 @@
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .card-top {
@@ -165,17 +165,24 @@
       border-radius: 999px;
     }
 
-    .product-img {
-      display: block;
+    .coat-box {
       width: 100%;
-      height: 210px;
-      object-fit: cover;
-      border-radius: 12px;
-      background: #f0f9ff;
+      height: 170px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #bae6fd;
+    }
+
+    .coat-box svg {
+      width: 110px;
+      height: 110px;
     }
 
     .product-title {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       font-weight: 800;
       color: #0f172a;
     }
@@ -270,12 +277,12 @@
         <div class="card-top">
           <span class="badge">الأكثر طلباً</span>
         </div>
-        <img
-          class="product-img"
-          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Trench_coat.jpg/640px-Trench_coat.jpg"
-          alt="معطف كلاسيكي"
-          onerror="this.style.display='none'"
-        />
+        <div class="coat-box">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M42 18L60 32L78 18L98 34L90 56L82 52V102H38V52L30 56L22 34L42 18Z" fill="#d6b88c" stroke="#0369a1" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M60 32V102" stroke="#0369a1" stroke-width="2.5"/>
+          </svg>
+        </div>
         <h3 class="product-title">معطف كلاسيكي (Classic Trench Coat)</h3>
         <p class="product-desc">معطف أنيق بقصّة كلاسيكية مناسبة للإطلالات اليومية والمواسم الانتقالية.</p>
         <div class="product-footer">
@@ -286,12 +293,12 @@
 
       <div class="product-card" data-category="men">
         <div class="card-top"></div>
-        <img
-          class="product-img"
-          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Trench_coat.jpg/640px-Trench_coat.jpg"
-          alt="معطف كلاسيكي رجالي"
-          onerror="this.style.display='none'"
-        />
+        <div class="coat-box">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M40 18L60 34L80 18L100 35L92 58L82 54V102H38V54L28 58L20 35L40 18Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M60 34V102" stroke="#0369a1" stroke-width="2.5"/>
+          </svg>
+        </div>
         <h3 class="product-title">معطف كلاسيكي رجالي</h3>
         <p class="product-desc">تصميم عملي وخامة مريحة تناسب مختلف الأوقات.</p>
         <div class="product-footer">
