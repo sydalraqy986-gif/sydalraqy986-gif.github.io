@@ -611,7 +611,7 @@
 
     <div class="section-head">
       <h2>جميع المنتجات</h2>
-      <span id="product-count">8 منتج</span>
+      <span id="product-count">7 منتج</span>
     </div>
 
     <section class="showcase-card">
@@ -626,7 +626,7 @@
         <button class="arrow-btn" id="left-arrow" type="button" aria-label="التالي">&gt;</button>
       </div>
 
-      <div class="shape-caption" id="shape-caption">شكل 1 من 8: تشكيلة بدلات ومعاطف كلاسيكية</div>
+      <div class="shape-caption" id="shape-caption">شكل 1 من 7: تشكيلة بدلات ومعاطف كلاسيكية</div>
 
       <div class="product-meta">
         <span class="product-price" id="item-price">2.5 Pi</span>
@@ -899,18 +899,6 @@
         img: "images/gift-box.jpg",
         theme: "sky",
         colorName: "سمائي"
-      },
-      {
-        id: 8,
-        title: "مستلزمات أناقة وعناية يومية",
-        cat: "supplies",
-        iconType: "supplies",
-        badge: "عملي",
-        priceNum: 1.5,
-        priceText: "1.5 Pi",
-        img: "images/supplies-kit.jpg",
-        theme: "sky",
-        colorName: "سمائي"
       }
     ];
 
@@ -983,15 +971,6 @@
           </svg>
         `;
       }
-      if (type === "supplies") {
-        return `
-          <svg width="74" height="74" viewBox="0 0 120 120" fill="none">
-            <rect x="22" y="38" width="76" height="62" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="3.5"/>
-            <path d="M44 38V28C44 23.5 47.5 20 52 20H68C72.5 20 76 23.5 76 28V38" stroke="#0369a1" stroke-width="3.5"/>
-            <path d="M22 62H98" stroke="#0284c7" stroke-width="3"/>
-          </svg>
-        `;
-      }
       return `
         <svg width="74" height="74" viewBox="0 0 120 120" fill="none">
           <path d="M40 18L60 34L80 18L100 35L92 58L82 54V102H38V54L28 58L20 35L40 18Z" fill="#bae6fd" stroke="#0369a1" stroke-width="3.5" stroke-linejoin="round"/>
@@ -1008,9 +987,8 @@
           alt="${item.title}"
           onerror="this.style.display='none'; document.getElementById('fallback-${item.id}').style.display='flex';"
         />
-        <div class="fallback-art" id="fallback-${item.id}" style="display:none;">
+        <div class="fallback-art" id="fallback-${item.id}" style="display:flex;">
           ${getSpecialtySvg(item.iconType)}
-          <span>ارفع الصورة إلى ${item.img}</span>
         </div>
       `;
     }
