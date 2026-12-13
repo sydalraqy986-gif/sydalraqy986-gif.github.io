@@ -319,22 +319,6 @@
       display: block;
     }
 
-    .fallback-art {
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: linear-gradient(180deg, var(--soft-bg) 0%, var(--soft-pill) 100%);
-      color: var(--primary-dark);
-      font-weight: 700;
-      font-size: 0.84rem;
-      padding: 10px;
-      text-align: center;
-    }
-
     .shape-caption {
       background: #ffffff;
       color: #0f172a;
@@ -380,7 +364,6 @@
       background: var(--primary-dark);
     }
 
-    /* أزرار الألوان الـ 10 أسفل كل منتج */
     .color-bar {
       background: #ffffff;
       border-radius: 16px;
@@ -670,7 +653,7 @@
 
     <div class="section-head" id="products-section-head">
       <h2 id="active-section-title">جميع المنتجات</h2>
-      <span id="product-count">5 منتجات</span>
+      <span id="product-count">4 منتجات</span>
     </div>
 
     <section class="showcase-card" id="showcase-card">
@@ -685,7 +668,7 @@
         <button class="arrow-btn" id="left-arrow" type="button" aria-label="التالي">&gt;</button>
       </div>
 
-      <div class="shape-caption" id="shape-caption">شكل 1 من 5: تشكيلة بدلات ومعاطف كلاسيكية</div>
+      <div class="shape-caption" id="shape-caption">شكل 1 من 4: تشكيلة بدلات ومعاطف كلاسيكية</div>
 
       <div class="product-meta">
         <span class="product-price" id="item-price">2.5 Pi</span>
@@ -762,106 +745,16 @@
     const WHATSAPP_NUMBER = "9647707831539";
 
     const THEMES = {
-      sky: {
-        bgTop: "#e0f2fe",
-        bgBot: "#bae6fd",
-        primary: "#0284c7",
-        primaryDark: "#0369a1",
-        softBg: "#f0f9ff",
-        softPill: "#e0f2fe",
-        borderSoft: "#bae6fd",
-        shadow: "rgba(2, 132, 199, 0.25)"
-      },
-      purple: {
-        bgTop: "#f3e8ff",
-        bgBot: "#e9d5ff",
-        primary: "#7e22ce",
-        primaryDark: "#6b21a8",
-        softBg: "#faf5ff",
-        softPill: "#f3e8ff",
-        borderSoft: "#d8b4fe",
-        shadow: "rgba(126, 34, 206, 0.25)"
-      },
-      pink: {
-        bgTop: "#fce7f3",
-        bgBot: "#fbcfe8",
-        primary: "#db2777",
-        primaryDark: "#be185d",
-        softBg: "#fdf2f8",
-        softPill: "#fce7f3",
-        borderSoft: "#f9a8d4",
-        shadow: "rgba(219, 39, 119, 0.25)"
-      },
-      green: {
-        bgTop: "#d1fae5",
-        bgBot: "#a7f3d0",
-        primary: "#059669",
-        primaryDark: "#047857",
-        softBg: "#ecfdf5",
-        softPill: "#d1fae5",
-        borderSoft: "#6ee7b7",
-        shadow: "rgba(5, 150, 105, 0.25)"
-      },
-      gold: {
-        bgTop: "#fef3c7",
-        bgBot: "#fde68a",
-        primary: "#d97706",
-        primaryDark: "#b45309",
-        softBg: "#fffbeb",
-        softPill: "#fef3c7",
-        borderSoft: "#fcd34d",
-        shadow: "rgba(217, 119, 6, 0.25)"
-      },
-      slate: {
-        bgTop: "#e2e8f0",
-        bgBot: "#cbd5e1",
-        primary: "#475569",
-        primaryDark: "#334155",
-        softBg: "#f8fafc",
-        softPill: "#e2e8f0",
-        borderSoft: "#cbd5e1",
-        shadow: "rgba(71, 85, 105, 0.25)"
-      },
-      red: {
-        bgTop: "#fee2e2",
-        bgBot: "#fecaca",
-        primary: "#dc2626",
-        primaryDark: "#b91c1c",
-        softBg: "#fef2f2",
-        softPill: "#fee2e2",
-        borderSoft: "#fca5a5",
-        shadow: "rgba(220, 38, 38, 0.25)"
-      },
-      royal: {
-        bgTop: "#dbeafe",
-        bgBot: "#bfdbfe",
-        primary: "#1d4ed8",
-        primaryDark: "#1e40af",
-        softBg: "#eff6ff",
-        softPill: "#dbeafe",
-        borderSoft: "#93c5fd",
-        shadow: "rgba(29, 78, 216, 0.25)"
-      },
-      teal: {
-        bgTop: "#ccfbf1",
-        bgBot: "#99f6e4",
-        primary: "#0d9488",
-        primaryDark: "#0f766e",
-        softBg: "#f0fdfa",
-        softPill: "#ccfbf1",
-        borderSoft: "#5eead4",
-        shadow: "rgba(13, 148, 136, 0.25)"
-      },
-      brown: {
-        bgTop: "#fef3c7",
-        bgBot: "#fed7aa",
-        primary: "#78350f",
-        primaryDark: "#451a03",
-        softBg: "#fff7ed",
-        softPill: "#ffedd5",
-        borderSoft: "#fdba74",
-        shadow: "rgba(120, 53, 15, 0.25)"
-      }
+      sky: { bgTop: "#e0f2fe", bgBot: "#bae6fd", primary: "#0284c7", primaryDark: "#0369a1", softBg: "#f0f9ff", softPill: "#e0f2fe", borderSoft: "#bae6fd", shadow: "rgba(2, 132, 199, 0.25)" },
+      purple: { bgTop: "#f3e8ff", bgBot: "#e9d5ff", primary: "#7e22ce", primaryDark: "#6b21a8", softBg: "#faf5ff", softPill: "#f3e8ff", borderSoft: "#d8b4fe", shadow: "rgba(126, 34, 206, 0.25)" },
+      pink: { bgTop: "#fce7f3", bgBot: "#fbcfe8", primary: "#db2777", primaryDark: "#be185d", softBg: "#fdf2f8", softPill: "#fce7f3", borderSoft: "#f9a8d4", shadow: "rgba(219, 39, 119, 0.25)" },
+      green: { bgTop: "#d1fae5", bgBot: "#a7f3d0", primary: "#059669", primaryDark: "#047857", softBg: "#ecfdf5", softPill: "#d1fae5", borderSoft: "#6ee7b7", shadow: "rgba(5, 150, 105, 0.25)" },
+      gold: { bgTop: "#fef3c7", bgBot: "#fde68a", primary: "#d97706", primaryDark: "#b45309", softBg: "#fffbeb", softPill: "#fef3c7", borderSoft: "#fcd34d", shadow: "rgba(217, 119, 6, 0.25)" },
+      slate: { bgTop: "#e2e8f0", bgBot: "#cbd5e1", primary: "#475569", primaryDark: "#334155", softBg: "#f8fafc", softPill: "#e2e8f0", borderSoft: "#cbd5e1", shadow: "rgba(71, 85, 105, 0.25)" },
+      red: { bgTop: "#fee2e2", bgBot: "#fecaca", primary: "#dc2626", primaryDark: "#b91c1c", softBg: "#fef2f2", softPill: "#fee2e2", borderSoft: "#fca5a5", shadow: "rgba(220, 38, 38, 0.25)" },
+      royal: { bgTop: "#dbeafe", bgBot: "#bfdbfe", primary: "#1d4ed8", primaryDark: "#1e40af", softBg: "#eff6ff", softPill: "#dbeafe", borderSoft: "#93c5fd", shadow: "rgba(29, 78, 216, 0.25)" },
+      teal: { bgTop: "#ccfbf1", bgBot: "#99f6e4", primary: "#0d9488", primaryDark: "#0f766e", softBg: "#f0fdfa", softPill: "#ccfbf1", borderSoft: "#5eead4", shadow: "rgba(13, 148, 136, 0.25)" },
+      brown: { bgTop: "#fef3c7", bgBot: "#fed7aa", primary: "#78350f", primaryDark: "#451a03", softBg: "#fff7ed", softPill: "#ffedd5", borderSoft: "#fdba74", shadow: "rgba(120, 53, 15, 0.25)" }
     };
 
     const CAT_NAMES = {
@@ -880,51 +773,40 @@
         badge: "الأكثر طلباً",
         priceNum: 2.5,
         priceText: "2.5 Pi",
-        img: "images/1000194342.jpg",
+        img: "1797149223084.jpg",
         theme: "sky",
         colorName: "سمائي"
       },
       {
         id: 2,
-        title: "طقم بليزر كتان وبنطال أنيق",
-        cat: "men",
-        badge: "مميز",
-        priceNum: 2.2,
-        priceText: "2.2 Pi",
-        img: "images/1000194341.jpg",
-        theme: "sky",
-        colorName: "سمائي"
-      },
-      {
-        id: 3,
         title: "جاكيت رسمي بيج أنيق",
         cat: "women",
         badge: "جديد",
         priceNum: 1.9,
         priceText: "1.9 Pi",
-        img: "images/1000194337.jpg",
+        img: "1797149233449.jpg",
         theme: "sky",
         colorName: "سمائي"
       },
       {
-        id: 4,
+        id: 3,
         title: "ساعة يد جلدية كلاسيكية",
         cat: "accessories",
         badge: "متوفر",
         priceNum: 1.4,
         priceText: "1.4 Pi",
-        img: "images/1000194340.jpg",
+        img: "1797149242471.jpg",
         theme: "sky",
         colorName: "سمائي"
       },
       {
-        id: 5,
+        id: 4,
         title: "عطر عود ملكي - ركن الأناقة",
         cat: "perfumes",
         badge: "الأكثر طلباً",
         priceNum: 2.8,
         priceText: "2.8 Pi",
-        img: "images/1000194339.jpg",
+        img: "1797149286544.jpg",
         theme: "sky",
         colorName: "سمائي"
       }
