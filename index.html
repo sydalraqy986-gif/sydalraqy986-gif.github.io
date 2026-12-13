@@ -191,12 +191,27 @@
 
     .card-top {
       background-color: #f3f0f8;
-      height: 175px;
+      height: 185px;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 12px;
+    }
+
+    .garment-svg {
+      width: 126px;
+      height: 126px;
+      filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.12));
+    }
+
+    .garment-fill {
+      transition: fill 0.25s ease;
+    }
+
+    .garment-emoji {
       font-size: 4.5rem;
+      line-height: 1;
     }
 
     .badge {
@@ -209,6 +224,7 @@
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: bold;
+      z-index: 2;
     }
 
     .card-body {
@@ -633,6 +649,7 @@
         id: 1,
         category: "ملابس نسائية",
         badge: "الأكثر طلباً",
+        shape: "coat",
         icon: "👗",
         title: "معطف طويل بقصة كلاسيكية",
         desc: "تصميم راقٍ يمنح إطلالة شتوية فخمة وقصة مريحة وخامة دافئة ناعمة مناسبة للطلعات اليومية.",
@@ -647,6 +664,7 @@
         id: 2,
         category: "ملابس نسائية",
         badge: "جديد",
+        shape: "shirt",
         icon: "👚",
         title: "بلوزة نسائية حريرية ناعمة",
         desc: "قصة أنيقة وخفيفة تناسب العمل والسهرات الخفيفة مع تفاصيل ناعمة على الأكمام.",
@@ -661,6 +679,7 @@
         id: 3,
         category: "ملابس نسائية",
         badge: "مختار",
+        shape: "blazer",
         icon: "🧥",
         title: "بليزر نسائي عصري",
         desc: "تصميم مرتب يمنح مظهراً رسمياً أنيقاً وسهل التنسيق مع مختلف الإطلالات.",
@@ -674,6 +693,7 @@
         id: 4,
         category: "ملابس رجالية",
         badge: "جديد",
+        shape: "blazer",
         icon: "🧥",
         title: "جاكيت رجالي عصري",
         desc: "خامة متينة وأنيقة تناسب العمل والمناسبات اليومية بتفصيل دقيق ومريح.",
@@ -688,6 +708,7 @@
         id: 5,
         category: "ملابس رجالية",
         badge: "عملي",
+        shape: "shirt",
         icon: "👔",
         title: "قميص رجالي قطني رسمي",
         desc: "قصة مريحة وقماش ناعم لا يتجعد بسهولة ومناسب للإطلالات اليومية والرسمية.",
@@ -702,6 +723,7 @@
         id: 6,
         category: "ملابس رجالية",
         badge: "الأكثر طلباً",
+        shape: "shirt",
         icon: "👕",
         title: "هودي رجالي شتوي مريح",
         desc: "بطانة داخلية دافئة وقبعة عملية مثالية لأيام البرد والطلعات المريحة.",
@@ -715,6 +737,7 @@
         id: 19,
         category: "ملابس رجالية",
         badge: "تشكيلة جديدة",
+        shape: "blazer",
         icon: "🧥",
         title: "بليزر كتان رجالي",
         desc: "بليزر رجالي أنيق بقماش كتاني ناعم وأزرار أمامية بارزة لإطلالة راقية ومريحة.",
@@ -729,6 +752,7 @@
         id: 20,
         category: "ملابس رجالية",
         badge: "تشكيلة جديدة",
+        shape: "pants",
         icon: "👖",
         title: "بنطال قماش رجالي",
         desc: "بنطال رجالي بقصة مستقيمة ومريحة مع طيات أمامية أنيقة تناسب الإطلالات الكلاسيكية والعصرية.",
@@ -743,6 +767,7 @@
         id: 21,
         category: "ملابس رجالية",
         badge: "جديد",
+        shape: "blazer",
         icon: "🧥",
         title: "بليزر صوف رجالي",
         desc: "بليزر رجالي صوفي بقصة منظمة وجيوب أمامية بأغطية لإطلالة أنيقة في الأجواء المعتدلة والباردة.",
@@ -756,6 +781,7 @@
         id: 22,
         category: "ملابس رجالية",
         badge: "رسمي",
+        shape: "shirt",
         icon: "👔",
         title: "قميص أبيض رسمي رجالي",
         desc: "قميص رجالي أبيض بياقة كلاسيكية وأكمام طويلة بملمس ناعم يسهل تنسيقه مع البليزر أو المعطف.",
@@ -769,6 +795,7 @@
         id: 23,
         category: "ملابس رجالية",
         badge: "مميز",
+        shape: "coat",
         icon: "🧥",
         title: "معطف ترينش رجالي",
         desc: "معطف رجالي طويل بحزام خصر وأحزمة أكمام بتفاصيل كلاسيكية فاخرة تناسب الإطلالات الرسمية واليومية.",
@@ -947,6 +974,55 @@
     let currentCategory = "الكل";
     let activeModalProduct = null;
 
+    function getGarmentVisual(product, colorHex) {
+      if (!product.shape) {
+        return `<span class="garment-emoji">${product.icon}</span>`;
+      }
+
+      if (product.shape === "blazer") {
+        return `
+          <svg class="garment-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <path class="garment-fill" d="M38 18 L60 28 L82 18 L104 34 L95 62 L84 56 L84 104 L36 104 L36 56 L25 62 L16 34 Z" fill="${colorHex}" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M60 28 L46 58 L56 64 L60 44 L64 64 L74 58 Z" fill="rgba(255,255,255,0.22)" stroke="#334155" stroke-width="2"/>
+            <circle cx="60" cy="74" r="2.5" fill="#334155"/>
+            <circle cx="60" cy="88" r="2.5" fill="#334155"/>
+          </svg>
+        `;
+      }
+
+      if (product.shape === "shirt") {
+        return `
+          <svg class="garment-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <path class="garment-fill" d="M40 20 L60 28 L80 20 L103 35 L94 60 L82 54 L82 103 L38 103 L38 54 L26 60 L17 35 Z" fill="${colorHex}" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M48 23 L60 36 L72 23" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round"/>
+            <line x1="60" y1="36" x2="60" y2="103" stroke="#334155" stroke-width="1.8" stroke-dasharray="3 3"/>
+          </svg>
+        `;
+      }
+
+      if (product.shape === "coat") {
+        return `
+          <svg class="garment-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <path class="garment-fill" d="M41 16 L60 24 L79 16 L101 32 L91 58 L81 52 L88 106 L63 106 L60 66 L57 106 L32 106 L39 52 L29 58 L19 32 Z" fill="${colorHex}" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+            <rect x="37" y="64" width="46" height="8" rx="3" fill="rgba(0,0,0,0.22)" stroke="#334155" stroke-width="1.8"/>
+          </svg>
+        `;
+      }
+
+      if (product.shape === "pants") {
+        return `
+          <svg class="garment-svg" viewBox="0 0 120 120" aria-hidden="true">
+            <path class="garment-fill" d="M35 18 L85 18 L92 104 L65 104 L60 52 L55 104 L28 104 Z" fill="${colorHex}" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
+            <line x1="35" y1="28" x2="85" y2="28" stroke="#334155" stroke-width="2"/>
+            <line x1="48" y1="28" x2="46" y2="48" stroke="#334155" stroke-width="1.8"/>
+            <line x1="72" y1="28" x2="74" y2="48" stroke="#334155" stroke-width="1.8"/>
+          </svg>
+        `;
+      }
+
+      return `<span class="garment-emoji">${product.icon}</span>`;
+    }
+
     function buildWhatsAppUrl() {
       let msg = "مرحباً ركن الأناقة ✨\n";
       if (cart.length > 0) {
@@ -983,6 +1059,7 @@
 
       grid.innerHTML = filtered.map(product => {
         const currentColor = selectedColors[product.id];
+        const currentColorObj = product.colors.find(c => c.name === currentColor) || product.colors[0];
         const swatchesHtml = product.colors.map(c => `
           <span
             class="swatch ${c.name === currentColor ? 'active' : ''}"
@@ -996,7 +1073,7 @@
           <div class="product-card">
             <div class="card-top">
               <span class="badge">${product.badge}</span>
-              <span>${product.icon}</span>
+              ${getGarmentVisual(product, currentColorObj.hex)}
             </div>
             <div class="card-body">
               <div class="category-label">${product.category}</div>
