@@ -61,6 +61,7 @@
       transition: transform 0.2s;
       text-align: center;
       line-height: 1.2;
+      border: none;
     }
 
     .cart-circle:active {
@@ -196,7 +197,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 4.5rem;
+      padding: 12px;
+    }
+
+    .card-top svg {
+      width: 125px;
+      height: 125px;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.12));
+    }
+
+    .card-top svg .garment-fill {
+      transition: fill 0.22s ease;
     }
 
     .badge {
@@ -253,6 +264,7 @@
       display: flex;
       gap: 10px;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .swatch {
@@ -260,7 +272,7 @@
       height: 28px;
       border-radius: 50%;
       cursor: pointer;
-      border: 2px solid transparent;
+      border: 2px solid #e5e7eb;
       transition: transform 0.15s;
     }
 
@@ -366,7 +378,6 @@
       cursor: pointer;
     }
 
-    /* حقول تفاصيل الإضافة للزبون */
     .field-group {
       margin-bottom: 14px;
     }
@@ -450,6 +461,7 @@
       align-items: center;
       padding: 8px 0;
       border-bottom: 1px solid #f3f4f6;
+      gap: 8px;
     }
 
     .remove-btn {
@@ -509,10 +521,10 @@
 
   <!-- الهيدر -->
   <header>
-    <div class="cart-circle" onclick="toggleCart()">
+    <button type="button" class="cart-circle" onclick="toggleCart()">
       <span class="cart-icon">🛒</span>
       <span>السلة ( <span id="cart-count">0</span> )</span>
-    </div>
+    </button>
     <div class="header-info">
       <h1>ركن الأناقة</h1>
     </div>
@@ -529,14 +541,14 @@
 
   <!-- أزرار التصنيفات -->
   <div class="categories-bar" id="categories-bar">
-    <button class="cat-btn active" onclick="filterCategory('الكل', this)">الكل</button>
-    <button class="cat-btn" onclick="filterCategory('ملابس نسائية', this)">ملابس نسائية</button>
-    <button class="cat-btn" onclick="filterCategory('ملابس رجالية', this)">ملابس رجالية</button>
-    <button class="cat-btn" onclick="filterCategory('ملابس داخلية', this)">ملابس داخلية</button>
-    <button class="cat-btn" onclick="filterCategory('عطور', this)">عطور</button>
-    <button class="cat-btn" onclick="filterCategory('إكسسوارات', this)">إكسسوارات</button>
-    <button class="cat-btn" onclick="filterCategory('هدايا', this)">هدايا</button>
-    <button class="cat-btn" onclick="filterCategory('مستلزمات', this)">مستلزمات</button>
+    <button type="button" class="cat-btn active" onclick="filterCategory('الكل', this)">الكل</button>
+    <button type="button" class="cat-btn" onclick="filterCategory('ملابس نسائية', this)">ملابس نسائية</button>
+    <button type="button" class="cat-btn" onclick="filterCategory('ملابس رجالية', this)">ملابس رجالية</button>
+    <button type="button" class="cat-btn" onclick="filterCategory('ملابس داخلية', this)">ملابس داخلية</button>
+    <button type="button" class="cat-btn" onclick="filterCategory('عطور', this)">عطور</button>
+    <button type="button" class="cat-btn" onclick="filterCategory('إكسسوارات', this)">إكسسوارات</button>
+    <button type="button" class="cat-btn" onclick="filterCategory('هدايا', this)">هدايا</button>
+    <button type="button" class="cat-btn" onclick="filterCategory('مستلزمات', this)">مستلزمات</button>
   </div>
 
   <!-- عنوان القسم النشط -->
@@ -563,7 +575,7 @@
     <div class="cart-modal">
       <div class="modal-header">
         <h3>تأكيد إضافة المنتج</h3>
-        <button class="close-btn" onclick="closeProductModal()">✕</button>
+        <button type="button" class="close-btn" onclick="closeProductModal()">✕</button>
       </div>
 
       <div class="field-group">
@@ -603,7 +615,7 @@
     <div class="cart-modal">
       <div class="modal-header">
         <h3>سلة المشتريات</h3>
-        <button class="close-btn" onclick="toggleCart()">✕</button>
+        <button type="button" class="close-btn" onclick="toggleCart()">✕</button>
       </div>
       <div id="cart-items"></div>
       <div class="modal-payment-note">
@@ -633,7 +645,7 @@
         id: 1,
         category: "ملابس نسائية",
         badge: "الأكثر طلباً",
-        icon: "👗",
+        styleType: "coat",
         title: "معطف طويل بقصة كلاسيكية",
         desc: "تصميم راقٍ يمنح إطلالة شتوية فخمة وقصة مريحة وخامة دافئة ناعمة مناسبة للطلعات اليومية.",
         price: 20,
@@ -647,7 +659,7 @@
         id: 2,
         category: "ملابس نسائية",
         badge: "جديد",
-        icon: "👚",
+        styleType: "blouse",
         title: "بلوزة نسائية حريرية ناعمة",
         desc: "قصة أنيقة وخفيفة تناسب العمل والسهرات الخفيفة مع تفاصيل ناعمة على الأكمام.",
         price: 14,
@@ -661,7 +673,7 @@
         id: 3,
         category: "ملابس نسائية",
         badge: "مختار",
-        icon: "🧥",
+        styleType: "blazer",
         title: "بليزر نسائي عصري",
         desc: "تصميم مرتب يمنح مظهراً رسمياً أنيقاً وسهل التنسيق مع مختلف الإطلالات.",
         price: 22,
@@ -674,7 +686,7 @@
         id: 4,
         category: "ملابس رجالية",
         badge: "جديد",
-        icon: "🧥",
+        styleType: "blazer",
         title: "جاكيت رجالي عصري",
         desc: "خامة متينة وأنيقة تناسب العمل والمناسبات اليومية بتفصيل دقيق ومريح.",
         price: 18,
@@ -688,7 +700,7 @@
         id: 5,
         category: "ملابس رجالية",
         badge: "عملي",
-        icon: "👔",
+        styleType: "shirt",
         title: "قميص رجالي قطني رسمي",
         desc: "قصة مريحة وقماش ناعم لا يتجعد بسهولة ومناسب للإطلالات اليومية والرسمية.",
         price: 13,
@@ -702,7 +714,7 @@
         id: 6,
         category: "ملابس رجالية",
         badge: "الأكثر طلباً",
-        icon: "👕",
+        styleType: "blouse",
         title: "هودي رجالي شتوي مريح",
         desc: "بطانة داخلية دافئة وقبعة عملية مثالية لأيام البرد والطلعات المريحة.",
         price: 16,
@@ -715,7 +727,7 @@
         id: 19,
         category: "ملابس رجالية",
         badge: "تشكيلة جديدة",
-        icon: "🧥",
+        styleType: "blazer",
         title: "بليزر كتان رجالي",
         desc: "بليزر رجالي أنيق بقماش كتاني ناعم وأزرار أمامية بارزة لإطلالة راقية ومريحة.",
         price: 24,
@@ -729,7 +741,7 @@
         id: 20,
         category: "ملابس رجالية",
         badge: "تشكيلة جديدة",
-        icon: "👖",
+        styleType: "pants",
         title: "بنطال قماش رجالي",
         desc: "بنطال رجالي بقصة مستقيمة ومريحة مع طيات أمامية أنيقة تناسب الإطلالات الكلاسيكية والعصرية.",
         price: 17,
@@ -743,7 +755,7 @@
         id: 21,
         category: "ملابس رجالية",
         badge: "جديد",
-        icon: "🧥",
+        styleType: "blazer",
         title: "بليزر صوف رجالي",
         desc: "بليزر رجالي صوفي بقصة منظمة وجيوب أمامية بأغطية لإطلالة أنيقة في الأجواء المعتدلة والباردة.",
         price: 26,
@@ -756,7 +768,7 @@
         id: 22,
         category: "ملابس رجالية",
         badge: "رسمي",
-        icon: "👔",
+        styleType: "shirt",
         title: "قميص أبيض رسمي رجالي",
         desc: "قميص رجالي أبيض بياقة كلاسيكية وأكمام طويلة بملمس ناعم يسهل تنسيقه مع البليزر أو المعطف.",
         price: 14,
@@ -769,7 +781,7 @@
         id: 23,
         category: "ملابس رجالية",
         badge: "مميز",
-        icon: "🧥",
+        styleType: "coat",
         title: "معطف ترينش رجالي",
         desc: "معطف رجالي طويل بحزام خصر وأحزمة أكمام بتفاصيل كلاسيكية فاخرة تناسب الإطلالات الرسمية واليومية.",
         price: 28,
@@ -782,191 +794,73 @@
         id: 7,
         category: "ملابس داخلية",
         badge: "قطن 100%",
-        icon: "🧶",
+        styleType: "blouse",
         title: "طقم ملابس داخلية قطنية",
         desc: "نسيج قطني ناعم يسمح بالتهوية ويوفر راحة فائقة طوال اليوم.",
         price: 8,
         colors: [
           { name: "أبيض ناصع", hex: "#e5e7eb" },
-          { name: "رمادي فاتح", hex: "#9ca3af" },
-          { name: "أسود", hex: "#111827" }
-        ]
-      },
-      {
-        id: 8,
-        category: "ملابس داخلية",
-        badge: "ناعم",
-        icon: "🧦",
-        title: "مجموعة جوارب قطنية مريحة",
-        desc: "مرونة عالية وحافة مريحة لا تسبب ضغطاً أثناء المشي أو الحركة اليومية.",
-        price: 5,
-        colors: [
-          { name: "أسود", hex: "#1f2937" },
-          { name: "أبيض", hex: "#f3f4f6" }
-        ]
-      },
-      {
-        id: 9,
-        category: "عطور",
-        badge: "فواح",
-        icon: "✨",
-        title: "عطر عود ملكي فاخر",
-        desc: "مزيج شرقي دافئ من العود والعنبر والمسك يدوم لساعات طويلة.",
-        price: 15,
-        colors: [
-          { name: "ذهبي ملكي", hex: "#ca8a04" },
-          { name: "عنبري", hex: "#9a3412" }
-        ]
-      },
-      {
-        id: 10,
-        category: "عطور",
-        badge: "منعش",
-        icon: "🌸",
-        title: "عطر زهور البنفسج والياسمين",
-        desc: "رائحة زهرية ناعمة ومنعشة تمنح إحساساً بالحيوية والأناقة طوال اليوم.",
-        price: 14,
-        colors: [
-          { name: "بنفسجي", hex: "#7e22ce" },
-          { name: "وردي", hex: "#ec4899" }
-        ]
-      },
-      {
-        id: 11,
-        category: "عطور",
-        badge: "ثبات عالي",
-        icon: "🪵",
-        title: "عطر خشب الصندل والفانيليا",
-        desc: "تركيبة متوازنة تجمع بين دفء الأخشاب ولمسة فانيليا ناعمة جذابة.",
-        price: 17,
-        colors: [
-          { name: "بني دافئ", hex: "#78350f" },
-          { name: "كريمي", hex: "#fde68a" }
-        ]
-      },
-      {
-        id: 12,
-        category: "إكسسوارات",
-        badge: "مميز",
-        icon: "⌚",
-        title: "ساعة يد كلاسيكية أنيقة",
-        desc: "مقاومة للماء بتصميم معدني لامع يناسب الإطلالات الرسمية واليومية.",
-        price: 12,
-        colors: [
-          { name: "فضي", hex: "#94a3b8" },
-          { name: "ذهبي", hex: "#eab308" },
-          { name: "أسود", hex: "#1e293b" }
-        ]
-      },
-      {
-        id: 13,
-        category: "إكسسوارات",
-        badge: "أنيق",
-        icon: "🕶️",
-        title: "نظارة شمسية عصرية",
-        desc: "عدسات مريحة للعين مع إطار خفيف وعصري يناسب مختلف أشكال الوجه.",
-        price: 9,
-        colors: [
-          { name: "أسود", hex: "#09090b" },
-          { name: "بني شفاف", hex: "#92400e" }
-        ]
-      },
-      {
-        id: 14,
-        category: "إكسسوارات",
-        badge: "جديد",
-        icon: "💍",
-        title: "طقم أساور وخواتم أنيقة",
-        desc: "تصميم ناعم يضيف لمسة فخامة بسيطة لإطلالتك اليومية أو في المناسبات.",
-        price: 11,
-        colors: [
-          { name: "ذهبي", hex: "#f59e0b" },
-          { name: "فضي", hex: "#cbd5e1" }
-        ]
-      },
-      {
-        id: 15,
-        category: "هدايا",
-        badge: "تغليف مجاني",
-        icon: "🎁",
-        title: "صندوق هدايا متكامل",
-        desc: "بوكس هدايا فاخر يضم عطراً وإكسسواراً مع بطاقة إهداء بتغليف أنيق.",
-        price: 25,
-        colors: [
-          { name: "بنفسجي ملكي", hex: "#6b21a8" },
-          { name: "وردي هادئ", hex: "#db2777" }
-        ]
-      },
-      {
-        id: 16,
-        category: "هدايا",
-        badge: "خاص",
-        icon: "🎀",
-        title: "باقة إهداء فاخرة للمناسبات",
-        desc: "تشكيلة مختارة بعناية ومغلفة بشريط أنيق لتقديمها كهدية مميزة.",
-        price: 22,
-        colors: [
-          { name: "أحمر مخملي", hex: "#991b1b" },
-          { name: "بنفسجي", hex: "#581c87" }
-        ]
-      },
-      {
-        id: 17,
-        category: "مستلزمات",
-        badge: "عملي",
-        icon: "👜",
-        title: "حقيبة تنظيم مستلزمات السفر",
-        desc: "حقيبة عملية متعددة الجيوب لترتيب المستلزمات الشخصية والعطور بسهولة.",
-        price: 10,
-        colors: [
-          { name: "بيج", hex: "#d6c5a9" },
-          { name: "كحلي", hex: "#1e3a8a" }
-        ]
-      },
-      {
-        id: 18,
-        category: "مستلزمات",
-        badge: "يومي",
-        icon: "🧴",
-        title: "مجموعة عناية شخصية يومية",
-        desc: "مستلزمات عملية ومرتبة للعناية اليومية في المنزل أو أثناء التنقل.",
-        price: 12,
-        colors: [
-          { name: "أبيض", hex: "#f1f5f9" },
-          { name: "بنفسجي فاتح", hex: "#ddd6fe" }
+          { name: "رمادي فاتح", hex: "#cbd5e1" },
+          { name: "أسود", hex: "#1f2937" }
         ]
       }
     ];
 
     const selectedColors = {};
-    products.forEach(p => {
+    let currentCategory = "الكل";
+    let cart = [];
+    let pendingProduct = null;
+
+    products.forEach((p) => {
       selectedColors[p.id] = p.colors[0].name;
     });
 
-    let cart = [];
-    let currentCategory = "الكل";
-    let activeModalProduct = null;
-
-    function buildWhatsAppUrl() {
-      let msg = "مرحباً ركن الأناقة ✨\n";
-      if (cart.length > 0) {
-        const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-        msg += "طلبي من السلة:\n";
-        cart.forEach((item, index) => {
-          msg += `${index + 1}. ${item.title} - اللون: ${item.chosenColor} - الكمية: ${item.qty} (${item.price * item.qty} π)\n`;
-        });
-        msg += `المجموع: ${total} π\n`;
-      } else {
-        msg += "أرغب بالتواصل بخصوص منتجات المتجر.\n";
-      }
-      msg += "تحقيق الدفع عملة بأي المعدنه تصل للمحفضه قبل التسليم";
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    function getActiveColorObj(product) {
+      const chosenName = selectedColors[product.id];
+      return product.colors.find((c) => c.name === chosenName) || product.colors[0];
     }
 
-    function updateWhatsAppLink() {
-      const url = buildWhatsAppUrl();
-      const modalWaEl = document.getElementById("modal-whatsapp-link");
-      if (modalWaEl) modalWaEl.href = url;
+    function renderPieceSvg(styleType, hex) {
+      if (styleType === "pants") {
+        return `
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <path class="garment-fill" d="M32 16 H88 L96 104 H66 L60 52 L54 104 H24 Z" fill="${hex}" stroke="#374151" stroke-width="2.5" />
+            <line x1="60" y1="16" x2="60" y2="52" stroke="#374151" stroke-width="2" opacity="0.5" />
+          </svg>
+        `;
+      }
+
+      if (styleType === "shirt") {
+        return `
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <path class="garment-fill" d="M38 20 L60 32 L82 20 L106 40 L94 64 L82 54 V102 H38 V54 L26 64 L14 40 Z" fill="${hex}" stroke="#374151" stroke-width="2.5" />
+            <line x1="60" y1="32" x2="60" y2="102" stroke="#374151" stroke-width="2" opacity="0.45" />
+          </svg>
+        `;
+      }
+
+      if (styleType === "blouse") {
+        return `
+          <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <path class="garment-fill" d="M40 22 Q60 34 80 22 L104 42 L92 64 L80 54 L85 98 H35 L40 54 L28 64 L16 42 Z" fill="${hex}" stroke="#374151" stroke-width="2.5" />
+          </svg>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <path class="garment-fill" d="M40 18 L60 30 L80 18 L106 42 L95 72 L81 64 L84 106 H36 L39 64 L25 72 L14 42 Z" fill="${hex}" stroke="#374151" stroke-width="2.5" />
+          <path d="M48 22 L60 48 L72 22" fill="none" stroke="#374151" stroke-width="2" opacity="0.5" />
+          <rect x="37" y="72" width="46" height="7" rx="3" fill="#ffffff" opacity="0.45" />
+        </svg>
+      `;
+    }
+
+    function filterCategory(category, btnEl) {
+      currentCategory = category;
+      document.querySelectorAll(".cat-btn").forEach((btn) => btn.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderProducts();
     }
 
     function renderProducts() {
@@ -974,46 +868,56 @@
       const titleEl = document.getElementById("active-section-title");
       const countEl = document.getElementById("active-section-count");
 
-      const filtered = currentCategory === "الكل"
-        ? products
-        : products.filter(p => p.category === currentCategory);
+      const filtered =
+        currentCategory === "الكل"
+          ? products
+          : products.filter((p) => p.category === currentCategory);
 
-      titleEl.textContent = currentCategory === "الكل" ? "جميع المنتجات" : `قسم ${currentCategory}`;
+      titleEl.textContent = currentCategory === "الكل" ? "جميع المنتجات" : currentCategory;
       countEl.textContent = `${filtered.length} منتج`;
 
-      grid.innerHTML = filtered.map(product => {
-        const currentColor = selectedColors[product.id];
-        const swatchesHtml = product.colors.map(c => `
-          <span
-            class="swatch ${c.name === currentColor ? 'active' : ''}"
-            style="background-color: ${c.hex};"
-            title="${c.name}"
-            onclick="selectColor(${product.id}, '${c.name}')"
-          ></span>
-        `).join("");
+      grid.innerHTML = filtered
+        .map((p) => {
+          const activeColorObj = getActiveColorObj(p);
 
-        return `
-          <div class="product-card">
-            <div class="card-top">
-              <span class="badge">${product.badge}</span>
-              <span>${product.icon}</span>
-            </div>
-            <div class="card-body">
-              <div class="category-label">${product.category}</div>
-              <h3 class="product-title">${product.title}</h3>
-              <p class="product-desc">${product.desc}</p>
-              <div class="color-section">
-                <div class="selected-color-text">اللون المختار: ${currentColor}</div>
-                <div class="swatches">${swatchesHtml}</div>
+          const swatchesHtml = p.colors
+            .map(
+              (c) => `
+              <button
+                type="button"
+                class="swatch ${c.name === activeColorObj.name ? "active" : ""}"
+                style="background-color: ${c.hex};"
+                title="${c.name}"
+                aria-label="${c.name}"
+                onclick="selectColor(${p.id}, '${c.name.replace(/'/g, "\\'")}')"
+              ></button>
+            `
+            )
+            .join("");
+
+          return `
+            <div class="product-card" id="product-card-${p.id}">
+              <div class="card-top">
+                <span class="badge">${p.badge}</span>
+                ${renderPieceSvg(p.styleType, activeColorObj.hex)}
               </div>
-              <div class="card-footer">
-                <button class="add-btn" onclick="openAddModal(${product.id})">+ أضف للسلة</button>
-                <div class="price">${product.price} π</div>
+              <div class="card-body">
+                <div class="category-label">${p.category}</div>
+                <h3 class="product-title">${p.title}</h3>
+                <p class="product-desc">${p.desc}</p>
+                <div class="color-section">
+                  <div class="selected-color-text">اللون المختار: <span id="selected-color-${p.id}">${activeColorObj.name}</span></div>
+                  <div class="swatches">${swatchesHtml}</div>
+                </div>
+                <div class="card-footer">
+                  <span class="price">${p.price} π</span>
+                  <button type="button" class="add-btn" onclick="openProductModal(${p.id})">+ أضف للسلة</button>
+                </div>
               </div>
             </div>
-          </div>
-        `;
-      }).join("");
+          `;
+        })
+        .join("");
     }
 
     function selectColor(productId, colorName) {
@@ -1021,26 +925,20 @@
       renderProducts();
     }
 
-    function filterCategory(category, btn) {
-      currentCategory = category;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderProducts();
-      document.querySelector(".section-heading").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function openAddModal(productId) {
-      const product = products.find(p => p.id === productId);
+    function openProductModal(productId) {
+      const product = products.find((p) => p.id === productId);
       if (!product) return;
 
-      activeModalProduct = product;
+      pendingProduct = product;
       document.getElementById("modal-product-name").value = product.title;
 
       const colorSelect = document.getElementById("modal-product-color");
-      const currentColor = selectedColors[product.id];
-      colorSelect.innerHTML = product.colors.map(c => `
-        <option value="${c.name}" ${c.name === currentColor ? 'selected' : ''}>${c.name}</option>
-      `).join("");
+      const activeColor = getActiveColorObj(product).name;
+      colorSelect.innerHTML = product.colors
+        .map(
+          (c) => `<option value="${c.name}" ${c.name === activeColor ? "selected" : ""}>${c.name}</option>`
+        )
+        .join("");
 
       document.getElementById("modal-product-qty").value = 1;
       document.getElementById("modal-unit-price").textContent = `${product.price} π`;
@@ -1051,61 +949,55 @@
 
     function closeProductModal() {
       document.getElementById("product-modal").classList.remove("open");
-      activeModalProduct = null;
+      pendingProduct = null;
     }
 
     function closeProductModalOutside(e) {
-      if (e.target.id === "product-modal") {
-        closeProductModal();
-      }
+      if (e.target.id === "product-modal") closeProductModal();
     }
 
     function changeModalQty(delta) {
       const qtyInput = document.getElementById("modal-product-qty");
-      let val = parseInt(qtyInput.value, 10) || 1;
-      val = Math.max(1, val + delta);
-      qtyInput.value = val;
+      const currentVal = parseInt(qtyInput.value, 10) || 1;
+      const nextVal = Math.max(1, currentVal + delta);
+      qtyInput.value = nextVal;
       updateModalSubtotal();
     }
 
     function updateModalSubtotal() {
-      if (!activeModalProduct) return;
+      if (!pendingProduct) return;
       const qtyInput = document.getElementById("modal-product-qty");
-      let qty = parseInt(qtyInput.value, 10);
-      if (isNaN(qty) || qty < 1) {
-        qty = 1;
-      }
-      document.getElementById("modal-subtotal-price").textContent = `${activeModalProduct.price * qty} π`;
+      const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+      qtyInput.value = qty;
+      document.getElementById("modal-subtotal-price").textContent = `${pendingProduct.price * qty} π`;
     }
 
     function confirmAddToCart() {
-      if (!activeModalProduct) return;
+      if (!pendingProduct) return;
 
-      const chosenColor = document.getElementById("modal-product-color").value;
-      const qtyInput = document.getElementById("modal-product-qty");
-      let qty = parseInt(qtyInput.value, 10);
-      if (isNaN(qty) || qty < 1) {
-        qty = 1;
-      }
+      const selectedColor = document.getElementById("modal-product-color").value;
+      const qty = Math.max(1, parseInt(document.getElementById("modal-product-qty").value, 10) || 1);
 
-      selectedColors[activeModalProduct.id] = chosenColor;
+      selectedColors[pendingProduct.id] = selectedColor;
+      renderProducts();
 
       const existingIndex = cart.findIndex(
-        item => item.id === activeModalProduct.id && item.chosenColor === chosenColor
+        (item) => item.id === pendingProduct.id && item.color === selectedColor
       );
 
       if (existingIndex > -1) {
         cart[existingIndex].qty += qty;
       } else {
         cart.push({
-          ...activeModalProduct,
-          chosenColor,
-          qty
+          id: pendingProduct.id,
+          title: pendingProduct.title,
+          price: pendingProduct.price,
+          color: selectedColor,
+          qty: qty
         });
       }
 
       updateCartUI();
-      renderProducts();
       closeProductModal();
     }
 
@@ -1114,41 +1006,63 @@
       updateCartUI();
     }
 
-    function updateCartUI() {
-      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById("cart-count").textContent = totalItems;
-      const itemsContainer = document.getElementById("cart-items");
-
+    function buildWhatsAppOrderMessage() {
+      const paymentPolicyText = "تحقيق الدفع عملة بأي المعدنه تصل للمحفضه قبل التسليم";
       if (cart.length === 0) {
-        itemsContainer.innerHTML = '<p style="text-align:center; color:#6b7280; padding:14px 0;">السلة فارغة حالياً</p>';
-        document.getElementById("cart-total-price").textContent = "0 π";
-        updateWhatsAppLink();
-        return;
+        return `مرحباً ركن الأناقة ✨\nأرغب بالاستفسار عن المنتجات.\n${paymentPolicyText}`;
       }
 
       let total = 0;
-      itemsContainer.innerHTML = cart.map((item, idx) => {
+      const lines = cart.map((item, idx) => {
         const lineTotal = item.price * item.qty;
         total += lineTotal;
-        return `
-          <div class="cart-item">
-            <div>
-              <strong>${item.title}</strong>
-              <div style="font-size:0.85rem; color:#6b7280;">اللون: ${item.chosenColor} — الكمية: ${item.qty} — ${lineTotal} π</div>
-            </div>
-            <button class="remove-btn" onclick="removeFromCart(${idx})">حذف</button>
-          </div>
-        `;
-      }).join("");
+        return `${idx + 1}. ${item.title} - اللون: ${item.color} - الكمية: ${item.qty} (${lineTotal} π)`;
+      });
 
-      document.getElementById("cart-total-price").textContent = `${total} π`;
-      updateWhatsAppLink();
+      return [
+        "مرحباً ركن الأناقة ✨ أرغب بتأكيد الطلب التالي:",
+        ...lines,
+        `المجموع الكلي: ${total} π`,
+        paymentPolicyText
+      ].join("\n");
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cart-count").textContent = totalCount;
+
+      const itemsContainer = document.getElementById("cart-items");
+      const totalEl = document.getElementById("cart-total-price");
+      const waLink = document.getElementById("modal-whatsapp-link");
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = '<p style="color:#6b7280; text-align:center; padding:16px 0;">السلة فارغة حالياً</p>';
+        totalEl.textContent = "0 π";
+      } else {
+        let total = 0;
+        itemsContainer.innerHTML = cart
+          .map((item, idx) => {
+            const lineTotal = item.price * item.qty;
+            total += lineTotal;
+            return `
+              <div class="cart-item">
+                <div>
+                  <div style="font-weight:700;">${item.title}</div>
+                  <div style="font-size:0.85rem; color:#6b7280;">اللون: ${item.color} | الكمية: ${item.qty} | ${lineTotal} π</div>
+                </div>
+                <button type="button" class="remove-btn" onclick="removeFromCart(${idx})">حذف</button>
+              </div>
+            `;
+          })
+          .join("");
+        totalEl.textContent = `${total} π`;
+      }
+
+      waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildWhatsAppOrderMessage())}`;
     }
 
     function toggleCart() {
-      updateWhatsAppLink();
       document.getElementById("cart-modal").classList.toggle("open");
-      updateCartUI();
     }
 
     function closeCartOutside(e) {
@@ -1158,7 +1072,7 @@
     }
 
     renderProducts();
-    updateWhatsAppLink();
+    updateCartUI();
   </script>
 </body>
 </html>
