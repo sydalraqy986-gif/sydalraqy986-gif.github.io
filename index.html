@@ -30,6 +30,14 @@ nav button.active,nav button:hover{background:var(--purple);color:white}
 footer{text-align:center;padding:22px;background:#f0e5fa;color:#5c4770}
 .empty{grid-column:1/-1;text-align:center;padding:35px;color:#777}
 @media(max-width:480px){.brand h1{font-size:24px}.visual{height:160px}}
+.cart-panel{position:fixed;inset:0;background:#180d20a8;z-index:10;display:grid;place-items:center;padding:16px}
+.cart-panel[hidden]{display:none}
+.cart-box{background:white;width:min(520px,100%);max-height:85vh;overflow:auto;border-radius:18px;padding:20px;box-shadow:0 10px 40px #0003}
+.close-cart{border:0;background:#f1e7fa;color:var(--purple);padding:9px 13px;border-radius:9px;float:left}
+.cart-box h2{color:var(--purple);margin-top:8px}
+.cart-line{padding:10px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:10px}
+.cart-total{font-size:19px;color:var(--purple);font-weight:bold}
+.whatsapp-order{width:100%;border:0;background:#168b50;color:white;padding:14px;border-radius:11px;font-size:16px;font-weight:bold;cursor:pointer}
 </style>
 </head>
 <body>
@@ -47,18 +55,27 @@ footer{text-align:center;padding:22px;background:#f0e5fa;color:#5c4770}
   <button data-cat="إكسسوارات">إكسسوارات</button>
 </nav>
 <main class="grid" id="products"></main>
+<section id="cartPanel" class="cart-panel" hidden>
+  <div class="cart-box">
+    <button class="close-cart" type="button" onclick="closeCart()">إغلاق ✕</button>
+    <h2>سلة مشترياتك 🛒</h2>
+    <div id="cartItems"></div>
+    <p class="cart-total">المجموع: <strong id="cartTotal">0 π</strong></p>
+    <button class="whatsapp-order" type="button" onclick="sendWhatsAppOrder()">إتمام الطلب عبر واتساب</button>
+  </div>
+</section>
 <footer>© <span id="year"></span> ركن الأناقة — جميع الحقوق محفوظة</footer>
 
 <script>
 const products = [
- {id:1,name:"تيشيرت رجالي",cat:"ملابس رجالية",price:15000,type:"shirt",colors:[["أسود","#242424"],["أبيض","#f4f1e9"],["أزرق","#2866b2"],["أحمر","#c83c4c"]]},
- {id:2,name:"قميص رجالي",cat:"ملابس رجالية",price:22000,type:"shirt",colors:[["أبيض","#f4f1e9"],["سماوي","#8fc8e8"],["زيتي","#68794a"],["أسود","#242424"]]},
- {id:3,name:"فستان نسائي",cat:"ملابس نسائية",price:35000,type:"dress",colors:[["وردي","#e99bb8"],["أسود","#242424"],["بنفسجي","#8b55b5"],["أزرق","#2866b2"]]},
- {id:4,name:"بلوزة نسائية",cat:"ملابس نسائية",price:20000,type:"shirt",colors:[["أبيض","#f4f1e9"],["وردي","#e99bb8"],["أخضر","#6c9b72"]]},
- {id:5,name:"طقم ملابس داخلية",cat:"ملابس داخلية",price:18000,type:"underwear",colors:[["أسود","#242424"],["أبيض","#f4f1e9"],["وردي","#e99bb8"],["بيج","#c9a982"]]},
- {id:6,name:"عطر أنيق",cat:"عطور",price:28000,type:"perfume",colors:[["ذهبي","#c9a23f"],["وردي","#d88ca7"],["أزرق","#548ebd"]]},
- {id:7,name:"ساعة يد",cat:"إكسسوارات",price:30000,type:"watch",colors:[["فضي","#aeb6bf"],["ذهبي","#c9a23f"],["أسود","#242424"]]},
- {id:8,name:"حقيبة نسائية",cat:"إكسسوارات",price:27000,type:"bag",colors:[["بني","#875333"],["أسود","#242424"],["أحمر","#c83c4c"]]}
+ {id:1,name:"تيشيرت رجالي",cat:"ملابس رجالية",price:2.5,type:"shirt",colors:[["أسود","#242424"],["أبيض","#f4f1e9"],["أزرق","#2866b2"],["أحمر","#c83c4c"]]},
+ {id:2,name:"قميص رجالي",cat:"ملابس رجالية",price:3.2,type:"shirt",colors:[["أبيض","#f4f1e9"],["سماوي","#8fc8e8"],["زيتي","#68794a"],["أسود","#242424"]]},
+ {id:3,name:"فستان نسائي",cat:"ملابس نسائية",price:5.8,type:"dress",colors:[["وردي","#e99bb8"],["أسود","#242424"],["بنفسجي","#8b55b5"],["أزرق","#2866b2"]]},
+ {id:4,name:"بلوزة نسائية",cat:"ملابس نسائية",price:3.7,type:"shirt",colors:[["أبيض","#f4f1e9"],["وردي","#e99bb8"],["أخضر","#6c9b72"]]},
+ {id:5,name:"طقم ملابس داخلية",cat:"ملابس داخلية",price:2.8,type:"underwear",colors:[["أسود","#242424"],["أبيض","#f4f1e9"],["وردي","#e99bb8"],["بيج","#c9a982"]]},
+ {id:6,name:"عطر أنيق",cat:"عطور",price:5.2,type:"perfume",colors:[["ذهبي","#c9a23f"],["وردي","#d88ca7"],["أزرق","#548ebd"]]},
+ {id:7,name:"ساعة يد",cat:"إكسسوارات",price:6,type:"watch",colors:[["فضي","#aeb6bf"],["ذهبي","#c9a23f"],["أسود","#242424"]]},
+ {id:8,name:"حقيبة نسائية",cat:"إكسسوارات",price:4.4,type:"bag",colors:[["بني","#875333"],["أسود","#242424"],["أحمر","#c83c4c"]]}
 ];
 const icons={
  shirt:`<svg viewBox="0 0 120 120" aria-hidden="true"><path fill="currentColor" d="M38 17 51 10h18l13 7 22 14-12 23-12-7v61H40V47l-12 7-12-23z"/><path d="M51 11q9 18 18 0" fill="none" stroke="#ffffff88" stroke-width="3"/></svg>`,
@@ -78,7 +95,7 @@ function render(){
   </div>
   <div class="info">
    <h3>${p.name}</h3><div class="category">رقم المنتج: ${String(p.id).padStart(3,"0")}</div>
-   <div class="price">${p.price.toLocaleString("en-US")} د.ع</div>
+   <div class="price">${p.price} π</div>
    <div class="colors"><span>الألوان:</span>${p.colors.map((c,i)=>`<button class="swatch ${i===0?"selected":""}" style="background:${c[1]}" title="${c[0]}" aria-label="${c[0]}" data-color="${c[1]}" data-name="${c[0]}"></button>`).join("")}<span class="chosen">${p.colors[0][0]}</span></div>
    <button class="add" data-add="${p.id}">أضف إلى السلة</button>
   </div>
@@ -102,9 +119,21 @@ document.getElementById("products").addEventListener("click",e=>{
  document.getElementById("cartCount").textContent=cart.length;add.textContent="تمت الإضافة ✓";setTimeout(()=>add.textContent="أضف إلى السلة",1100);}
 });
 function showCart(){
+ const panel=document.getElementById("cartPanel");
+ panel.hidden=false;
+ const items=document.getElementById("cartItems");
+ if(!cart.length){items.innerHTML='<p>السلة فارغة حالياً.</p>';document.getElementById("cartTotal").textContent="0 π";return;}
+ items.innerHTML=cart.map((p,i)=>`<div class="cart-line"><span>${i+1}. ${p.name} — ${p.color}</span><strong>${p.price} π</strong></div>`).join("");
+ const total=cart.reduce((s,p)=>s+p.price,0);
+ document.getElementById("cartTotal").textContent=total.toFixed(2).replace(/\\.?0+$/,"")+" π";
+}
+function closeCart(){document.getElementById("cartPanel").hidden=true;}
+function sendWhatsAppOrder(){
  if(!cart.length){alert("السلة فارغة حالياً.");return;}
  const total=cart.reduce((s,p)=>s+p.price,0);
- alert("محتويات السلة:\n"+cart.map((p,i)=>`${i+1}. ${p.name} — ${p.color} — ${p.price.toLocaleString("en-US")} د.ع`).join("\n")+"\n\nالمجموع: "+total.toLocaleString("en-US")+" د.ع\n\nهذه سلة تجريبية؛ اربطها بوسيلة طلب ودفع قبل نشر المتجر.");
+ const details=cart.map((p,i)=>`${i+1}- ${p.name} | اللون: ${p.color} | السعر: ${p.price} Pi`).join("\n");
+ const message=`مرحباً، أريد طلب المنتجات التالية من متجر ركن الأناقة:\n${details}\nالمجموع: ${total.toFixed(2)} Pi`;
+ window.open("https://wa.me/9647707831539?text="+encodeURIComponent(message),"_blank");
 }
 document.getElementById("year").textContent=new Date().getFullYear();
 render();
