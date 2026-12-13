@@ -145,7 +145,6 @@
       line-height: 1.7;
     }
 
-    /* الأقسام الأفقية */
     .horizontal-filters {
       display: flex;
       flex-direction: row;
@@ -308,7 +307,6 @@
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
 
-    /* أزرار الألوان الـ 10 للمنتجات */
     .color-bar {
       background: #ffffff;
       border-radius: 16px;
@@ -426,7 +424,6 @@
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
 
-    /* نافذة سلة المشتريات */
     .cart-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -681,7 +678,6 @@
     </footer>
   </main>
 
-  <!-- نافذة سلة المشتريات -->
   <div class="cart-modal-backdrop" id="cart-backdrop" onclick="handleBackdropClick(event)">
     <div class="cart-modal">
       <div class="cart-header">
@@ -1110,3 +1106,14 @@
 
     document.querySelectorAll("#color-buttons .color-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        document.querySelectorAll("#color-buttons .color-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        applyColorTheme(btn.dataset.theme, btn.dataset.name);
+      });
+    });
+
+    updateCartUI();
+    render();
+  </script>
+</body>
+</html>
