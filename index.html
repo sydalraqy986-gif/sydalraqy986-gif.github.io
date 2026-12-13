@@ -48,31 +48,6 @@
       font-weight: 800;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .studio-btn {
-      background: rgba(255, 255, 255, 0.18);
-      color: #ffffff;
-      border: 1.5px solid rgba(255, 255, 255, 0.45);
-      padding: 9px 13px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.84rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-
-    .studio-btn:hover {
-      background: rgba(255, 255, 255, 0.28);
-    }
-
     .cart-circle {
       min-width: 78px;
       height: 78px;
@@ -319,17 +294,6 @@
       font-size: 0.84rem;
       padding: 10px;
       text-align: center;
-    }
-
-    .pick-from-studio-btn {
-      background: #ffffff;
-      color: var(--primary-dark);
-      border: 1.5px solid var(--border-soft);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      cursor: pointer;
     }
 
     .shape-caption {
@@ -598,34 +562,15 @@
 <body>
   <header>
     <h1>ركن الأناقة</h1>
-    <div class="header-actions">
-      <button class="studio-btn" id="open-studio-btn" type="button" onclick="openPhotoStudio()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
-          <circle cx="8.5" cy="8.5" r="1.5"></circle>
-          <polyline points="21 15 16 10 5 21"></polyline>
-        </svg>
-        <span>استوديو الصور</span>
-      </button>
-
-      <button class="cart-circle" type="button" onclick="openCart()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="9" cy="21" r="1"></circle>
-          <circle cx="20" cy="21" r="1"></circle>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-        </svg>
-        <span>السلة ( <span id="cart-count">0</span> )</span>
-      </button>
-    </div>
+    <button class="cart-circle" type="button" onclick="openCart()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span>السلة ( <span id="cart-count">0</span> )</span>
+    </button>
   </header>
-
-  <input
-    type="file"
-    id="studio-file-input"
-    accept="image/*"
-    style="display:none;"
-    onchange="handleStudioPhotoSelected(event)"
-  />
 
   <main class="container">
     <section class="welcome-card">
@@ -959,41 +904,7 @@
     let activeCat = "all";
     let index = 0;
     let activeColorName = "سمائي";
-    let pendingTargetItemId = null;
     let cart = [];
-
-    function openPhotoStudio(targetItemId = null) {
-      pendingTargetItemId = targetItemId;
-      const isAndroid = /Android/i.test(navigator.userAgent);
-      if (isAndroid && !targetItemId) {
-        window.location.href = "intent://#Intent;action=android.intent.action.PICK;type=image/*;end";
-        setTimeout(() => {
-          document.getElementById("studio-file-input").click();
-        }, 400);
-        return;
-      }
-      document.getElementById("studio-file-input").click();
-    }
-
-    function handleStudioPhotoSelected(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const previewUrl = URL.createObjectURL(file);
-      const list = getList();
-      const currentItem = pendingTargetItemId
-        ? ITEMS.find((i) => i.id === pendingTargetItemId)
-        : (list[index] || ITEMS[0]);
-
-      if (currentItem) {
-        currentItem.customPreview = previewUrl;
-        currentItem.customFileName = file.name;
-        render();
-      }
-
-      pendingTargetItemId = null;
-      event.target.value = "";
-    }
 
     function applyColorTheme(themeKey, colorName) {
       const t = THEMES[themeKey] || THEMES.sky;
@@ -1072,19 +983,15 @@
 
     function renderMedia(item) {
       const stage = document.getElementById("media-stage");
-      const activeSrc = item.customPreview || item.img;
       stage.innerHTML = `
         <img
-          src="${activeSrc}"
+          src="${item.img}"
           alt="${item.title}"
           onerror="this.style.display='none'; document.getElementById('fallback-${item.id}').style.display='flex';"
         />
         <div class="fallback-art" id="fallback-${item.id}" style="display:none;">
           ${getSpecialtySvg(item.iconType)}
           <span>ارفع الصورة إلى ${item.img}</span>
-          <button class="pick-from-studio-btn" type="button" onclick="openPhotoStudio(${item.id})">
-            اختيار من الاستوديو
-          </button>
         </div>
       `;
     }
@@ -1099,8 +1006,7 @@
       const item = list[index];
       document.getElementById("item-badge").textContent = item.badge;
       document.getElementById("item-cat-label").textContent = CAT_NAMES[item.cat] || "";
-      const extraName = item.customFileName ? ` (${item.customFileName})` : "";
-      document.getElementById("shape-caption").textContent = `شكل ${index + 1} من ${list.length}: ${item.title}${extraName}`;
+      document.getElementById("shape-caption").textContent = `شكل ${index + 1} من ${list.length}: ${item.title}`;
       document.getElementById("item-price").textContent = item.priceText;
       renderMedia(item);
 
@@ -1204,14 +1110,3 @@
 
     document.querySelectorAll("#color-buttons .color-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("#color-buttons .color-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        applyColorTheme(btn.dataset.theme, btn.dataset.name);
-      });
-    });
-
-    updateCartUI();
-    render();
-  </script>
-</body>
-</html>
