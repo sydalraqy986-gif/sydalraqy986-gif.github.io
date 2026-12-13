@@ -1,272 +1,113 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ركن الأناقة</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+<div class="modal-overlay" id="product-modal" onclick="closeProductModalOutside(event)">
+    <div class="cart-modal">
+      <div class="modal-header">
+        <h3>تأكيد إضافة المنتج</h3>
+        <button type="button" class="close-btn" onclick="closeProductModal()">✕</button>
+      </div>
 
-    html, body {
-      min-height: 100vh;
-      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
-      color: #0f172a;
-    }
+      <div class="field-group">
+        <label class="field-label" for="modal-product-name">اسم المنتج</label>
+        <input type="text" id="modal-product-name" class="field-input" readonly />
+      </div>
 
-    header {
-      background: linear-gradient(135deg, #0284c7, #0369a1);
-      color: #ffffff;
-      padding: 16px 18px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
-    }
+      <div class="field-group">
+        <label class="field-label" for="modal-product-color">اللون</label>
+        <select id="modal-product-color" class="field-select"></select>
+      </div>
 
-    header h1 {
-      font-size: 1.45rem;
-      font-weight: 800;
-    }
-
-    .cart-badge {
-      background: #ffffff;
-      color: #0369a1;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.95rem;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 18px 14px 40px;
-    }
-
-    .notice-box {
-      background: #ffffff;
-      border-right: 4px solid #0284c7;
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-      text-align: center;
-      font-weight: 700;
-      line-height: 1.6;
-      color: #0369a1;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-    }
-
-    .filters {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      margin-bottom: 20px;
-      padding-bottom: 4px;
-    }
-
-    .filter-btn {
-      border: none;
-      padding: 10px 18px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #0f172a;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-    }
-
-    .filter-btn.active {
-      background: #0284c7;
-      color: #ffffff;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .section-header h2 {
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    @media (min-width: 640px) {
-      .products-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .product-card {
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      min-height: 26px;
-    }
-
-    .badge {
-      background: #0284c7;
-      color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    .product-img {
-      display: block;
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      border-radius: 12px;
-      background: #f0f9ff;
-    }
-
-    .product-title {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: #0f172a;
-    }
-
-    .product-desc {
-      font-size: 0.92rem;
-      color: #475569;
-      line-height: 1.5;
-    }
-
-    .product-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 6px;
-    }
-
-    .price {
-      font-weight: 800;
-      color: #0284c7;
-      font-size: 1.05rem;
-    }
-
-    .buy-btn {
-      background: #0284c7;
-      color: #ffffff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 10px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .buy-btn:hover {
-      background: #0369a1;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>ركن الأناقة</h1>
-    <div class="cart-badge">السلة (<span id="cart-count">0</span>)</div>
-  </header>
-
-  <main class="container">
-    <div class="notice-box">
-      الدفع متاح عبر عملة Pi — يرجى التحقق من وصول الدفع للمحفظة قبل التسليم
-    </div>
-
-    <div class="filters">
-      <button class="filter-btn active" onclick="filterProducts('all', this)">الكل</button>
-      <button class="filter-btn" onclick="filterProducts('women', this)">ملابس نسائية</button>
-      <button class="filter-btn" onclick="filterProducts('men', this)">ملابس رجالية</button>
-    </div>
-
-    <div class="section-header">
-      <h2>جميع المنتجات</h2>
-      <span id="product-count">2 منتج</span>
-    </div>
-
-    <div class="products-grid" id="products-grid">
-      <div class="product-card" data-category="women">
-        <div class="card-top">
-          <span class="badge">الأكثر طلباً</span>
-        </div>
-        <img
-          class="product-img"
-          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Trench_coat.jpg/640px-Trench_coat.jpg"
-          alt="معطف كلاسيكي"
-          onerror="this.style.display='none'"
-        />
-        <h3 class="product-title">معطف كلاسيكي (Classic Trench Coat)</h3>
-        <p class="product-desc">معطف أنيق بقصّة كلاسيكية مناسبة للإطلالات اليومية والمواسم الانتقالية.</p>
-        <div class="product-footer">
-          <span class="price">1.5 Pi</span>
-          <button class="buy-btn" onclick="addToCart()">أضف للسلة</button>
+      <div class="field-group">
+        <label class="field-label" for="modal-product-qty">الكمية</label>
+        <div class="qty-row">
+          <button type="button" class="qty-btn" onclick="changeModalQty(-1)">-</button>
+          <input type="number" id="modal-product-qty" class="qty-input" value="1" min="1" oninput="updateModalSubtotal()" />
+          <button type="button" class="qty-btn" onclick="changeModalQty(1)">+</button>
         </div>
       </div>
 
-      <div class="product-card" data-category="men">
-        <div class="card-top"></div>
-        <img
-          class="product-img"
-          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Trench_coat.jpg/640px-Trench_coat.jpg"
-          alt="معطف كلاسيكي رجالي"
-          onerror="this.style.display='none'"
-        />
-        <h3 class="product-title">معطف كلاسيكي رجالي</h3>
-        <p class="product-desc">تصميم عملي وخامة مريحة تناسب جميع الأوقات.</p>
-        <div class="product-footer">
-          <span class="price">1.8 Pi</span>
-          <button class="buy-btn" onclick="addToCart()">أضف للسلة</button>
-        </div>
+      <div class="cart-total">
+        <span>سعر القطعة:</span>
+        <span id="modal-unit-price" style="direction: ltr;">0 π</span>
       </div>
+      <div class="cart-total" style="margin-top: 6px;">
+        <span>المجموع:</span>
+        <span id="modal-subtotal-price" style="direction: ltr;">0 π</span>
+      </div>
+
+      <button type="button" class="confirm-add-btn" onclick="confirmAddToCart()">إضافة إلى السلة</button>
     </div>
-  </main>
+  </div>
+
+  <div class="modal-overlay" id="cart-modal" onclick="closeCartOutside(event)">
+    <div class="cart-modal">
+      <div class="modal-header">
+        <h3>سلة المشتريات</h3>
+        <button type="button" class="close-btn" onclick="toggleCart()">✕</button>
+      </div>
+      <div id="cart-items"></div>
+      <div class="modal-payment-note">
+        تحقيق الدفع عملة بأي تصل للمحفضه قبل التسليم
+      </div>
+      <div class="cart-total">
+        <span>المجموع الكلي:</span>
+        <span id="cart-total-price" style="direction: ltr;">0 π</span>
+      </div>
+      <a
+        id="modal-whatsapp-link"
+        class="modal-wa-btn"
+        href="https://wa.me/9647707831539"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <span>💬 تواصل واتساب</span>
+      </a>
+    </div>
+  </div>
 
   <script>
-    let count = 0;
-    function addToCart() {
-      count++;
-      document.getElementById("cart-count").textContent = count;
-    }
+    const WHATSAPP_NUMBER = "9647707831539";
 
-    function filterProducts(category, btn) {
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-
-      const cards = document.querySelectorAll(".product-card");
-      let visible = 0;
-      cards.forEach(card => {
-        if (category === "all" || card.dataset.category === category) {
-          card.style.display = "flex";
-          visible++;
-        } else {
-          card.style.display = "none";
-        }
-      });
-      document.getElementById("product-count").textContent = visible + " منتج";
-    }
-  </script>
-</body>
-</html>
+    const products = [
+      {
+        id: 1,
+        category: "ملابس نسائية",
+        badge: "الأكثر طلباً",
+        shapes: ["coat", "blazer"],
+        shapeLabels: ["شكل 1: معطف كلاسيكي", "شكل 2: بليزر أنيق"],
+        title: "معطف طويل بقصة كلاسيكية",
+        desc: "تصميم راقٍ يمنح إطلالة شتوية فخمة وقصة مريحة وخامة دافئة ناعمة مناسبة للطلعات اليومية.",
+        price: 20,
+        colors: [
+          { name: "بيج رملي", hex: "#d6c5a9" },
+          { name: "بني داكن", hex: "#4a3525" },
+          { name: "كحلي ليلي", hex: "#0f172a" }
+        ]
+      },
+      {
+        id: 2,
+        category: "ملابس نسائية",
+        badge: "جديد",
+        shapes: ["blouse", "shirt"],
+        shapeLabels: ["شكل 1: بلوزة ناعمة", "شكل 2: قصة رسمية"],
+        title: "بلوزة نسائية حريرية ناعمة",
+        desc: "قصة أنيقة وخفيفة تناسب العمل والسهرات الخفيفة مع تفاصيل ناعمة على الأكمام.",
+        price: 14,
+        colors: [
+          { name: "وردي هادئ", hex: "#fbcfe8" },
+          { name: "أبيض لؤلؤي", hex: "#f8fafc" },
+          { name: "بنفسجي فاتح", hex: "#e9d5ff" }
+        ]
+      },
+      {
+        id: 3,
+        category: "ملابس نسائية",
+        badge: "مختار",
+        shapes: ["blazer", "coat"],
+        shapeLabels: ["شكل 1: بليزر عصري", "شكل 2: معطف طويل"],
+        title: "بليزر نسائي عصري",
+        desc: "تصميم مرتب يمنح مظهراً رسمياً أنيقاً وسهل التنسيق مع مختلف الإطلالات.",
+        price: 22,
+        colors: [
+          { name: "أسود أنيق", hex: "#111827" },
+          { name: "رمادي فاتح", hex: "#cbd5e1" }
+        ]
+      },
