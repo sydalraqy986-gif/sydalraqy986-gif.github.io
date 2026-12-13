@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ركن الأناقة - متجر Pi</title>
+  <title>متجر ركن الأناقة - Pi</title>
   <style>
     :root {
       --purple-main: #581c87;
@@ -25,10 +25,9 @@
       background-color: var(--bg-gray);
       color: var(--text-dark);
       line-height: 1.6;
-      padding-bottom: 30px;
+      padding-bottom: 40px;
     }
 
-    /* الهيدر البنفسجي */
     header {
       background: linear-gradient(135deg, var(--purple-main), var(--purple-dark));
       color: #fff;
@@ -36,428 +35,164 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       position: sticky;
       top: 0;
       z-index: 100;
       box-shadow: 0 4px 12px rgba(88, 28, 135, 0.25);
     }
 
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
     .cart-circle {
       background-color: #ffffff;
       color: var(--purple-main);
-      width: 92px;
-      height: 92px;
+      width: 88px;
+      height: 88px;
       border-radius: 50%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       font-weight: bold;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       cursor: pointer;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
       flex-shrink: 0;
       transition: transform 0.2s;
       text-align: center;
-      line-height: 1.2;
+      line-height: 1.25;
+      border: none;
     }
 
     .cart-circle:active {
       transform: scale(0.95);
     }
 
-    .cart-icon {
-      font-size: 1.3rem;
-      margin-bottom: 2px;
-    }
-
-    .header-info {
-      text-align: left;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .header-info h1 {
-      font-size: 1.65rem;
-      font-weight: 800;
-    }
-
-    /* رسالة ترحيبية */
-    .welcome-banner {
-      background: #fff;
-      margin: 16px;
-      padding: 16px;
-      border-radius: 16px;
-      border-right: 5px solid var(--purple-main);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    }
-
-    .welcome-banner h2 {
-      font-size: 1.15rem;
-      color: var(--purple-main);
-      margin-bottom: 4px;
-    }
-
-    .welcome-banner p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    .payment-notice {
-      margin-top: 12px;
+    .policy-banner {
+      max-width: 1100px;
+      margin: 16px auto 0;
+      padding: 12px 16px;
       background-color: var(--purple-light);
-      color: var(--purple-main);
       border: 1px solid #d8b4fe;
-      padding: 10px 14px;
       border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 800;
+      color: var(--purple-main);
+      font-weight: 600;
       text-align: center;
     }
 
-    /* شريط الأقسام */
-    .categories-bar {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 6px 16px 14px;
-      scrollbar-width: none;
-    }
-
-    .categories-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .cat-btn {
-      background: #fff;
-      color: var(--text-dark);
-      border: 1px solid #e5e7eb;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .cat-btn.active {
-      background: var(--purple-main);
-      color: #fff;
-      border-color: var(--purple-main);
-    }
-
-    /* عنوان القسم الحالي */
-    .section-heading {
+    .container {
       max-width: 1100px;
-      margin: 0 auto 12px;
+      margin: 20px auto;
       padding: 0 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
 
-    .section-heading h2 {
-      font-size: 1.15rem;
-      color: var(--purple-main);
-      font-weight: 800;
-    }
-
-    .section-heading span {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* شبكة المنتجات */
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 18px;
-      padding: 0 16px;
-      max-width: 1100px;
-      margin: 0 auto;
     }
 
     .product-card {
-      background: #fff;
-      border-radius: 22px;
-      overflow: hidden;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .card-top {
-      background-color: #f3f0f8;
-      height: 185px;
-      position: relative;
+    .product-media {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      background-color: #f9fafb;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
     }
 
-    .garment-svg {
-      width: 126px;
-      height: 126px;
-      filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.12));
+    .product-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
-    .garment-fill {
-      transition: fill 0.25s ease;
-    }
-
-    .garment-emoji {
-      font-size: 4.5rem;
-      line-height: 1;
-    }
-
-    .badge {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      background-color: var(--purple-main);
-      color: #fff;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: bold;
-      z-index: 2;
-    }
-
-    .card-body {
-      padding: 18px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .category-label {
-      color: var(--purple-main);
-      font-size: 0.9rem;
+    .product-name {
+      font-size: 1.05rem;
       font-weight: 700;
       margin-bottom: 4px;
     }
 
-    .product-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-      margin-bottom: 8px;
-      color: #111827;
+    .product-price {
+      color: var(--purple-main);
+      font-weight: 700;
+      font-size: 0.95rem;
     }
 
-    .product-desc {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .color-section {
-      margin-bottom: 16px;
-    }
-
-    .selected-color-text {
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: #374151;
-    }
-
-    .swatches {
+    .colors-row {
       display: flex;
-      gap: 10px;
       align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
     }
 
-    .swatch {
-      width: 28px;
-      height: 28px;
+    .color-dot {
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
+      border: 2px solid #e5e7eb;
       cursor: pointer;
-      border: 2px solid transparent;
-      transition: transform 0.15s;
+      transition: transform 0.15s, border-color 0.15s;
     }
 
-    .swatch.active {
-      box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--purple-main);
-      transform: scale(1.08);
+    .color-dot.active {
+      border-color: var(--purple-main);
+      transform: scale(1.12);
+      box-shadow: 0 0 0 2px #ede9fe;
     }
 
-    .card-footer {
-      margin-top: auto;
-      padding-top: 14px;
-      border-top: 1px solid #f3f4f6;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .price {
-      font-size: 1.35rem;
-      font-weight: 900;
-      color: #111827;
-      direction: ltr;
+    .selected-color-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 4px;
     }
 
     .add-btn {
-      background-color: var(--purple-main);
-      color: #fff;
+      width: 100%;
+      padding: 10px 14px;
       border: none;
-      padding: 11px 20px;
-      border-radius: 14px;
-      font-size: 0.95rem;
+      border-radius: 10px;
+      background-color: var(--purple-main);
+      color: #ffffff;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s;
+      font-size: 0.95rem;
     }
 
     .add-btn:hover {
       background-color: var(--purple-dark);
     }
 
-    /* التذييل */
-    footer {
-      text-align: center;
-      padding: 28px 16px 0;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-    }
-
-    footer .footer-payment {
-      margin-bottom: 8px;
-      color: var(--purple-main);
-      font-weight: 700;
-    }
-
-    footer a {
-      color: var(--purple-main);
-      text-decoration: none;
-      font-weight: 600;
-      margin: 0 8px;
-    }
-
-    /* النوافذ المنبثقة */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.5);
-      z-index: 200;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .modal-overlay.open {
-      display: flex;
-    }
-
-    .cart-modal {
-      background: #fff;
-      width: 100%;
-      max-width: 500px;
-      border-radius: 24px 24px 0 0;
-      padding: 18px 20px 34px;
-      max-height: 85vh;
-      overflow-y: auto;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #eee;
-      padding-bottom: 10px;
-      margin-bottom: 10px;
-    }
-
-    .close-btn {
-      background: #f3f4f6;
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    /* حقول تفاصيل الإضافة للزبون */
-    .field-group {
-      margin-bottom: 14px;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #374151;
-      margin-bottom: 6px;
-    }
-
-    .field-input,
-    .field-select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid #d1d5db;
-      border-radius: 12px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      background: #fff;
-      color: #111827;
-    }
-
-    .field-input[readonly] {
-      background: #f9fafb;
-      color: var(--purple-main);
-      font-weight: 800;
-    }
-
-    .qty-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .qty-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid #d8b4fe;
-      background: var(--purple-light);
-      color: var(--purple-main);
-      font-size: 1.2rem;
-      font-weight: 800;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .qty-input {
-      width: 80px;
-      text-align: center;
-      padding: 9px 10px;
-      border: 1px solid #d1d5db;
-      border-radius: 12px;
-      font-size: 1rem;
-      font-weight: 800;
-      font-family: inherit;
-    }
-
-    .confirm-add-btn {
-      width: 100%;
-      margin-top: 8px;
-      background: var(--purple-main);
-      color: #fff;
-      border: none;
-      padding: 13px;
-      border-radius: 14px;
-      font-size: 1rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .confirm-add-btn:hover {
-      background: var(--purple-dark);
+    .cart-panel {
+      margin-top: 28px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
     }
 
     .cart-item {
@@ -466,776 +201,233 @@
       align-items: center;
       padding: 8px 0;
       border-bottom: 1px solid #f3f4f6;
+      font-size: 0.92rem;
     }
 
-    .remove-btn {
-      background: #fee2e2;
-      color: #b91c1c;
-      border: none;
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .modal-payment-note {
-      margin-top: 10px;
-      padding: 8px 12px;
-      background: #faf5ff;
-      border: 1px solid #e9d5ff;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--purple-main);
-      text-align: center;
-    }
-
-    .cart-total {
-      margin-top: 10px;
-      font-size: 1.1rem;
-      font-weight: 800;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .modal-wa-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+    .whatsapp-btn {
+      margin-top: 14px;
       width: 100%;
-      margin-top: 10px;
-      background: #22c55e;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 12px;
+      background-color: #16a34a;
       color: #ffffff;
-      text-decoration: none;
-      padding: 12px 14px;
-      border-radius: 14px;
-      font-size: 0.98rem;
-      font-weight: 800;
-      box-shadow: 0 3px 8px rgba(34, 197, 94, 0.25);
-      transition: background-color 0.2s;
-    }
-
-    .modal-wa-btn:hover {
-      background: #16a34a;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
-
-  <!-- الهيدر -->
   <header>
-    <div class="cart-circle" onclick="toggleCart()">
-      <span class="cart-icon">🛒</span>
-      <span>السلة ( <span id="cart-count">0</span> )</span>
+    <div>
+      <div class="brand-title">متجر ركن الأناقة ✨</div>
+      <div class="brand-sub">أزياء وساعات وعطور بنظام Pi</div>
     </div>
-    <div class="header-info">
-      <h1>ركن الأناقة</h1>
-    </div>
+    <button class="cart-circle" onclick="scrollToCart()" type="button">
+      <span>السلة</span>
+      <span id="cartCount">0</span>
+    </button>
   </header>
 
-  <!-- رسالة ترحيبية وتنبيه الدفع -->
-  <div class="welcome-banner">
-    <h2>أهلاً بك في ركن الأناقة ✨</h2>
-    <p>تسوق أحدث تشكيلات الملابس النسائية والرجالية، الملابس الداخلية، العطور الفاخرة، الإكسسوارات، والهدايا بكل سهولة عبر عملة Pi.</p>
-    <div class="payment-notice">
-      تحقيق الدفع عملة بأي المعدنه تصل للمحفضه قبل التسليم
-    </div>
+  <div class="policy-banner">
+    تحقيق الدفع عملة بأي المعدنه تصل للمحفضه قبل التسليم
   </div>
 
-  <!-- أزرار التصنيفات -->
-  <div class="categories-bar" id="categories-bar">
-    <button class="cat-btn active" onclick="filterCategory('الكل', this)">الكل</button>
-    <button class="cat-btn" onclick="filterCategory('ملابس نسائية', this)">ملابس نسائية</button>
-    <button class="cat-btn" onclick="filterCategory('ملابس رجالية', this)">ملابس رجالية</button>
-    <button class="cat-btn" onclick="filterCategory('ملابس داخلية', this)">ملابس داخلية</button>
-    <button class="cat-btn" onclick="filterCategory('عطور', this)">عطور</button>
-    <button class="cat-btn" onclick="filterCategory('إكسسوارات', this)">إكسسوارات</button>
-    <button class="cat-btn" onclick="filterCategory('هدايا', this)">هدايا</button>
-    <button class="cat-btn" onclick="filterCategory('مستلزمات', this)">مستلزمات</button>
-  </div>
+  <main class="container">
+    <section class="products-grid" id="productsGrid"></section>
 
-  <!-- عنوان القسم النشط -->
-  <div class="section-heading">
-    <h2 id="active-section-title">جميع المنتجات</h2>
-    <span id="active-section-count"></span>
-  </div>
-
-  <!-- قائمة المنتجات -->
-  <div class="products-grid" id="products-grid"></div>
-
-  <!-- التذييل -->
-  <footer>
-    <p class="footer-payment">تحقيق الدفع عملة بأي المعدنه تصل للمحفضه قبل التسليم</p>
-    <p>جميع الحقوق محفوظة لمتجر ركن الأناقة &copy; 2026</p>
-    <div style="margin-top: 6px;">
-      <a href="privacy.html">سياسة الخصوصية</a> |
-      <a href="terms.html">شروط الاستخدام</a>
-    </div>
-  </footer>
-
-  <!-- نافذة حقول اسم المنتج واللون والكمية عند الضغط على أضف للسلة -->
-  <div class="modal-overlay" id="product-modal" onclick="closeProductModalOutside(event)">
-    <div class="cart-modal">
-      <div class="modal-header">
-        <h3>تأكيد إضافة المنتج</h3>
-        <button class="close-btn" onclick="closeProductModal()">✕</button>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="modal-product-name">اسم المنتج</label>
-        <input type="text" id="modal-product-name" class="field-input" readonly />
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="modal-product-color">اللون</label>
-        <select id="modal-product-color" class="field-select"></select>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label" for="modal-product-qty">الكمية</label>
-        <div class="qty-row">
-          <button type="button" class="qty-btn" onclick="changeModalQty(-1)">-</button>
-          <input type="number" id="modal-product-qty" class="qty-input" value="1" min="1" oninput="updateModalSubtotal()" />
-          <button type="button" class="qty-btn" onclick="changeModalQty(1)">+</button>
-        </div>
-      </div>
-
-      <div class="cart-total">
-        <span>سعر القطعة:</span>
-        <span id="modal-unit-price" style="direction: ltr;">0 π</span>
-      </div>
-      <div class="cart-total" style="margin-top: 6px;">
-        <span>المجموع:</span>
-        <span id="modal-subtotal-price" style="direction: ltr;">0 π</span>
-      </div>
-
-      <button type="button" class="confirm-add-btn" onclick="confirmAddToCart()">إضافة إلى السلة</button>
-    </div>
-  </div>
-
-  <!-- نافذة السلة -->
-  <div class="modal-overlay" id="cart-modal" onclick="closeCartOutside(event)">
-    <div class="cart-modal">
-      <div class="modal-header">
-        <h3>سلة المشتريات</h3>
-        <button class="close-btn" onclick="toggleCart()">✕</button>
-      </div>
-      <div id="cart-items"></div>
-      <div class="modal-payment-note">
-        تحقيق الدفع عملة بأي المعدنه تصل للمحفضه قبل التسليم
-      </div>
-      <div class="cart-total">
-        <span>المجموع الكلي:</span>
-        <span id="cart-total-price" style="direction: ltr;">0 π</span>
-      </div>
-      <a
-        id="modal-whatsapp-link"
-        class="modal-wa-btn"
-        href="https://wa.me/9647707831539"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <span>💬 تواصل واتساب</span>
-      </a>
-    </div>
-  </div>
+    <section class="cart-panel" id="cartSection">
+      <h2 style="margin-bottom: 10px; font-size: 1.1rem;">سلة المشتريات</h2>
+      <div id="cartItems">السلة فارغة حالياً.</div>
+      <div id="cartTotal" style="margin-top: 10px; font-weight: 700; color: var(--purple-main);"></div>
+      <button class="whatsapp-btn" onclick="openWhatsAppOrder()" type="button">إرسال الطلب عبر واتساب</button>
+    </section>
+  </main>
 
   <script>
-    const WHATSAPP_NUMBER = "9647707831539";
-
     const products = [
       {
         id: 1,
-        category: "ملابس نسائية",
-        badge: "الأكثر طلباً",
-        shape: "coat",
-        icon: "👗",
-        title: "معطف طويل بقصة كلاسيكية",
-        desc: "تصميم راقٍ يمنح إطلالة شتوية فخمة وقصة مريحة وخامة دافئة ناعمة مناسبة للطلعات اليومية.",
-        price: 20,
+        name: "بليزر كتان رجالي",
+        pricePi: 45,
+        defaultImage: "1797149286544.jpg",
         colors: [
-          { name: "بيج رملي", hex: "#d6c5a9" },
-          { name: "بني داكن", hex: "#4a3525" },
-          { name: "كحلي ليلي", hex: "#0f172a" }
+          { name: "بيج كتاني", hex: "#d6c7b2", image: "1797149286544.jpg" },
+          { name: "كحلي", hex: "#1e3a8a" },
+          { name: "زيتوني", hex: "#4d5d3b" }
         ]
       },
       {
         id: 2,
-        category: "ملابس نسائية",
-        badge: "جديد",
-        shape: "shirt",
-        icon: "👚",
-        title: "بلوزة نسائية حريرية ناعمة",
-        desc: "قصة أنيقة وخفيفة تناسب العمل والسهرات الخفيفة مع تفاصيل ناعمة على الأكمام.",
-        price: 14,
+        name: "ساعة يد كلاسيكية أنيقة",
+        pricePi: 35,
+        defaultImage: "1797149242471.jpg",
         colors: [
-          { name: "وردي هادئ", hex: "#fbcfe8" },
-          { name: "أبيض لؤلؤي", hex: "#f8fafc" },
-          { name: "بنفسجي فاتح", hex: "#e9d5ff" }
+          { name: "أسود كلاسيكي", hex: "#1f2937", image: "1797149242471.jpg" },
+          { name: "فضي", hex: "#9ca3af" },
+          { name: "ذهبي", hex: "#ca8a04" }
         ]
       },
       {
         id: 3,
-        category: "ملابس نسائية",
-        badge: "مختار",
-        shape: "blazer",
-        icon: "🧥",
-        title: "بليزر نسائي عصري",
-        desc: "تصميم مرتب يمنح مظهراً رسمياً أنيقاً وسهل التنسيق مع مختلف الإطلالات.",
-        price: 22,
+        name: "عطر عود ملكي فاخر",
+        pricePi: 30,
+        defaultImage: "1797149233449.jpg",
         colors: [
-          { name: "أسود أنيق", hex: "#111827" },
-          { name: "رمادي فاتح", hex: "#cbd5e1" }
+          { name: "ذهبي عنبري", hex: "#b45309", image: "1797149233449.jpg" },
+          { name: "عود داكن", hex: "#451a03" }
         ]
       },
       {
         id: 4,
-        category: "ملابس رجالية",
-        badge: "جديد",
-        shape: "blazer",
-        icon: "🧥",
-        title: "جاكيت رجالي عصري",
-        desc: "خامة متينة وأنيقة تناسب العمل والمناسبات اليومية بتفصيل دقيق ومريح.",
-        price: 18,
+        name: "معطف ترينش رجالي",
+        pricePi: 55,
+        defaultImage: "1797149223084.jpg",
         colors: [
-          { name: "أسود فحمي", hex: "#18181b" },
-          { name: "رمادي دخاني", hex: "#52525b" },
-          { name: "زيتي", hex: "#3f6212" }
-        ]
-      },
-      {
-        id: 5,
-        category: "ملابس رجالية",
-        badge: "عملي",
-        shape: "shirt",
-        icon: "👔",
-        title: "قميص رجالي قطني رسمي",
-        desc: "قصة مريحة وقماش ناعم لا يتجعد بسهولة ومناسب للإطلالات اليومية والرسمية.",
-        price: 13,
-        colors: [
-          { name: "أزرق سماوي", hex: "#7dd3fc" },
-          { name: "أبيض ناصع", hex: "#f1f5f9" },
-          { name: "كحلي", hex: "#1e3a8a" }
-        ]
-      },
-      {
-        id: 6,
-        category: "ملابس رجالية",
-        badge: "الأكثر طلباً",
-        shape: "shirt",
-        icon: "👕",
-        title: "هودي رجالي شتوي مريح",
-        desc: "بطانة داخلية دافئة وقبعة عملية مثالية لأيام البرد والطلعات المريحة.",
-        price: 16,
-        colors: [
-          { name: "رمادي داكن", hex: "#374151" },
-          { name: "عنابي", hex: "#7f1d1d" }
-        ]
-      },
-      {
-        id: 19,
-        category: "ملابس رجالية",
-        badge: "تشكيلة جديدة",
-        shape: "blazer",
-        icon: "🧥",
-        title: "بليزر كتان رجالي",
-        desc: "بليزر رجالي أنيق بقماش كتاني ناعم وأزرار أمامية بارزة لإطلالة راقية ومريحة.",
-        price: 24,
-        colors: [
-          { name: "بيج كتاني", hex: "#d2c2aa" },
-          { name: "كحلي داكن", hex: "#1e293b" },
-          { name: "زيتوني رمادي", hex: "#5c6049" }
-        ]
-      },
-      {
-        id: 20,
-        category: "ملابس رجالية",
-        badge: "تشكيلة جديدة",
-        shape: "pants",
-        icon: "👖",
-        title: "بنطال قماش رجالي",
-        desc: "بنطال رجالي بقصة مستقيمة ومريحة مع طيات أمامية أنيقة تناسب الإطلالات الكلاسيكية والعصرية.",
-        price: 17,
-        colors: [
-          { name: "زيتوني رمادي", hex: "#5c6049" },
-          { name: "بيج كتاني", hex: "#d2c2aa" },
-          { name: "كحلي داكن", hex: "#1e293b" }
-        ]
-      },
-      {
-        id: 21,
-        category: "ملابس رجالية",
-        badge: "جديد",
-        shape: "blazer",
-        icon: "🧥",
-        title: "بليزر صوف رجالي",
-        desc: "بليزر رجالي صوفي بقصة منظمة وجيوب أمامية بأغطية لإطلالة أنيقة في الأجواء المعتدلة والباردة.",
-        price: 26,
-        colors: [
-          { name: "رمادي فحمي", hex: "#4b4d52" },
-          { name: "كحلي داكن", hex: "#1e293b" }
-        ]
-      },
-      {
-        id: 22,
-        category: "ملابس رجالية",
-        badge: "رسمي",
-        shape: "shirt",
-        icon: "👔",
-        title: "قميص أبيض رسمي رجالي",
-        desc: "قميص رجالي أبيض بياقة كلاسيكية وأكمام طويلة بملمس ناعم يسهل تنسيقه مع البليزر أو المعطف.",
-        price: 14,
-        colors: [
-          { name: "أبيض ناصع", hex: "#f8fafc" },
-          { name: "بيج فاتح", hex: "#e5dccb" }
-        ]
-      },
-      {
-        id: 23,
-        category: "ملابس رجالية",
-        badge: "مميز",
-        shape: "coat",
-        icon: "🧥",
-        title: "معطف ترينش رجالي",
-        desc: "معطف رجالي طويل بحزام خصر وأحزمة أكمام بتفاصيل كلاسيكية فاخرة تناسب الإطلالات الرسمية واليومية.",
-        price: 28,
-        colors: [
-          { name: "جملي بيج", hex: "#b89b72" },
-          { name: "زيتوني داكن", hex: "#4a4e3a" }
-        ]
-      },
-      {
-        id: 7,
-        category: "ملابس داخلية",
-        badge: "قطن 100%",
-        icon: "🧶",
-        title: "طقم ملابس داخلية قطنية",
-        desc: "نسيج قطني ناعم يسمح بالتهوية ويوفر راحة فائقة طوال اليوم.",
-        price: 8,
-        colors: [
-          { name: "أبيض ناصع", hex: "#e5e7eb" },
-          { name: "رمادي فاتح", hex: "#9ca3af" },
-          { name: "أسود", hex: "#111827" }
-        ]
-      },
-      {
-        id: 8,
-        category: "ملابس داخلية",
-        badge: "ناعم",
-        icon: "🧦",
-        title: "مجموعة جوارب قطنية مريحة",
-        desc: "مرونة عالية وحافة مريحة لا تسبب ضغطاً أثناء المشي أو الحركة اليومية.",
-        price: 5,
-        colors: [
-          { name: "أسود", hex: "#1f2937" },
-          { name: "أبيض", hex: "#f3f4f6" }
-        ]
-      },
-      {
-        id: 9,
-        category: "عطور",
-        badge: "فواح",
-        icon: "✨",
-        title: "عطر عود ملكي فاخر",
-        desc: "مزيج شرقي دافئ من العود والعنبر والمسك يدوم لساعات طويلة.",
-        price: 15,
-        colors: [
-          { name: "ذهبي ملكي", hex: "#ca8a04" },
-          { name: "عنبري", hex: "#9a3412" }
-        ]
-      },
-      {
-        id: 10,
-        category: "عطور",
-        badge: "منعش",
-        icon: "🌸",
-        title: "عطر زهور البنفسج والياسمين",
-        desc: "رائحة زهرية ناعمة ومنعشة تمنح إحساساً بالحيوية والأناقة طوال اليوم.",
-        price: 14,
-        colors: [
-          { name: "بنفسجي", hex: "#7e22ce" },
-          { name: "وردي", hex: "#ec4899" }
-        ]
-      },
-      {
-        id: 11,
-        category: "عطور",
-        badge: "ثبات عالي",
-        icon: "🪵",
-        title: "عطر خشب الصندل والفانيليا",
-        desc: "تركيبة متوازنة تجمع بين دفء الأخشاب ولمسة فانيليا ناعمة جذابة.",
-        price: 17,
-        colors: [
-          { name: "بني دافئ", hex: "#78350f" },
-          { name: "كريمي", hex: "#fde68a" }
-        ]
-      },
-      {
-        id: 12,
-        category: "إكسسوارات",
-        badge: "مميز",
-        icon: "⌚",
-        title: "ساعة يد كلاسيكية أنيقة",
-        desc: "مقاومة للماء بتصميم معدني لامع يناسب الإطلالات الرسمية واليومية.",
-        price: 12,
-        colors: [
-          { name: "فضي", hex: "#94a3b8" },
-          { name: "ذهبي", hex: "#eab308" },
-          { name: "أسود", hex: "#1e293b" }
-        ]
-      },
-      {
-        id: 13,
-        category: "إكسسوارات",
-        badge: "أنيق",
-        icon: "🕶️",
-        title: "نظارة شمسية عصرية",
-        desc: "عدسات مريحة للعين مع إطار خفيف وعصري يناسب مختلف أشكال الوجه.",
-        price: 9,
-        colors: [
-          { name: "أسود", hex: "#09090b" },
-          { name: "بني شفاف", hex: "#92400e" }
-        ]
-      },
-      {
-        id: 14,
-        category: "إكسسوارات",
-        badge: "جديد",
-        icon: "💍",
-        title: "طقم أساور وخواتم أنيقة",
-        desc: "تصميم ناعم يضيف لمسة فخامة بسيطة لإطلالتك اليومية أو في المناسبات.",
-        price: 11,
-        colors: [
-          { name: "ذهبي", hex: "#f59e0b" },
-          { name: "فضي", hex: "#cbd5e1" }
-        ]
-      },
-      {
-        id: 15,
-        category: "هدايا",
-        badge: "تغليف مجاني",
-        icon: "🎁",
-        title: "صندوق هدايا متكامل",
-        desc: "بوكس هدايا فاخر يضم عطراً وإكسسواراً مع بطاقة إهداء بتغليف أنيق.",
-        price: 25,
-        colors: [
-          { name: "بنفسجي ملكي", hex: "#6b21a8" },
-          { name: "وردي هادئ", hex: "#db2777" }
-        ]
-      },
-      {
-        id: 16,
-        category: "هدايا",
-        badge: "خاص",
-        icon: "🎀",
-        title: "باقة إهداء فاخرة للمناسبات",
-        desc: "تشكيلة مختارة بعناية ومغلفة بشريط أنيق لتقديمها كهدية مميزة.",
-        price: 22,
-        colors: [
-          { name: "أحمر مخملي", hex: "#991b1b" },
-          { name: "بنفسجي", hex: "#581c87" }
-        ]
-      },
-      {
-        id: 17,
-        category: "مستلزمات",
-        badge: "عملي",
-        icon: "👜",
-        title: "حقيبة تنظيم مستلزمات السفر",
-        desc: "حقيبة عملية متعددة الجيوب لترتيب المستلزمات الشخصية والعطور بسهولة.",
-        price: 10,
-        colors: [
-          { name: "بيج", hex: "#d6c5a9" },
-          { name: "كحلي", hex: "#1e3a8a" }
-        ]
-      },
-      {
-        id: 18,
-        category: "مستلزمات",
-        badge: "يومي",
-        icon: "🧴",
-        title: "مجموعة عناية شخصية يومية",
-        desc: "مستلزمات عملية ومرتبة للعناية اليومية في المنزل أو أثناء التنقل.",
-        price: 12,
-        colors: [
-          { name: "أبيض", hex: "#f1f5f9" },
-          { name: "بنفسجي فاتح", hex: "#ddd6fe" }
+          { name: "جملي بيج", hex: "#c2a378", image: "1797149223084.jpg" },
+          { name: "زيتوني داكن", hex: "#3f4e34" }
         ]
       }
     ];
 
-    const selectedColors = {};
-    products.forEach(p => {
-      selectedColors[p.id] = p.colors[0].name;
+    const selectedColorIndex = {};
+    const cart = [];
+
+    products.forEach((p) => {
+      selectedColorIndex[p.id] = 0;
     });
 
-    let cart = [];
-    let currentCategory = "الكل";
-    let activeModalProduct = null;
-
-    function getGarmentVisual(product, colorHex) {
-      if (!product.shape) {
-        return `<span class="garment-emoji">${product.icon}</span>`;
-      }
-
-      if (product.shape === "blazer") {
-        return `
-          <svg class="garment-svg" viewBox="0 0 120 120" aria-hidden="true">
-            <path class="garment-fill" d="M38 18 L60 28 L82 18 L104 34 L95 62 L84 56 L84 104 L36 104 L36 56 L25 62 L16 34 Z" fill="${colorHex}" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M60 28 L46 58 L56 64 L60 44 L64 64 L74 58 Z" fill="rgba(255,255,255,0.22)" stroke="#334155" stroke-width="2"/>
-            <circle cx="60" cy="74" r="2.5" fill="#334155"/>
-            <circle cx="60" cy="88" r="2.5" fill="#334155"/>
-          </svg>
-        `;
-      }
-
-      if (product.shape === "shirt") {
-        return `
-          <svg class="garment-svg" viewBox="0 0 120 120" aria-hidden="true">
-            <path class="garment-fill" d="M40 20 L60 28 L80 20 L103 35 L94 60 L82 54 L82 103 L38 103 L38 54 L26 60 L17 35 Z" fill="${colorHex}" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
-            <path d="M48 23 L60 36 L72 23" fill="none" stroke="#334155" stroke-width="2.2" stroke-linejoin="round"/>
-            <line x1="60" y1="36" x2="60" y2="103" stroke="#334155" stroke-width="1.8" stroke-dasharray="3 3"/>
-          </svg>
-        `;
-      }
-
-      if (product.shape === "coat") {
-        return `
-          <svg class="garment-svg" viewBox="0 0 120 120" aria-hidden="true">
-            <path class="garment-fill" d="M41 16 L60 24 L79 16 L101 32 L91 58 L81 52 L88 106 L63 106 L60 66 L57 106 L32 106 L39 52 L29 58 L19 32 Z" fill="${colorHex}" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
-            <rect x="37" y="64" width="46" height="8" rx="3" fill="rgba(0,0,0,0.22)" stroke="#334155" stroke-width="1.8"/>
-          </svg>
-        `;
-      }
-
-      if (product.shape === "pants") {
-        return `
-          <svg class="garment-svg" viewBox="0 0 120 120" aria-hidden="true">
-            <path class="garment-fill" d="M35 18 L85 18 L92 104 L65 104 L60 52 L55 104 L28 104 Z" fill="${colorHex}" stroke="#334155" stroke-width="2.5" stroke-linejoin="round"/>
-            <line x1="35" y1="28" x2="85" y2="28" stroke="#334155" stroke-width="2"/>
-            <line x1="48" y1="28" x2="46" y2="48" stroke="#334155" stroke-width="1.8"/>
-            <line x1="72" y1="28" x2="74" y2="48" stroke="#334155" stroke-width="1.8"/>
-          </svg>
-        `;
-      }
-
-      return `<span class="garment-emoji">${product.icon}</span>`;
+    function renderFallbackSvg(product, colorHex) {
+      return `
+        <svg viewBox="0 0 120 120" width="100" height="100" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="80" height="80" rx="18" fill="${colorHex || "#581c87"}" opacity="0.9" />
+          <circle cx="60" cy="60" r="22" fill="#ffffff" opacity="0.35" />
+        </svg>
+      `;
     }
 
-    function buildWhatsAppUrl() {
-      let msg = "مرحباً ركن الأناقة ✨\n";
-      if (cart.length > 0) {
-        const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-        msg += "طلبي من السلة:\n";
-        cart.forEach((item, index) => {
-          msg += `${index + 1}. ${item.title} - اللون: ${item.chosenColor} - الكمية: ${item.qty} (${item.price * item.qty} π)\n`;
-        });
-        msg += `المجموع: ${total} π\n`;
-      } else {
-        msg += "أرغب بالتواصل بخصوص منتجات المتجر.\n";
-      }
-      msg += "تحقيق الدفع عملة بأي المعدنه تصل للمحفضه قبل التسليم";
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-    }
-
-    function updateWhatsAppLink() {
-      const url = buildWhatsAppUrl();
-      const modalWaEl = document.getElementById("modal-whatsapp-link");
-      if (modalWaEl) modalWaEl.href = url;
+    function getActiveImage(product) {
+      const idx = selectedColorIndex[product.id] || 0;
+      const colorObj = product.colors && product.colors[idx];
+      if (colorObj && colorObj.image) return colorObj.image;
+      if (product.defaultImage) return product.defaultImage;
+      return null;
     }
 
     function renderProducts() {
-      const grid = document.getElementById("products-grid");
-      const titleEl = document.getElementById("active-section-title");
-      const countEl = document.getElementById("active-section-count");
+      const grid = document.getElementById("productsGrid");
+      grid.innerHTML = products
+        .map((product) => {
+          const activeIdx = selectedColorIndex[product.id] || 0;
+          const activeColor = product.colors[activeIdx] || { name: "افتراضي", hex: "#581c87" };
+          const imgSrc = getActiveImage(product);
 
-      const filtered = currentCategory === "الكل"
-        ? products
-        : products.filter(p => p.category === currentCategory);
+          const mediaHtml = imgSrc
+            ? `<img src="${imgSrc}" alt="${product.name} - ${activeColor.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"><div style="display:none;width:100%;height:100%;align-items:center;justify-content:center;">${renderFallbackSvg(product, activeColor.hex)}</div>`
+            : `<div style="display:flex;width:100%;height:100%;align-items:center;justify-content:center;">${renderFallbackSvg(product, activeColor.hex)}</div>`;
 
-      titleEl.textContent = currentCategory === "الكل" ? "جميع المنتجات" : `قسم ${currentCategory}`;
-      countEl.textContent = `${filtered.length} منتج`;
+          const colorsHtml = product.colors
+            .map(
+              (c, index) => `
+                <button
+                  type="button"
+                  class="color-dot ${index === activeIdx ? "active" : ""}"
+                  style="background-color: ${c.hex};"
+                  title="${c.name}"
+                  aria-label="${c.name}"
+                  onclick="selectColor(${product.id}, ${index})"
+                ></button>
+              `
+            )
+            .join("");
 
-      grid.innerHTML = filtered.map(product => {
-        const currentColor = selectedColors[product.id];
-        const currentColorObj = product.colors.find(c => c.name === currentColor) || product.colors[0];
-        const swatchesHtml = product.colors.map(c => `
-          <span
-            class="swatch ${c.name === currentColor ? 'active' : ''}"
-            style="background-color: ${c.hex};"
-            title="${c.name}"
-            onclick="selectColor(${product.id}, '${c.name}')"
-          ></span>
-        `).join("");
-
-        return `
-          <div class="product-card">
-            <div class="card-top">
-              <span class="badge">${product.badge}</span>
-              ${getGarmentVisual(product, currentColorObj.hex)}
-            </div>
-            <div class="card-body">
-              <div class="category-label">${product.category}</div>
-              <h3 class="product-title">${product.title}</h3>
-              <p class="product-desc">${product.desc}</p>
-              <div class="color-section">
-                <div class="selected-color-text">اللون المختار: ${currentColor}</div>
-                <div class="swatches">${swatchesHtml}</div>
+          return `
+            <article class="product-card">
+              <div>
+                <div class="product-media">${mediaHtml}</div>
+                <div style="margin-top: 10px;">
+                  <div class="product-name">${product.name}</div>
+                  <div class="product-price">${product.pricePi} Pi</div>
+                  <div class="colors-row">${colorsHtml}</div>
+                  <div class="selected-color-label">اللون المختار: ${activeColor.name}</div>
+                </div>
               </div>
-              <div class="card-footer">
-                <button class="add-btn" onclick="openAddModal(${product.id})">+ أضف للسلة</button>
-                <div class="price">${product.price} π</div>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
+              <button class="add-btn" type="button" onclick="addToCart(${product.id})">إضافة إلى السلة</button>
+            </article>
+          `;
+        })
+        .join("");
     }
 
-    function selectColor(productId, colorName) {
-      selectedColors[productId] = colorName;
+    function selectColor(productId, colorIndex) {
+      selectedColorIndex[productId] = colorIndex;
       renderProducts();
     }
 
-    function filterCategory(category, btn) {
-      currentCategory = category;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderProducts();
-      document.querySelector(".section-heading").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function openAddModal(productId) {
-      const product = products.find(p => p.id === productId);
+    function addToCart(productId) {
+      const product = products.find((p) => p.id === productId);
       if (!product) return;
+      const activeIdx = selectedColorIndex[product.id] || 0;
+      const color = product.colors[activeIdx] || { name: "افتراضي" };
 
-      activeModalProduct = product;
-      document.getElementById("modal-product-name").value = product.title;
-
-      const colorSelect = document.getElementById("modal-product-color");
-      const currentColor = selectedColors[product.id];
-      colorSelect.innerHTML = product.colors.map(c => `
-        <option value="${c.name}" ${c.name === currentColor ? 'selected' : ''}>${c.name}</option>
-      `).join("");
-
-      document.getElementById("modal-product-qty").value = 1;
-      document.getElementById("modal-unit-price").textContent = `${product.price} π`;
-      updateModalSubtotal();
-
-      document.getElementById("product-modal").classList.add("open");
-    }
-
-    function closeProductModal() {
-      document.getElementById("product-modal").classList.remove("open");
-      activeModalProduct = null;
-    }
-
-    function closeProductModalOutside(e) {
-      if (e.target.id === "product-modal") {
-        closeProductModal();
-      }
-    }
-
-    function changeModalQty(delta) {
-      const qtyInput = document.getElementById("modal-product-qty");
-      let val = parseInt(qtyInput.value, 10) || 1;
-      val = Math.max(1, val + delta);
-      qtyInput.value = val;
-      updateModalSubtotal();
-    }
-
-    function updateModalSubtotal() {
-      if (!activeModalProduct) return;
-      const qtyInput = document.getElementById("modal-product-qty");
-      let qty = parseInt(qtyInput.value, 10);
-      if (isNaN(qty) || qty < 1) {
-        qty = 1;
-      }
-      document.getElementById("modal-subtotal-price").textContent = `${activeModalProduct.price * qty} π`;
-    }
-
-    function confirmAddToCart() {
-      if (!activeModalProduct) return;
-
-      const chosenColor = document.getElementById("modal-product-color").value;
-      const qtyInput = document.getElementById("modal-product-qty");
-      let qty = parseInt(qtyInput.value, 10);
-      if (isNaN(qty) || qty < 1) {
-        qty = 1;
-      }
-
-      selectedColors[activeModalProduct.id] = chosenColor;
-
-      const existingIndex = cart.findIndex(
-        item => item.id === activeModalProduct.id && item.chosenColor === chosenColor
-      );
-
-      if (existingIndex > -1) {
-        cart[existingIndex].qty += qty;
-      } else {
-        cart.push({
-          ...activeModalProduct,
-          chosenColor,
-          qty
-        });
-      }
-
-      updateCartUI();
-      renderProducts();
-      closeProductModal();
-    }
-
-    function removeFromCart(index) {
-      cart.splice(index, 1);
+      cart.push({
+        name: product.name,
+        color: color.name,
+        pricePi: product.pricePi
+      });
       updateCartUI();
     }
 
     function updateCartUI() {
-      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById("cart-count").textContent = totalItems;
-      const itemsContainer = document.getElementById("cart-items");
+      document.getElementById("cartCount").textContent = String(cart.length);
+      const itemsEl = document.getElementById("cartItems");
+      const totalEl = document.getElementById("cartTotal");
 
       if (cart.length === 0) {
-        itemsContainer.innerHTML = '<p style="text-align:center; color:#6b7280; padding:14px 0;">السلة فارغة حالياً</p>';
-        document.getElementById("cart-total-price").textContent = "0 π";
-        updateWhatsAppLink();
+        itemsEl.textContent = "السلة فارغة حالياً.";
+        totalEl.textContent = "";
         return;
       }
 
-      let total = 0;
-      itemsContainer.innerHTML = cart.map((item, idx) => {
-        const lineTotal = item.price * item.qty;
-        total += lineTotal;
-        return `
-          <div class="cart-item">
-            <div>
-              <strong>${item.title}</strong>
-              <div style="font-size:0.85rem; color:#6b7280;">اللون: ${item.chosenColor} — الكمية: ${item.qty} — ${lineTotal} π</div>
+      itemsEl.innerHTML = cart
+        .map(
+          (item, i) => `
+            <div class="cart-item">
+              <span>${i + 1}. ${item.name} (${item.color})</span>
+              <strong>${item.pricePi} Pi</strong>
             </div>
-            <button class="remove-btn" onclick="removeFromCart(${idx})">حذف</button>
-          </div>
-        `;
-      }).join("");
+          `
+        )
+        .join("");
 
-      document.getElementById("cart-total-price").textContent = `${total} π`;
-      updateWhatsAppLink();
+      const total = cart.reduce((sum, item) => sum + item.pricePi, 0);
+      totalEl.textContent = `الإجمالي: ${total} Pi — تحقيق الدفع عملة بأي المعدنه تصل للمحفضه قبل التسليم`;
     }
 
-    function toggleCart() {
-      updateWhatsAppLink();
-      document.getElementById("cart-modal").classList.toggle("open");
-      updateCartUI();
+    function scrollToCart() {
+      document.getElementById("cartSection").scrollIntoView({ behavior: "smooth" });
     }
 
-    function closeCartOutside(e) {
-      if (e.target.id === "cart-modal") {
-        toggleCart();
+    function openWhatsAppOrder() {
+      if (cart.length === 0) {
+        alert("يرجى إضافة منتج إلى السلة أولاً.");
+        return;
       }
+      let msg = "مرحباً ركن الأناقة ✨\n";
+      cart.forEach((item, index) => {
+        msg += `${index + 1}- ${item.name} | اللون: ${item.color} | ${item.pricePi} Pi\n`;
+      });
+      const total = cart.reduce((sum, item) => sum + item.pricePi, 0);
+      msg += `الإجمالي: ${total} Pi\n`;
+      msg += "ملاحظة: تحقيق الدفع عملة بأي المعدنه تصل للمحفضه قبل التسليم";
+
+      const url = "https://wa.me/?text=" + encodeURIComponent(msg);
+      window.open(url, "_blank");
     }
 
     renderProducts();
-    updateWhatsAppLink();
+    updateCartUI();
   </script>
 </body>
 </html>
