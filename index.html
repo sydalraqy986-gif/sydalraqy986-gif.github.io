@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ركن الأناقة - shaker</title>
+  <title>ركن الأناقة</title>
   <style>
     * {
       box-sizing: border-box;
@@ -31,17 +31,9 @@
       z-index: 30;
     }
 
-    .brand-box h1 {
-      font-size: 1.5rem;
+    header h1 {
+      font-size: 1.55rem;
       font-weight: 800;
-    }
-
-    .owner-name {
-      font-size: 1rem;
-      font-weight: 800;
-      color: #e0f2fe;
-      margin-top: 2px;
-      letter-spacing: 0.5px;
     }
 
     .cart-circle {
@@ -64,7 +56,7 @@
     }
 
     .container {
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 18px 14px 48px;
     }
@@ -73,16 +65,17 @@
       background: #ffffff;
       border-radius: 22px;
       padding: 18px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
       border-right: 5px solid #0284c7;
     }
 
-    .intro-owner {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #0f172a;
-      margin-bottom: 10px;
+    .intro-text {
+      text-align: left;
+      color: #334155;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      font-weight: 700;
     }
 
     .pi-box {
@@ -96,73 +89,56 @@
       line-height: 1.7;
     }
 
-    /* الأقسام الطولية ومقابل كل قسم منتجه */
-    .vertical-sections {
+    .filters {
       display: flex;
-      flex-direction: column;
-      gap: 18px;
-      margin-bottom: 24px;
-    }
-
-    .category-row-card {
-      background: #f0f9ff;
-      border-radius: 24px;
-      padding: 16px;
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
-      border: 1px solid #bae6fd;
-      display: grid;
-      grid-template-columns: 190px 1fr;
-      gap: 16px;
-      align-items: center;
-    }
-
-    @media (max-width: 720px) {
-      .category-row-card {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .cat-sidebar {
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 16px 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
       gap: 10px;
-      text-align: center;
-      border-right: 4px solid #0284c7;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
-      height: 100%;
+      overflow-x: auto;
+      margin-bottom: 20px;
+      padding-bottom: 6px;
     }
 
-    .cat-title {
-      font-size: 1.15rem;
+    .filter-btn {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.07);
+    }
+
+    .filter-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    #product-count {
+      font-size: 1.2rem;
       font-weight: 800;
       color: #0369a1;
     }
 
-    .cat-sub {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #475569;
-    }
-
-    .product-panel {
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-    }
-
-    .panel-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+    .showcase-card {
+      background: #f0f9ff;
+      border-radius: 26px;
+      padding: 20px 16px 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      margin-bottom: 24px;
     }
 
     .badge {
@@ -170,18 +146,10 @@
       background: #0284c7;
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.85rem;
-      padding: 5px 14px;
+      font-size: 0.92rem;
+      padding: 6px 18px;
       border-radius: 999px;
-    }
-
-    .counter-pill {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: #0369a1;
-      background: #e0f2fe;
-      padding: 5px 12px;
-      border-radius: 999px;
+      margin-bottom: 14px;
     }
 
     .viewer-row {
@@ -189,19 +157,19 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .arrow-btn {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: none;
-      background: #e0f2fe;
+      background: #ffffff;
       color: #0369a1;
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 800;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
       cursor: pointer;
       flex-shrink: 0;
     }
@@ -213,16 +181,17 @@
 
     .media-stage {
       flex: 1;
-      max-width: 300px;
-      height: 195px;
-      border-radius: 16px;
-      background: #f8fafc;
+      max-width: 340px;
+      height: 240px;
+      border-radius: 18px;
+      background: #ffffff;
       border: 1px solid #bae6fd;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       position: relative;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
     }
 
     .media-stage img {
@@ -239,27 +208,31 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
       background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
       color: #0369a1;
       font-weight: 700;
-      font-size: 0.8rem;
-      padding: 8px;
+      font-size: 0.84rem;
+      padding: 10px;
       text-align: center;
     }
 
     .shape-caption {
-      background: #f0f9ff;
+      background: #ffffff;
       color: #0f172a;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 1.05rem;
       text-align: center;
-      padding: 10px 14px;
-      border-radius: 12px;
-      margin-bottom: 12px;
+      padding: 11px 16px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
 
     .product-meta {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -270,18 +243,18 @@
     .product-price {
       font-weight: 800;
       color: #0284c7;
-      font-size: 1.08rem;
+      font-size: 1.12rem;
     }
 
     .add-btn {
       background: #0284c7;
       color: #ffffff;
       border: none;
-      padding: 9px 16px;
+      padding: 10px 18px;
       border-radius: 12px;
       font-weight: 800;
       cursor: pointer;
-      font-size: 0.92rem;
+      font-size: 0.95rem;
     }
 
     .add-btn:hover {
@@ -433,10 +406,7 @@
 </head>
 <body>
   <header>
-    <div class="brand-box">
-      <h1>ركن الأناقة</h1>
-      <div class="owner-name">shaker</div>
-    </div>
+    <h1>ركن الأناقة</h1>
     <button class="cart-circle" type="button" onclick="openCart()">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="9" cy="21" r="1"></circle>
@@ -449,16 +419,46 @@
 
   <main class="container">
     <section class="intro-card">
-      <div class="intro-owner">shaker</div>
+      <div class="intro-text">عبر عملة Pi.</div>
       <div class="pi-box">
-        الدفع بعملة باي مقدماً يتم التسليم
+        تحقيق الدفع عملة بأي تصل للمحفظه قبل التسليم
       </div>
     </section>
 
-    <div class="vertical-sections" id="vertical-sections"></div>
+    <div class="filters" id="filters">
+      <button class="filter-btn active" type="button" data-cat="all">الكل</button>
+      <button class="filter-btn" type="button" data-cat="men">ملابس رجالية</button>
+      <button class="filter-btn" type="button" data-cat="women">ملابس نسائية</button>
+      <button class="filter-btn" type="button" data-cat="accessories">إكسسوارات</button>
+      <button class="filter-btn" type="button" data-cat="perfumes">عطور</button>
+      <button class="filter-btn" type="button" data-cat="gifts">هدايا</button>
+      <button class="filter-btn" type="button" data-cat="supplies">مستلزمات</button>
+    </div>
+
+    <div class="section-head">
+      <h2>جميع المنتجات</h2>
+      <span id="product-count">7 منتج</span>
+    </div>
+
+    <section class="showcase-card">
+      <span class="badge" id="item-badge">الأكثر طلباً</span>
+
+      <div class="viewer-row">
+        <button class="arrow-btn" id="right-arrow" type="button" aria-label="السابق">&lt;</button>
+        <div class="media-stage" id="media-stage"></div>
+        <button class="arrow-btn" id="left-arrow" type="button" aria-label="التالي">&gt;</button>
+      </div>
+
+      <div class="shape-caption" id="shape-caption">شكل 1 من 7: تشكيلة بدلات ومعاطف كلاسيكية</div>
+
+      <div class="product-meta">
+        <span class="product-price" id="item-price">2.5 Pi</span>
+        <button class="add-btn" id="add-current-btn" type="button">أضف للسلة</button>
+      </div>
+    </section>
 
     <footer>
-      <div>shaker — الدفع بعملة باي مقدماً يتم التسليم</div>
+      <div>تحقيق الدفع عملة بأي تصل للمحفظه قبل التسليم</div>
       <div>جميع الحقوق محفوظة لمتجر ركن الأناقة © 2026</div>
     </footer>
   </main>
@@ -487,125 +487,91 @@
   <script>
     const WHATSAPP_NUMBER = "9647707831539";
 
-    const CATEGORIES = [
+    const ITEMS = [
       {
-        key: "men",
-        label: "ملابس رجالية",
-        subtitle: "بدلات، معاطف وأطقم رجالية",
-        items: [
-          {
-            id: 101,
-            title: "تشكيلة بدلات ومعاطف كلاسيكية",
-            badge: "الأكثر طلباً",
-            priceNum: 2.5,
-            priceText: "2.5 Pi",
-            iconType: "clothes",
-            img: "images/1000194342.jpg"
-          },
-          {
-            id: 102,
-            title: "طقم بليزر كتان وبنطال أنيق",
-            badge: "مميز",
-            priceNum: 2.2,
-            priceText: "2.2 Pi",
-            iconType: "clothes",
-            img: "images/1000194341.jpg"
-          }
-        ]
+        id: 1,
+        title: "تشكيلة بدلات ومعاطف كلاسيكية",
+        cat: "men",
+        iconType: "clothes",
+        badge: "الأكثر طلباً",
+        priceNum: 2.5,
+        priceText: "2.5 Pi",
+        img: "images/1000194342.jpg"
       },
       {
-        key: "women",
-        label: "ملابس نسائية",
-        subtitle: "تصاميم وجاكيتات أنيقة",
-        items: [
-          {
-            id: 201,
-            title: "جاكيت رسمي بيج أنيق",
-            badge: "جديد",
-            priceNum: 1.9,
-            priceText: "1.9 Pi",
-            iconType: "clothes",
-            img: "images/1000194337.jpg"
-          }
-        ]
+        id: 2,
+        title: "طقم بليزر كتان وبنطال أنيق",
+        cat: "men",
+        iconType: "clothes",
+        badge: "مميز",
+        priceNum: 2.2,
+        priceText: "2.2 Pi",
+        img: "images/1000194341.jpg"
       },
       {
-        key: "accessories",
-        label: "إكسسوارات",
-        subtitle: "ساعات ولمسات مكملة",
-        items: [
-          {
-            id: 301,
-            title: "ساعة يد جلدية كلاسيكية",
-            badge: "متوفر",
-            priceNum: 1.4,
-            priceText: "1.4 Pi",
-            iconType: "watch",
-            img: "images/1000194340.jpg"
-          }
-        ]
+        id: 3,
+        title: "ساعة يد جلدية كلاسيكية",
+        cat: "accessories",
+        iconType: "watch",
+        badge: "متوفر",
+        priceNum: 1.4,
+        priceText: "1.4 Pi",
+        img: "images/1000194340.jpg"
       },
       {
-        key: "perfumes",
-        label: "عطور",
-        subtitle: "عطور شرقية وفاخرة",
-        items: [
-          {
-            id: 401,
-            title: "عطر عود ملكي - ركن الأناقة",
-            badge: "الأكثر طلباً",
-            priceNum: 2.8,
-            priceText: "2.8 Pi",
-            iconType: "perfume",
-            img: "images/1000194339.jpg"
-          }
-        ]
+        id: 4,
+        title: "عطر عود ملكي - ركن الأناقة",
+        cat: "perfumes",
+        iconType: "perfume",
+        badge: "الأكثر طلباً",
+        priceNum: 2.8,
+        priceText: "2.8 Pi",
+        img: "images/1000194339.jpg"
       },
       {
-        key: "gifts",
-        label: "هدايا",
-        subtitle: "بوكسات وهدايا جاهزة",
-        items: [
-          {
-            id: 501,
-            title: "بوكس هدايا ركن الأناقة الفاخر",
-            badge: "هدية مميزة",
-            priceNum: 2.6,
-            priceText: "2.6 Pi",
-            iconType: "gift",
-            img: "images/gift-box.jpg"
-          }
-        ]
+        id: 5,
+        title: "جاكيت رسمي بيج أنيق",
+        cat: "women",
+        iconType: "clothes",
+        badge: "جديد",
+        priceNum: 1.9,
+        priceText: "1.9 Pi",
+        img: "images/1000194337.jpg"
       },
       {
-        key: "supplies",
-        label: "مستلزمات",
-        subtitle: "مستلزمات عناية وتنظيم",
-        items: [
-          {
-            id: 601,
-            title: "مستلزمات أناقة وعناية يومية",
-            badge: "عملي",
-            priceNum: 1.5,
-            priceText: "1.5 Pi",
-            iconType: "supplies",
-            img: "images/supplies-kit.jpg"
-          }
-        ]
+        id: 6,
+        title: "بوكس هدايا ركن الأناقة الفاخر",
+        cat: "gifts",
+        iconType: "gift",
+        badge: "هدية مميزة",
+        priceNum: 2.6,
+        priceText: "2.6 Pi",
+        img: "images/gift-box.jpg"
+      },
+      {
+        id: 7,
+        title: "مستلزمات أناقة وعناية يومية",
+        cat: "supplies",
+        iconType: "supplies",
+        badge: "عملي",
+        priceNum: 1.5,
+        priceText: "1.5 Pi",
+        img: "images/supplies-kit.jpg"
       }
     ];
 
-    const catIndices = {};
-    CATEGORIES.forEach((c) => {
-      catIndices[c.key] = 0;
-    });
-
+    let activeCat = "all";
+    let index = 0;
     let cart = [];
+
+    function getList() {
+      return activeCat === "all" ? ITEMS : ITEMS.filter((i) => i.cat === activeCat);
+    }
 
     function getSpecialtySvg(type) {
       if (type === "watch") {
         return `
-          <svg width="64" height="64" viewBox="0 0 120 120" fill="none">
+          <svg width="74" height="74" viewBox="0 0 120 120" fill="none">
             <rect x="46" y="10" width="28" height="24" rx="5" fill="#bae6fd" stroke="#0369a1" stroke-width="3"/>
             <rect x="46" y="86" width="28" height="24" rx="5" fill="#bae6fd" stroke="#0369a1" stroke-width="3"/>
             <circle cx="60" cy="60" r="28" fill="#ffffff" stroke="#0369a1" stroke-width="4"/>
@@ -615,7 +581,7 @@
       }
       if (type === "perfume") {
         return `
-          <svg width="64" height="64" viewBox="0 0 120 120" fill="none">
+          <svg width="74" height="74" viewBox="0 0 120 120" fill="none">
             <rect x="48" y="14" width="24" height="14" rx="3" fill="#bae6fd" stroke="#0369a1" stroke-width="3"/>
             <rect x="34" y="34" width="52" height="68" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="3.5"/>
             <rect x="42" y="54" width="36" height="26" rx="5" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
@@ -624,7 +590,7 @@
       }
       if (type === "gift") {
         return `
-          <svg width="64" height="64" viewBox="0 0 120 120" fill="none">
+          <svg width="74" height="74" viewBox="0 0 120 120" fill="none">
             <rect x="24" y="46" width="72" height="56" rx="8" fill="#e0f2fe" stroke="#0369a1" stroke-width="3.5"/>
             <rect x="20" y="32" width="80" height="16" rx="6" fill="#bae6fd" stroke="#0369a1" stroke-width="3"/>
             <path d="M60 32V102" stroke="#0284c7" stroke-width="3.5"/>
@@ -634,7 +600,7 @@
       }
       if (type === "supplies") {
         return `
-          <svg width="64" height="64" viewBox="0 0 120 120" fill="none">
+          <svg width="74" height="74" viewBox="0 0 120 120" fill="none">
             <rect x="22" y="38" width="76" height="62" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="3.5"/>
             <path d="M44 38V28C44 23.5 47.5 20 52 20H68C72.5 20 76 23.5 76 28V38" stroke="#0369a1" stroke-width="3.5"/>
             <path d="M22 62H98" stroke="#0284c7" stroke-width="3"/>
@@ -642,81 +608,52 @@
         `;
       }
       return `
-        <svg width="64" height="64" viewBox="0 0 120 120" fill="none">
+        <svg width="74" height="74" viewBox="0 0 120 120" fill="none">
           <path d="M40 18L60 34L80 18L100 35L92 58L82 54V102H38V54L28 58L20 35L40 18Z" fill="#bae6fd" stroke="#0369a1" stroke-width="3.5" stroke-linejoin="round"/>
           <path d="M60 34V102" stroke="#0369a1" stroke-width="2.5"/>
         </svg>
       `;
     }
 
-    function moveCatProduct(catKey, delta) {
-      const cat = CATEGORIES.find((c) => c.key === catKey);
-      if (!cat || !cat.items.length) return;
-      catIndices[catKey] = (catIndices[catKey] + delta + cat.items.length) % cat.items.length;
-      renderSections();
+    function renderMedia(item) {
+      const stage = document.getElementById("media-stage");
+      stage.innerHTML = `
+        <img
+          src="${item.img}"
+          alt="${item.title}"
+          onerror="this.style.display='none'; document.getElementById('fallback-${item.id}').style.display='flex';"
+        />
+        <div class="fallback-art" id="fallback-${item.id}" style="display:none;">
+          ${getSpecialtySvg(item.iconType)}
+          <span>ارفع الصورة إلى ${item.img}</span>
+        </div>
+      `;
     }
 
-    function addProductById(id) {
-      for (const cat of CATEGORIES) {
-        const item = cat.items.find((i) => i.id === id);
-        if (item) {
-          const found = cart.find((c) => c.id === item.id);
-          if (found) {
-            found.qty += 1;
-          } else {
-            cart.push({ ...item, qty: 1 });
-          }
-          updateCartUI();
-          return;
-        }
+    function render() {
+      const list = getList();
+      document.getElementById("product-count").textContent = `${list.length} منتج`;
+      if (!list.length) return;
+      if (index >= list.length) index = 0;
+      if (index < 0) index = list.length - 1;
+
+      const item = list[index];
+      document.getElementById("item-badge").textContent = item.badge;
+      document.getElementById("shape-caption").textContent = `شكل ${index + 1} من ${list.length}: ${item.title}`;
+      document.getElementById("item-price").textContent = item.priceText;
+      renderMedia(item);
+
+      document.getElementById("add-current-btn").onclick = () => addToCart(item);
+    }
+
+    function addToCart(item) {
+      const found = cart.find((c) => c.id === item.id);
+      if (found) {
+        found.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
       }
-    }
-
-    function renderSections() {
-      const wrap = document.getElementById("vertical-sections");
-      wrap.innerHTML = CATEGORIES.map((cat) => {
-        const idx = catIndices[cat.key] || 0;
-        const item = cat.items[idx];
-        return `
-          <section class="category-row-card" id="section-${cat.key}">
-            <div class="cat-sidebar">
-              <div class="cat-title">${cat.label}</div>
-              <div class="cat-sub">${cat.subtitle}</div>
-              <span class="counter-pill">${cat.items.length} منتج</span>
-            </div>
-
-            <div class="product-panel">
-              <div class="panel-top">
-                <span class="badge">${item.badge}</span>
-                <span class="counter-pill">شكل ${idx + 1} من ${cat.items.length}</span>
-              </div>
-
-              <div class="viewer-row">
-                <button class="arrow-btn" type="button" aria-label="السابق" onclick="moveCatProduct('${cat.key}', -1)">&lt;</button>
-                <div class="media-stage">
-                  <img
-                    src="${item.img}"
-                    alt="${item.title}"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-                  />
-                  <div class="fallback-art" style="display:none;">
-                    ${getSpecialtySvg(item.iconType)}
-                    <span>ارفع الصورة إلى ${item.img}</span>
-                  </div>
-                </div>
-                <button class="arrow-btn" type="button" aria-label="التالي" onclick="moveCatProduct('${cat.key}', 1)">&gt;</button>
-              </div>
-
-              <div class="shape-caption">${item.title}</div>
-
-              <div class="product-meta">
-                <span class="product-price">${item.priceText}</span>
-                <button class="add-btn" type="button" onclick="addProductById(${item.id})">أضف للسلة</button>
-              </div>
-            </div>
-          </section>
-        `;
-      }).join("");
+      updateCartUI();
     }
 
     function changeQty(id, delta) {
@@ -739,8 +676,8 @@
 
       const lines = cart.map((item) => `• ${item.title} (العدد: ${item.qty}) - ${(item.priceNum * item.qty).toFixed(2)} Pi`);
       const message = cart.length
-        ? `مرحباً shaker (متجر ركن الأناقة)، أرغب بطلب المنتجات التالية:\n${lines.join("\n")}\nالمجموع: ${totalPi.toFixed(2)} Pi\nملاحظة: الدفع بعملة باي مقدماً يتم التسليم.`
-        : "مرحباً shaker (متجر ركن الأناقة)، أرغب بالتواصل والاستفسار عن المنتجات.";
+        ? `مرحباً متجر ركن الأناقة، أرغب بطلب المنتجات التالية:\n${lines.join("\n")}\nالمجموع: ${totalPi.toFixed(2)} Pi`
+        : "مرحباً متجر ركن الأناقة، أرغب بالتواصل والاستفسار عن المنتجات.";
 
       document.getElementById("cart-wa-btn").href =
         `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -781,8 +718,28 @@
       if (e.target.id === "cart-backdrop") closeCart();
     }
 
+    document.getElementById("right-arrow").addEventListener("click", () => {
+      index -= 1;
+      render();
+    });
+
+    document.getElementById("left-arrow").addEventListener("click", () => {
+      index += 1;
+      render();
+    });
+
+    document.querySelectorAll("#filters .filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filters .filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        index = 0;
+        render();
+      });
+    });
+
     updateCartUI();
-    renderSections();
+    render();
   </script>
 </body>
 </html>
