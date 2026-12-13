@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ركن الأناقة - shaker</title>
+  <title>ركن الأناقة - عزيزي الزبون</title>
   <style>
     :root {
       --bg-top: #e0f2fe;
@@ -105,7 +105,7 @@
       line-height: 1.75;
     }
 
-    .shaker-badge-box {
+    .customer-badge-box {
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -113,11 +113,12 @@
       flex-shrink: 0;
     }
 
-    .shaker-label {
-      font-size: 1.1rem;
+    .customer-label {
+      font-size: 0.98rem;
       font-weight: 900;
       color: var(--primary);
-      letter-spacing: 0.4px;
+      text-align: center;
+      white-space: nowrap;
     }
 
     .shop-icon-box {
@@ -580,8 +581,8 @@
           </p>
         </div>
 
-        <div class="shaker-badge-box">
-          <div class="shaker-label">shaker</div>
+        <div class="customer-badge-box">
+          <div class="customer-label">عزيزي الزبون</div>
           <div class="shop-icon-box">
             <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
               <path d="M10 24L15 12H49L54 24" stroke="#0284c7" stroke-width="3.2" stroke-linejoin="round"/>
@@ -674,7 +675,7 @@
     </section>
 
     <footer>
-      <div>shaker — تحقيق الدفع عملة بأي تصل للمحفظه قبل التسليم</div>
+      <div>عزيزي الزبون — تحقيق الدفع عملة بأي تصل للمحفظه قبل التسليم</div>
       <div>جميع الحقوق محفوظة لمتجر ركن الأناقة © 2026</div>
     </footer>
   </main>
@@ -1041,8 +1042,8 @@
 
       const lines = cart.map((item) => `• ${item.title} - اللون: ${item.color} (العدد: ${item.qty}) - ${(item.priceNum * item.qty).toFixed(2)} Pi`);
       const message = cart.length
-        ? `مرحباً shaker (متجر ركن الأناقة)، أرغب بطلب المنتجات التالية:\n${lines.join("\n")}\nالمجموع: ${totalPi.toFixed(2)} Pi\nملاحظة: تحقيق الدفع عملة بأي تصل للمحفظه قبل التسليم.`
-        : `مرحباً shaker (متجر ركن الأناقة)، أرغب بالتواصل والاستفسار عن المنتجات (اللون المختار: ${activeColorName}).`;
+        ? `مرحباً متجر ركن الأناقة، أرغب بطلب المنتجات التالية:\n${lines.join("\n")}\nالمجموع: ${totalPi.toFixed(2)} Pi\nملاحظة: تحقيق الدفع عملة بأي تصل للمحفظه قبل التسليم.`
+        : `مرحباً متجر ركن الأناقة، أرغب بالتواصل والاستفسار عن المنتجات (اللون المختار: ${activeColorName}).`;
 
       document.getElementById("cart-wa-btn").href =
         `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
