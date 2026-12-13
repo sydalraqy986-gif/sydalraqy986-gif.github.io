@@ -56,23 +56,23 @@
     .hero-card {
       background: #ffffff;
       border-radius: 20px;
-      padding: 22px 18px;
-      margin-bottom: 18px;
+      padding: 20px 16px;
+      margin-bottom: 16px;
       text-align: center;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
     }
 
     .hero-card h1 {
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: #0369a1;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .hero-card p {
       color: #334155;
-      line-height: 1.7;
-      font-size: 0.98rem;
+      line-height: 1.65;
+      font-size: 0.95rem;
     }
 
     .pi-banner {
@@ -80,7 +80,7 @@
       border-right: 4px solid #0284c7;
       border-radius: 14px;
       padding: 14px 16px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       text-align: center;
       font-weight: 700;
       color: #0369a1;
@@ -92,7 +92,7 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       padding-bottom: 6px;
     }
 
@@ -118,12 +118,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .section-header h2 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
+    }
+
+    #product-count {
+      font-weight: 800;
+      color: #0369a1;
     }
 
     .products-grid {
@@ -146,17 +151,11 @@
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      min-height: 24px;
+      gap: 10px;
     }
 
     .badge {
+      align-self: flex-start;
       background: #0284c7;
       color: #ffffff;
       font-size: 0.78rem;
@@ -165,9 +164,9 @@
       border-radius: 999px;
     }
 
-    .coat-box {
+    .coat-visual {
       width: 100%;
-      height: 170px;
+      height: 150px;
       border-radius: 14px;
       background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
       display: flex;
@@ -176,19 +175,14 @@
       border: 1px solid #bae6fd;
     }
 
-    .coat-box svg {
-      width: 110px;
-      height: 110px;
-    }
-
     .product-title {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 800;
       color: #0f172a;
     }
 
     .product-desc {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       color: #475569;
       line-height: 1.5;
     }
@@ -221,7 +215,7 @@
     }
 
     footer {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       border-radius: 18px;
       padding: 18px 16px;
       text-align: center;
@@ -256,57 +250,23 @@
       تحقيق الدفع عملة باي تصل للمحفظة قبل التسليم
     </div>
 
-    <div class="filters">
-      <button class="filter-btn active" type="button" onclick="filterProducts('all', this)">الكل</button>
-      <button class="filter-btn" type="button" onclick="filterProducts('women', this)">ملابس نسائية</button>
-      <button class="filter-btn" type="button" onclick="filterProducts('men', this)">ملابس رجالية</button>
-      <button class="filter-btn" type="button" onclick="filterProducts('underwear', this)">ملابس داخلية</button>
-      <button class="filter-btn" type="button" onclick="filterProducts('perfumes', this)">عطور</button>
-      <button class="filter-btn" type="button" onclick="filterProducts('accessories', this)">إكسسوارات</button>
-      <button class="filter-btn" type="button" onclick="filterProducts('gifts', this)">هدايا</button>
-      <button class="filter-btn" type="button" onclick="filterProducts('supplies', this)">مستلزمات</button>
+    <div class="filters" id="filters-bar">
+      <button class="filter-btn active" type="button" data-cat="all">الكل</button>
+      <button class="filter-btn" type="button" data-cat="women">ملابس نسائية</button>
+      <button class="filter-btn" type="button" data-cat="men">ملابس رجالية</button>
+      <button class="filter-btn" type="button" data-cat="underwear">ملابس داخلية</button>
+      <button class="filter-btn" type="button" data-cat="perfumes">عطور</button>
+      <button class="filter-btn" type="button" data-cat="accessories">إكسسوارات</button>
+      <button class="filter-btn" type="button" data-cat="gifts">هدايا</button>
+      <button class="filter-btn" type="button" data-cat="supplies">مستلزمات</button>
     </div>
 
     <div class="section-header">
       <h2>جميع المنتجات</h2>
-      <span id="product-count">2 منتج</span>
+      <span id="product-count">0 منتج</span>
     </div>
 
-    <div class="products-grid" id="products-grid">
-      <div class="product-card" data-category="women">
-        <div class="card-top">
-          <span class="badge">الأكثر طلباً</span>
-        </div>
-        <div class="coat-box">
-          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M42 18L60 32L78 18L98 34L90 56L82 52V102H38V52L30 56L22 34L42 18Z" fill="#d6b88c" stroke="#0369a1" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M60 32V102" stroke="#0369a1" stroke-width="2.5"/>
-          </svg>
-        </div>
-        <h3 class="product-title">معطف كلاسيكي (Classic Trench Coat)</h3>
-        <p class="product-desc">معطف أنيق بقصّة كلاسيكية مناسبة للإطلالات اليومية والمواسم الانتقالية.</p>
-        <div class="product-footer">
-          <span class="price">1.5 Pi</span>
-          <button class="buy-btn" type="button" onclick="addToCart()">أضف للسلة</button>
-        </div>
-      </div>
-
-      <div class="product-card" data-category="men">
-        <div class="card-top"></div>
-        <div class="coat-box">
-          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M40 18L60 34L80 18L100 35L92 58L82 54V102H38V54L28 58L20 35L40 18Z" fill="#7dd3fc" stroke="#0369a1" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M60 34V102" stroke="#0369a1" stroke-width="2.5"/>
-          </svg>
-        </div>
-        <h3 class="product-title">معطف كلاسيكي رجالي</h3>
-        <p class="product-desc">تصميم عملي وخامة مريحة تناسب مختلف الأوقات.</p>
-        <div class="product-footer">
-          <span class="price">1.8 Pi</span>
-          <button class="buy-btn" type="button" onclick="addToCart()">أضف للسلة</button>
-        </div>
-      </div>
-    </div>
+    <div class="products-grid" id="products-grid"></div>
 
     <footer>
       <div>تحقيق الدفع عملة باي تصل للمحفظة قبل التسليم</div>
@@ -319,29 +279,79 @@
   </main>
 
   <script>
-    let count = 0;
+    const PRODUCTS = [
+      {
+        id: 1,
+        title: "معطف كلاسيكي (Classic Trench Coat)",
+        desc: "معطف أنيق بقصّة كلاسيكية مناسبة للإطلالات اليومية والمواسم الانتقالية.",
+        price: "1.5 Pi",
+        category: "women",
+        badge: "الأكثر طلباً",
+        coatColor: "#d6b88c"
+      },
+      {
+        id: 2,
+        title: "معطف كلاسيكي رجالي",
+        desc: "تصميم عملي وخامة مريحة تناسب مختلف الأوقات.",
+        price: "1.8 Pi",
+        category: "men",
+        badge: "جديد",
+        coatColor: "#7dd3fc"
+      }
+    ];
+
+    let cartCount = 0;
+    let activeCategory = "all";
 
     function addToCart() {
-      count += 1;
-      document.getElementById("cart-count").textContent = count;
+      cartCount += 1;
+      document.getElementById("cart-count").textContent = cartCount;
     }
 
-    function filterProducts(category, btn) {
-      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const countEl = document.getElementById("product-count");
 
-      const cards = document.querySelectorAll(".product-card");
-      let visible = 0;
-      cards.forEach((card) => {
-        if (category === "all" || card.dataset.category === category) {
-          card.style.display = "flex";
-          visible += 1;
-        } else {
-          card.style.display = "none";
-        }
+      const list = activeCategory === "all"
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.category === activeCategory);
+
+      countEl.textContent = list.length + " منتج";
+
+      if (list.length === 0) {
+        grid.innerHTML = '<div class="hero-card"><p>لا توجد منتجات في هذا القسم حالياً.</p></div>';
+        return;
+      }
+
+      grid.innerHTML = list.map((p) => `
+        <div class="product-card">
+          ${p.badge ? `<span class="badge">${p.badge}</span>` : ""}
+          <div class="coat-visual">
+            <svg width="96" height="96" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M40 18L60 34L80 18L100 35L92 58L82 54V102H38V54L28 58L20 35L40 18Z" fill="${p.coatColor}" stroke="#0369a1" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M60 34V102" stroke="#0369a1" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <h3 class="product-title">${p.title}</h3>
+          <p class="product-desc">${p.desc}</p>
+          <div class="product-footer">
+            <span class="price">${p.price}</span>
+            <button class="buy-btn" type="button" onclick="addToCart()">أضف للسلة</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.querySelectorAll("#filters-bar .filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filters-bar .filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.getAttribute("data-cat");
+        renderProducts();
       });
-      document.getElementById("product-count").textContent = visible + " منتج";
-    }
+    });
+
+    renderProducts();
   </script>
 </body>
 </html>
