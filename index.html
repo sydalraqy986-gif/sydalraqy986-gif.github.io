@@ -1,113 +1,340 @@
-import Header from "../components/Header";
-import ProductCard from "../components/ProductCard";
-import SignIn from "../components/SignIn";
-import SubscriptionCard from "../components/SubscriptionCard";
-import SubscriptionSection from "../components/subscription/SubscriptionSection";
-
-import { useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
-import { useAuth } from "../hooks/useAuth";
-import { IRRA_TOKEN_CANONICAL, usePayments } from "../hooks/usePayments";
-import { useSubscriptions } from "../hooks/useSubscriptions";
-import { sendTestNotification } from "../utils/sendTestNotification";
-
-const Shop = () => {
-  const navigate = useNavigate();
-  const location = useLocation();
-  // Subscribe on the club page comes here with the plan sheet open, on a given plan for Resubscribe
-  const request = location.state as { openPlans?: boolean; serviceId?: string } | null;
-  const openPlans = request?.openPlans === true;
-  const openPlansOn = request?.serviceId ?? null;
-
-  // the request lives in this history entry: drop it once read, so a reload or a back press does not reopen the sheet
-  useEffect(() => {
-    if (openPlans) {
-      navigate(location.pathname, { replace: true, state: null });
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ركن الأناقة</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
-  }, [openPlans, navigate, location.pathname]);
 
-  const {
-    user,
-    isAuthenticated,
-    showSignIn,
-    signIn,
-    signOut,
-    closeSignIn,
-    requireAuth,
-    isLoading: isAuthLoading,
-  } = useAuth();
+    html, body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+      color: #0f172a;
+    }
 
-  const { orderProduct, isLoading } = usePayments({
-    isAuthenticated,
-    onRequireAuth: requireAuth,
-  });
+    header {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
 
-  const {
-    subscribe,
-    processSubscriptions,
-    result: subscriptionResult,
-    isLoading: isSubscriptionLoading,
-  } = useSubscriptions({
-    isAuthenticated,
-    onRequireAuth: requireAuth,
-  });
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
 
-  return (
-    <>
-      <Header
-        user={user}
-        onSignIn={signIn}
-        onSignOut={signOut}
-        onSendTestNotification={() => sendTestNotification(user)}
-        isLoading={isAuthLoading}
-      />
+    .cart-btn {
+      background: #ffffff;
+      color: #0369a1;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
 
-      <ProductCard
-        name="Apple Pie"
-        description="You know what this is. Pie. Apples. Apple pie."
-        price={0.1}
-        pictureURL="https://upload.wikimedia.org/wikipedia/commons/4/4b/Apple_pie.jpg"
-        onClickBuyWithPi={() => orderProduct("Order Apple Pie", 0.1, { productId: "apple_pie_1" })}
-        onClickBuyWithIrra={() =>
-          orderProduct("Order Apple Pie", 0.1, { productId: "apple_pie_1" }, IRRA_TOKEN_CANONICAL)
-        }
-        disabled={isLoading}
-      />
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
 
-      <ProductCard
-        name="Lemon Meringue Pie"
-        description="Order at your own risk."
-        price={0.2}
-        pictureURL="https://live.staticflickr.com/1156/5134246283_f2686ff8a8_b.jpg"
-        onClickBuyWithPi={() =>
-          orderProduct("Order Lemon Meringue Pie", 0.2, { productId: "lemon_pie_1" })
-        }
-        onClickBuyWithIrra={() =>
-          orderProduct("Order Lemon Meringue Pie", 0.2, { productId: "lemon_pie_1" }, IRRA_TOKEN_CANONICAL)
-        }
-        disabled={isLoading}
-      />
+    .hero-card {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+    }
 
-      {user && (
-        <SubscriptionSection
-          onOpenClub={() => navigate("/club")}
-          openOnMount={openPlans ? { serviceId: openPlansOn } : null}
-          developerTools={
-            user.roles.includes("core_team") && (
-              <SubscriptionCard
-                onClickSubscribe={subscribe}
-                onClickProcess={processSubscriptions}
-                result={subscriptionResult}
-                disabled={isSubscriptionLoading}
-              />
-            )
-          }
+    .hero-card h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #0369a1;
+      margin-bottom: 10px;
+    }
+
+    .hero-card p {
+      color: #334155;
+      line-height: 1.7;
+      font-size: 0.98rem;
+    }
+
+    .pi-banner {
+      background: #ffffff;
+      border-right: 4px solid #0284c7;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      text-align: center;
+      font-weight: 700;
+      color: #0369a1;
+      line-height: 1.6;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin-bottom: 22px;
+      padding-bottom: 6px;
+    }
+
+    .filter-btn {
+      border: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .filter-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .section-header h2 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .product-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 24px;
+    }
+
+    .badge {
+      background: #0284c7;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .product-img {
+      display: block;
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: #f0f9ff;
+    }
+
+    .product-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .product-desc {
+      font-size: 0.92rem;
+      color: #475569;
+      line-height: 1.5;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+    }
+
+    .price {
+      font-weight: 800;
+      color: #0284c7;
+      font-size: 1.05rem;
+    }
+
+    .buy-btn {
+      background: #0284c7;
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .buy-btn:hover {
+      background: #0369a1;
+    }
+
+    footer {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+      color: #334155;
+      font-size: 0.9rem;
+      line-height: 1.8;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+
+    footer a {
+      color: #0369a1;
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand-title">ركن الأناقة</div>
+    <button class="cart-btn" type="button">السلة (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <main class="container">
+    <section class="hero-card">
+      <h1>أهلاً بك في ركن الأناقة</h1>
+      <p>
+        تسوق أحدث تشكيلات الملابس النسائية والرجالية، الملابس الداخلية، العطور الفاخرة، الإكسسوارات، والهدايا بكل سهولة عبر عملة Pi.
+      </p>
+    </section>
+
+    <div class="pi-banner">
+      تحقيق الدفع عملة باي تصل للمحفظة قبل التسليم
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" type="button" onclick="filterProducts('all', this)">الكل</button>
+      <button class="filter-btn" type="button" onclick="filterProducts('women', this)">ملابس نسائية</button>
+      <button class="filter-btn" type="button" onclick="filterProducts('men', this)">ملابس رجالية</button>
+      <button class="filter-btn" type="button" onclick="filterProducts('underwear', this)">ملابس داخلية</button>
+      <button class="filter-btn" type="button" onclick="filterProducts('perfumes', this)">عطور</button>
+      <button class="filter-btn" type="button" onclick="filterProducts('accessories', this)">إكسسوارات</button>
+      <button class="filter-btn" type="button" onclick="filterProducts('gifts', this)">هدايا</button>
+      <button class="filter-btn" type="button" onclick="filterProducts('supplies', this)">مستلزمات</button>
+    </div>
+
+    <div class="section-header">
+      <h2>جميع المنتجات</h2>
+      <span id="product-count">2 منتج</span>
+    </div>
+
+    <div class="products-grid" id="products-grid">
+      <div class="product-card" data-category="women">
+        <div class="card-top">
+          <span class="badge">الأكثر طلباً</span>
+        </div>
+        <img
+          class="product-img"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Trench_coat.jpg/640px-Trench_coat.jpg"
+          alt="معطف كلاسيكي"
+          onerror="this.style.display='none'"
         />
-      )}
+        <h3 class="product-title">معطف كلاسيكي (Classic Trench Coat)</h3>
+        <p class="product-desc">معطف أنيق بقصّة كلاسيكية مناسبة للإطلالات اليومية والمواسم الانتقالية.</p>
+        <div class="product-footer">
+          <span class="price">1.5 Pi</span>
+          <button class="buy-btn" type="button" onclick="addToCart()">أضف للسلة</button>
+        </div>
+      </div>
 
-      {showSignIn && <SignIn onSignIn={signIn} onModalClose={closeSignIn} disabled={isAuthLoading} />}
-    </>
-  );
-};
+      <div class="product-card" data-category="men">
+        <div class="card-top"></div>
+        <img
+          class="product-img"
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Trench_coat.jpg/640px-Trench_coat.jpg"
+          alt="معطف كلاسيكي رجالي"
+          onerror="this.style.display='none'"
+        />
+        <h3 class="product-title">معطف كلاسيكي رجالي</h3>
+        <p class="product-desc">تصميم عملي وخامة مريحة تناسب مختلف الأوقات.</p>
+        <div class="product-footer">
+          <span class="price">1.8 Pi</span>
+          <button class="buy-btn" type="button" onclick="addToCart()">أضف للسلة</button>
+        </div>
+      </div>
+    </div>
 
-export default Shop;
+    <footer>
+      <div>تحقيق الدفع عملة باي تصل للمحفظة قبل التسليم</div>
+      <div>جميع الحقوق محفوظة لمتجر ركن الأناقة © 2026</div>
+      <div>
+        <a href="#privacy" onclick="return false;">سياسة الخصوصية</a> |
+        <a href="#terms" onclick="return false;">شروط الاستخدام</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    let count = 0;
+
+    function addToCart() {
+      count += 1;
+      document.getElementById("cart-count").textContent = count;
+    }
+
+    function filterProducts(category, btn) {
+      document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const cards = document.querySelectorAll(".product-card");
+      let visible = 0;
+      cards.forEach((card) => {
+        if (category === "all" || card.dataset.category === category) {
+          card.style.display = "flex";
+          visible += 1;
+        } else {
+          card.style.display = "none";
+        }
+      });
+      document.getElementById("product-count").textContent = visible + " منتج";
+    }
+  </script>
+</body>
+</html>
