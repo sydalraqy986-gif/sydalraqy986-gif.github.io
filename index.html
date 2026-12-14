@@ -812,7 +812,7 @@
         priceNum: 2.5,
         priceText: "2.5 Pi",
         img: "1797149223004.jpg",
-        useIllustration: true,
+        imgCandidates: ["1797149223004.jpg", "1797149223004.png", "1797149223004.jpeg"],
         theme: "sky",
         colorName: "سمائي"
       },
@@ -938,14 +938,20 @@
     function renderMedia(item) {
       const stage = document.getElementById("media-stage");
       stage.innerHTML = "";
-      if (item.useIllustration && item.cat === "men") {
-        renderMensSuitIllustration(stage, item);
-        return;
-      }
+      const candidates = item.imgCandidates || [item.img];
+      let attempt = 0;
+
       const img = document.createElement("img");
-      img.src = item.img;
       img.alt = item.title;
-      img.onerror = () => renderFallbackCard(stage, item);
+      img.onerror = () => {
+        attempt += 1;
+        if (attempt < candidates.length) {
+          img.src = candidates[attempt];
+        } else {
+          renderFallbackCard(stage, item);
+        }
+      };
+      img.src = candidates[0];
       stage.appendChild(img);
     }
 
