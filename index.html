@@ -328,8 +328,8 @@
     .img-fallback-card {
       width: 100%;
       height: 100%;
-      padding: 18px;
-      background: linear-gradient(145deg, var(--soft-bg), var(--soft-pill));
+      padding: 16px;
+      background: linear-gradient(155deg, var(--soft-bg) 0%, #ffffff 55%, var(--soft-pill) 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -340,15 +340,18 @@
     }
 
     .img-fallback-title {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 900;
-      line-height: 1.5;
+      line-height: 1.45;
     }
 
     .img-fallback-sub {
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-size: 0.84rem;
+      font-weight: 800;
       color: #334155;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 4px 12px;
+      border-radius: 999px;
     }
 
     .shape-caption {
@@ -809,6 +812,7 @@
         priceNum: 2.5,
         priceText: "2.5 Pi",
         img: "1797149223004.jpg",
+        useIllustration: true,
         theme: "sky",
         colorName: "سمائي"
       },
@@ -900,7 +904,29 @@
       applyColorTheme(themeKey, colorName);
     }
 
+    function renderMensSuitIllustration(stage, item) {
+      stage.innerHTML = `
+        <div class="img-fallback-card">
+          <svg width="112" height="128" viewBox="0 0 120 140" fill="none" aria-label="بدلة ومعطف رجالي كلاسيكي">
+            <rect x="24" y="12" width="72" height="116" rx="16" fill="#ffffff" stroke="var(--border-soft)" stroke-width="2.5"/>
+            <path d="M44 26L60 44L76 26L90 36L84 82H36L30 36L44 26Z" fill="var(--primary)" stroke="var(--primary-dark)" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M52 28L60 54L68 28" fill="#ffffff" stroke="var(--primary-dark)" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M58 42L62 42L63 68L60 73L57 68L58 42Z" fill="var(--primary-dark)"/>
+            <rect x="42" y="82" width="16" height="36" rx="4" fill="#334155"/>
+            <rect x="62" y="82" width="16" height="36" rx="4" fill="#1e293b"/>
+            <line x1="60" y1="54" x2="60" y2="82" stroke="var(--primary-dark)" stroke-width="2" stroke-dasharray="3 3"/>
+          </svg>
+          <div class="img-fallback-title">${item.title}</div>
+          <div class="img-fallback-sub">${CAT_NAMES[item.cat]} • ${item.priceText}</div>
+        </div>
+      `;
+    }
+
     function renderFallbackCard(stage, item) {
+      if (item.cat === "men") {
+        renderMensSuitIllustration(stage, item);
+        return;
+      }
       stage.innerHTML = `
         <div class="img-fallback-card">
           <div class="img-fallback-title">${item.title}</div>
@@ -912,6 +938,10 @@
     function renderMedia(item) {
       const stage = document.getElementById("media-stage");
       stage.innerHTML = "";
+      if (item.useIllustration && item.cat === "men") {
+        renderMensSuitIllustration(stage, item);
+        return;
+      }
       const img = document.createElement("img");
       img.src = item.img;
       img.alt = item.title;
