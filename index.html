@@ -519,4 +519,223 @@
     }
 
     .cart-header h3 {
-      font-
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .close-btn {
+      background: #f1f5f9;
+      color: #0f172a;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--soft-bg);
+      padding: 12px;
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+
+    .cart-item-title {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #0f172a;
+    }
+
+    .cart-item-sub {
+      font-size: 0.85rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cart-total-box {
+      background: var(--soft-pill);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 14px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+    }
+
+    .wa-checkout-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #22c55e;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 13px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.28);
+    }
+
+    .wa-checkout-btn:hover {
+      background: #16a34a;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 24px 10px;
+      color: #475569;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ركن الأناقة</h1>
+    <button class="cart-circle" type="button" onclick="openCart()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span>السلة ( <span id="cart-count">0</span> )</span>
+    </button>
+  </header>
+
+  <main class="container">
+    <section class="welcome-card">
+      <div class="welcome-top">
+        <div>
+          <h2 class="welcome-heading">أهلاً بك في ركن الأناقة ✨</h2>
+          <p class="welcome-desc">
+            اختر القسم لعرض منتجاته مباشرة، وحدد اللون المناسب لكل منتج ثم أضفه إلى السلة للدفع عبر عملة Pi.
+          </p>
+        </div>
+
+        <div class="customer-badge-box">
+          <div class="customer-label">عزيزي الزبون</div>
+          <div class="shop-icon-box">
+            <svg width="44" height="44" viewBox="0 0 64 64" fill="none">
+              <path d="M10 24L15 12H49L54 24" stroke="#0284c7" stroke-width="3.2" stroke-linejoin="round"/>
+              <path d="M10 24C10 29 14 32 18 32C22 32 25 29 25 24C25 29 28 32 32 32C36 32 39 29 39 24C39 29 42 32 46 32C50 32 54 29 54 24H10Z" fill="#0284c7"/>
+              <path d="M14 32V52H50V32" stroke="#0369a1" stroke-width="3.2" stroke-linejoin="round"/>
+              <rect x="26" y="40" width="12" height="12" rx="2" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="pi-alert-box">
+        تحقيق الدفع عملة بأي تصل للمحفظه قبل التسليم
+      </div>
+    </section>
+
+    <div class="horizontal-filters" id="horizontal-filters">
+      <button class="cat-pill-btn active" type="button" data-cat="all" onclick="selectCategory('all', true)">الكل</button>
+      <button class="cat-pill-btn" type="button" data-cat="men" onclick="selectCategory('men', true)">ملابس رجالية</button>
+      <button class="cat-pill-btn" type="button" data-cat="women" onclick="selectCategory('women', true)">ملابس نسائية</button>
+      <button class="cat-pill-btn" type="button" data-cat="kids" onclick="selectCategory('kids', true)">ملابس أطفال</button>
+      <button class="cat-pill-btn" type="button" data-cat="shoes" onclick="selectCategory('shoes', true)">أحذية</button>
+      <button class="cat-pill-btn" type="button" data-cat="accessories" onclick="selectCategory('accessories', true)">إكسسوارات</button>
+      <button class="cat-pill-btn" type="button" data-cat="perfumes" onclick="selectCategory('perfumes', true)">عطور</button>
+    </div>
+
+    <div class="quick-cats-grid" id="quick-cats-grid">
+      <button class="quick-cat-card" type="button" data-cat="men" onclick="selectCategory('men', true)">
+        <div class="quick-cat-title">ملابس رجالية</div>
+        <div class="quick-cat-sub">بدلات ومعاطف كلاسيكية</div>
+      </button>
+      <button class="quick-cat-card" type="button" data-cat="women" onclick="selectCategory('women', true)">
+        <div class="quick-cat-title">ملابس نسائية</div>
+        <div class="quick-cat-sub">معطف وجاكيت رسمي أنيق</div>
+      </button>
+      <button class="quick-cat-card" type="button" data-cat="kids" onclick="selectCategory('kids', true)">
+        <div class="quick-cat-title">ملابس أطفال</div>
+        <div class="quick-cat-sub">أطقم ولادي وفستان بناتي</div>
+      </button>
+      <button class="quick-cat-card" type="button" data-cat="shoes" onclick="selectCategory('shoes', true)">
+        <div class="quick-cat-title">أحذية</div>
+        <div class="quick-cat-sub">أحذية رجالية ونسائية أنيقة</div>
+      </button>
+      <button class="quick-cat-card" type="button" data-cat="accessories" onclick="selectCategory('accessories', true)">
+        <div class="quick-cat-title">إكسسوارات</div>
+        <div class="quick-cat-sub">ساعة يد جلدية كلاسيكية</div>
+      </button>
+      <button class="quick-cat-card" type="button" data-cat="perfumes" onclick="selectCategory('perfumes', true)">
+        <div class="quick-cat-title">عطور</div>
+        <div class="quick-cat-sub">عطر عود ملكي - ركن الأناقة</div>
+      </button>
+    </div>
+
+    <div class="section-head" id="products-section-head">
+      <h2 id="active-section-title">جميع المنتجات</h2>
+      <span id="product-count">8 منتجات</span>
+    </div>
+
+    <section class="showcase-card" id="showcase-card">
+      <div class="panel-top">
+        <span class="badge" id="item-badge">الأكثر طلباً</span>
+        <span class="cat-tag" id="item-cat-label">ملابس رجالية</span>
+      </div>
+
+      <div class="viewer-row">
+        <button class="arrow-btn" id="right-arrow" type="button" aria-label="السابق">&lt;</button>
+        <div class="media-stage" id="media-stage"></div>
+        <button class="arrow-btn" id="left-arrow" type="button" aria-label="التالي">&gt;</button>
+      </div>
+
+      <div class="shape-caption" id="shape-caption">شكل 1 من 8: تشكيلة بدلات ومعاطف كلاسيكية</div>
+
+      <div class="product-meta">
+        <span class="product-price" id="item-price">2.5 Pi</span>
+        <button class="add-btn" id="add-current-btn" type="button">أضف للسلة</button>
+      </div>
+
+      <div class="color-bar">
+        <div class="color-bar-header">
+          <span class="color-bar-title">ألوان هذا المنتج (10 ألوان):</span>
+          <span class="selected-color-badge" id="selected-color-text">اللون: سمائي</span>
+        </div>
+        <div class="color-buttons" id="color-buttons">
+          <button class="color-btn active" type="button" data-theme="sky" data-name="سمائي">
+            <span class="color-dot" style="background:#0284c7;"></span> سمائي
+          </button>
+          <button class="color-btn" type="button" data-theme="purple" data-name="بنفسجي">
+            <span class="color-dot" style="background:#7e22ce;"></span> بنفسجي
+          </button>
+          <button class="color-btn" type="button" data-theme="pink" data-name="وردي">
+            <span class="color-dot" style="background:#db2777;"></span> وردي
+          </button>
+          <button class="color-btn" type="button" data-theme="green" data-name="أخضر">
+            <span class="color-dot" style="background:#059669;"></span> أخضر
+          </button>
+          <button class="color-btn" type="button" data-theme="gold" data-name="ذهبي">
+            <span class="color-dot" style="background:#d97706;"></span> ذهبي
+          </button>
+          <button class="color-btn" type="b
