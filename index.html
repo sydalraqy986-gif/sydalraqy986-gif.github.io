@@ -181,6 +181,12 @@
       margin-bottom: 18px;
     }
 
+    @media (min-width: 600px) {
+      .quick-cats-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
     .quick-cat-card {
       background: #ffffff;
       border: 2px solid transparent;
@@ -406,9 +412,6 @@
       .color-buttons {
         grid-template-columns: repeat(5, minmax(0, 1fr));
       }
-      .quick-cats-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
     }
 
     .color-btn {
@@ -628,6 +631,7 @@
       <button class="cat-pill-btn active" type="button" data-cat="all" onclick="selectCategory('all', true)">الكل</button>
       <button class="cat-pill-btn" type="button" data-cat="men" onclick="selectCategory('men', true)">ملابس رجالية</button>
       <button class="cat-pill-btn" type="button" data-cat="women" onclick="selectCategory('women', true)">ملابس نسائية</button>
+      <button class="cat-pill-btn" type="button" data-cat="kids" onclick="selectCategory('kids', true)">ملابس أطفال</button>
       <button class="cat-pill-btn" type="button" data-cat="accessories" onclick="selectCategory('accessories', true)">إكسسوارات</button>
       <button class="cat-pill-btn" type="button" data-cat="perfumes" onclick="selectCategory('perfumes', true)">عطور</button>
     </div>
@@ -635,11 +639,15 @@
     <div class="quick-cats-grid" id="quick-cats-grid">
       <button class="quick-cat-card" type="button" data-cat="men" onclick="selectCategory('men', true)">
         <div class="quick-cat-title">ملابس رجالية</div>
-        <div class="quick-cat-sub">بدلات ومعاطف وطقم كتان</div>
+        <div class="quick-cat-sub">بدلات ومعاطف كلاسيكية</div>
       </button>
       <button class="quick-cat-card" type="button" data-cat="women" onclick="selectCategory('women', true)">
         <div class="quick-cat-title">ملابس نسائية</div>
         <div class="quick-cat-sub">معطف وجاكيت رسمي أنيق</div>
+      </button>
+      <button class="quick-cat-card" type="button" data-cat="kids" onclick="selectCategory('kids', true)">
+        <div class="quick-cat-title">ملابس أطفال</div>
+        <div class="quick-cat-sub">أطقم ولادي وفستان بناتي</div>
       </button>
       <button class="quick-cat-card" type="button" data-cat="accessories" onclick="selectCategory('accessories', true)">
         <div class="quick-cat-title">إكسسوارات</div>
@@ -653,7 +661,7 @@
 
     <div class="section-head" id="products-section-head">
       <h2 id="active-section-title">جميع المنتجات</h2>
-      <span id="product-count">4 منتجات</span>
+      <span id="product-count">6 منتجات</span>
     </div>
 
     <section class="showcase-card" id="showcase-card">
@@ -668,7 +676,7 @@
         <button class="arrow-btn" id="left-arrow" type="button" aria-label="التالي">&gt;</button>
       </div>
 
-      <div class="shape-caption" id="shape-caption">شكل 1 من 4: تشكيلة بدلات ومعاطف كلاسيكية</div>
+      <div class="shape-caption" id="shape-caption">شكل 1 من 6: تشكيلة بدلات ومعاطف كلاسيكية</div>
 
       <div class="product-meta">
         <span class="product-price" id="item-price">2.5 Pi</span>
@@ -761,6 +769,7 @@
       all: "جميع المنتجات",
       men: "ملابس رجالية",
       women: "ملابس نسائية",
+      kids: "ملابس أطفال",
       accessories: "إكسسوارات",
       perfumes: "عطور"
     };
@@ -790,6 +799,28 @@
       },
       {
         id: 3,
+        title: "طقم ولادي كلاسيكي (كارديجان وقميص)",
+        cat: "kids",
+        badge: "تشكيلة جديدة",
+        priceNum: 1.6,
+        priceText: "1.6 Pi",
+        img: "97ad6927.jpg",
+        theme: "sky",
+        colorName: "سمائي"
+      },
+      {
+        id: 4,
+        title: "فستان بناتي مخمل مطرز وردي",
+        cat: "kids",
+        badge: "الأكثر مبيعاً",
+        priceNum: 1.7,
+        priceText: "1.7 Pi",
+        img: "cbc79fd0.jpg",
+        theme: "pink",
+        colorName: "وردي"
+      },
+      {
+        id: 5,
         title: "ساعة يد جلدية كلاسيكية",
         cat: "accessories",
         badge: "متوفر",
@@ -800,7 +831,7 @@
         colorName: "سمائي"
       },
       {
-        id: 4,
+        id: 6,
         title: "عطر عود ملكي - ركن الأناقة",
         cat: "perfumes",
         badge: "الأكثر طلباً",
