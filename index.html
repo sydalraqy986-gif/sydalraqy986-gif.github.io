@@ -183,7 +183,7 @@
 
     @media (min-width: 600px) {
       .quick-cats-grid {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
@@ -661,6 +661,7 @@
       <button class="cat-pill-btn" type="button" data-cat="men" onclick="selectCategory('men', true)">ملابس رجالية</button>
       <button class="cat-pill-btn" type="button" data-cat="women" onclick="selectCategory('women', true)">ملابس نسائية</button>
       <button class="cat-pill-btn" type="button" data-cat="kids" onclick="selectCategory('kids', true)">ملابس أطفال</button>
+      <button class="cat-pill-btn" type="button" data-cat="shoes" onclick="selectCategory('shoes', true)">أحذية</button>
       <button class="cat-pill-btn" type="button" data-cat="accessories" onclick="selectCategory('accessories', true)">إكسسوارات</button>
       <button class="cat-pill-btn" type="button" data-cat="perfumes" onclick="selectCategory('perfumes', true)">عطور</button>
     </div>
@@ -678,6 +679,10 @@
         <div class="quick-cat-title">ملابس أطفال</div>
         <div class="quick-cat-sub">أطقم ولادي وفستان بناتي</div>
       </button>
+      <button class="quick-cat-card" type="button" data-cat="shoes" onclick="selectCategory('shoes', true)">
+        <div class="quick-cat-title">أحذية</div>
+        <div class="quick-cat-sub">أحذية رجالية ونسائية أنيقة</div>
+      </button>
       <button class="quick-cat-card" type="button" data-cat="accessories" onclick="selectCategory('accessories', true)">
         <div class="quick-cat-title">إكسسوارات</div>
         <div class="quick-cat-sub">ساعة يد جلدية كلاسيكية</div>
@@ -690,7 +695,7 @@
 
     <div class="section-head" id="products-section-head">
       <h2 id="active-section-title">جميع المنتجات</h2>
-      <span id="product-count">6 منتجات</span>
+      <span id="product-count">8 منتجات</span>
     </div>
 
     <section class="showcase-card" id="showcase-card">
@@ -705,7 +710,7 @@
         <button class="arrow-btn" id="left-arrow" type="button" aria-label="التالي">&gt;</button>
       </div>
 
-      <div class="shape-caption" id="shape-caption">شكل 1 من 6: تشكيلة بدلات ومعاطف كلاسيكية</div>
+      <div class="shape-caption" id="shape-caption">شكل 1 من 8: تشكيلة بدلات ومعاطف كلاسيكية</div>
 
       <div class="product-meta">
         <span class="product-price" id="item-price">2.5 Pi</span>
@@ -799,6 +804,7 @@
       men: "ملابس رجالية",
       women: "ملابس نسائية",
       kids: "ملابس أطفال",
+      shoes: "أحذية",
       accessories: "إكسسوارات",
       perfumes: "عطور"
     };
@@ -846,6 +852,30 @@
         priceNum: 1.7,
         priceText: "1.7 Pi",
         img: "1797229148356.jpg",
+        theme: "pink",
+        colorName: "وردي"
+      },
+      {
+        id: 7,
+        title: "أحذية رجالية جلدية كلاسيكية",
+        cat: "shoes",
+        badge: "جديد",
+        priceNum: 2.2,
+        priceText: "2.2 Pi",
+        img: "shoes-men.jpg",
+        imgCandidates: ["shoes-men.jpg", "shoes-men.png", "shoes-men.jpeg"],
+        theme: "brown",
+        colorName: "بني"
+      },
+      {
+        id: 8,
+        title: "أحذية نسائية كلاسيكية أنيقة",
+        cat: "shoes",
+        badge: "الأكثر طلباً",
+        priceNum: 2.1,
+        priceText: "2.1 Pi",
+        img: "shoes-women.jpg",
+        imgCandidates: ["shoes-women.jpg", "shoes-women.png", "shoes-women.jpeg"],
         theme: "pink",
         colorName: "وردي"
       },
@@ -1104,4 +1134,3 @@
   </script>
 </body>
 </html>
-
