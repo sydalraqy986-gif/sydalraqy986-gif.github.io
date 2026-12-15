@@ -85,10 +85,18 @@
 
     .welcome-top {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
+      flex-direction: column;
+      align-items: stretch;
       gap: 14px;
       margin-bottom: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .welcome-top {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+      }
     }
 
     .welcome-heading {
@@ -108,10 +116,22 @@
 
     .customer-badge-box {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 8px;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--soft-bg);
+      padding: 10px 14px;
+      border-radius: 18px;
       flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .customer-badge-box {
+        flex-direction: column;
+        justify-content: center;
+        background: transparent;
+        padding: 0;
+      }
     }
 
     .customer-label {
@@ -123,14 +143,15 @@
     }
 
     .shop-icon-box {
-      width: 74px;
-      height: 74px;
-      border-radius: 20px;
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
       background: var(--soft-bg);
       border: 2px solid var(--border-soft);
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .pi-alert-box {
@@ -316,11 +337,13 @@
       text-align: center;
     }
 
-    .media-stage img {
+    .media-stage img,
+    .media-stage video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      border-radius: 12px;
     }
 
     .placeholder-art {
@@ -406,6 +429,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .color-bar-title {
@@ -466,6 +490,67 @@
       border-radius: 50%;
       border: 1px solid rgba(15, 23, 42, 0.18);
       flex-shrink: 0;
+    }
+
+    .camera-dock {
+      margin-top: 4px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .camera-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .cam-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .cam-btn:active {
+      transform: scale(0.98);
+    }
+
+    .cam-btn-open {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .cam-btn-snap {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .cam-btn-cancel {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    .cam-btn-clear {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .cam-status {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #475569;
     }
 
     footer {
@@ -739,6 +824,24 @@
             <span class="color-dot" style="background:#78350f;"></span> بني
           </button>
         </div>
+
+        <div class="camera-dock">
+          <div class="camera-actions">
+            <button class="cam-btn cam-btn-open" id="open-cam-btn" type="button" onclick="openLiveCamera()">
+              📷 كاميرا حية
+            </button>
+            <button class="cam-btn cam-btn-snap" id="snap-cam-btn" type="button" onclick="captureAndPinPhoto()" style="display:none;">
+              ⚡ التقط وثبّت
+            </button>
+            <button class="cam-btn cam-btn-cancel" id="cancel-cam-btn" type="button" onclick="stopLiveCamera()" style="display:none;">
+              إلغاء
+            </button>
+            <button class="cam-btn cam-btn-clear" id="clear-pinned-btn" type="button" onclick="clearPinnedPhoto()" style="display:none;">
+              حذف المثبتة
+            </button>
+          </div>
+          <span class="cam-status" id="cam-status">جاهز للتصوير الفوري</span>
+        </div>
       </div>
     </section>
 
@@ -768,9 +871,12 @@
     </div>
   </div>
 
+  <canvas id="cam-canvas" style="display:none;"></canvas>
+
   <script>
     // ضع رقم واتساب الخاص بك هنا بصيغة دولية بدون + أو مسافات
     const WHATSAPP_NUMBER = "9647700000000";
+    const PINNED_STORAGE_KEY = "elegance_corner_pinned_photos_v1";
 
     const CATEGORY_LABELS = {
       all: "جميع المنتجات",
@@ -804,6 +910,139 @@
     let currentIndex = 0;
     let selectedColor = { theme: "sky", name: "سمائي" };
     let cart = [];
+    let cameraStream = null;
+    let isCameraOpen = false;
+    let pinnedPhotos = loadPinnedPhotos();
+
+    function loadPinnedPhotos() {
+      try {
+        const raw = localStorage.getItem(PINNED_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function savePinnedPhotos() {
+      try {
+        localStorage.setItem(PINNED_STORAGE_KEY, JSON.stringify(pinnedPhotos));
+      } catch (e) {
+        setCameraStatus("تعذر حفظ الصورة في ذاكرة المتصفح");
+      }
+    }
+
+    function setCameraStatus(text) {
+      const el = document.getElementById("cam-status");
+      if (el) el.textContent = text;
+    }
+
+    function getCurrentProduct() {
+      const list = getFilteredProducts();
+      if (!list.length) return null;
+      if (currentIndex >= list.length) currentIndex = 0;
+      if (currentIndex < 0) currentIndex = list.length - 1;
+      return list[currentIndex];
+    }
+
+    function updateCameraButtons(product) {
+      const openBtn = document.getElementById("open-cam-btn");
+      const snapBtn = document.getElementById("snap-cam-btn");
+      const cancelBtn = document.getElementById("cancel-cam-btn");
+      const clearBtn = document.getElementById("clear-pinned-btn");
+
+      openBtn.style.display = isCameraOpen ? "none" : "inline-flex";
+      snapBtn.style.display = isCameraOpen ? "inline-flex" : "none";
+      cancelBtn.style.display = isCameraOpen ? "inline-flex" : "none";
+
+      const hasPinned = !!(product && pinnedPhotos[product.id]);
+      clearBtn.style.display = (!isCameraOpen && hasPinned) ? "inline-flex" : "none";
+    }
+
+    async function openLiveCamera() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        setCameraStatus("المتصفح لا يدعم الكاميرا المباشرة هنا");
+        return;
+      }
+
+      stopLiveCamera(false);
+      setCameraStatus("جاري تشغيل الكاميرا...");
+
+      try {
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false
+        });
+      } catch (err) {
+        try {
+          cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: true,
+            audio: false
+          });
+        } catch (err2) {
+          setCameraStatus("تعذر فتح الكاميرا — تأكد من إعطاء الإذن");
+          return;
+        }
+      }
+
+      isCameraOpen = true;
+      renderShowcase();
+      setCameraStatus("الكاميرا تعمل — وجّهها ثم اضغط التقط وثبّت");
+
+      const videoEl = document.getElementById("live-cam-video");
+      if (videoEl && cameraStream) {
+        videoEl.srcObject = cameraStream;
+        videoEl.play().catch(() => {});
+      }
+    }
+
+    function stopLiveCamera(rerender = true) {
+      if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+        cameraStream = null;
+      }
+      isCameraOpen = false;
+      if (rerender) {
+        renderShowcase();
+        setCameraStatus("جاهز للتصوير الفوري");
+      }
+    }
+
+    function captureAndPinPhoto() {
+      const product = getCurrentProduct();
+      const videoEl = document.getElementById("live-cam-video");
+      const canvas = document.getElementById("cam-canvas");
+
+      if (!product || !videoEl || !videoEl.videoWidth || !videoEl.videoHeight) {
+        setCameraStatus("انتظر ثانية حتى يظهر بث الكاميرا ثم التقط");
+        return;
+      }
+
+      const maxSide = 900;
+      const scale = Math.min(1, maxSide / Math.max(videoEl.videoWidth, videoEl.videoHeight));
+      canvas.width = Math.round(videoEl.videoWidth * scale);
+      canvas.height = Math.round(videoEl.videoHeight * scale);
+
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+
+      const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+      pinnedPhotos[product.id] = dataUrl;
+      savePinnedPhotos();
+
+      stopLiveCamera(false);
+      renderShowcase();
+      setCameraStatus("تم التقاط الصورة وتثبيتها على المنتج ✅");
+    }
+
+    function clearPinnedPhoto() {
+      const product = getCurrentProduct();
+      if (!product || !pinnedPhotos[product.id]) return;
+
+      delete pinnedPhotos[product.id];
+      savePinnedPhotos();
+      renderShowcase();
+      setCameraStatus("تمت إزالة الصورة المثبتة");
+    }
 
     function getFilteredProducts() {
       if (currentCategory === "all") return PRODUCTS;
@@ -833,6 +1072,7 @@
     }
 
     function selectCategory(cat, scrollToSection) {
+      if (isCameraOpen) stopLiveCamera(false);
       currentCategory = cat;
       currentIndex = 0;
 
@@ -855,6 +1095,16 @@
       }
     }
 
+    function renderPlaceholder(stage, item, activeTheme) {
+      stage.innerHTML = `
+        <div class="placeholder-art">
+          <div class="placeholder-swatch" style="background:${activeTheme.primary};">${item.icon}</div>
+          <div>${item.title}</div>
+          <div style="font-size:0.82rem;color:#475569;">اللون المختار: ${selectedColor.name}</div>
+        </div>
+      `;
+    }
+
     function renderShowcase() {
       const list = getFilteredProducts();
       if (!list.length) return;
@@ -872,17 +1122,24 @@
       document.getElementById("item-price").textContent = `${item.pricePi.toFixed(1)} Pi`;
 
       const stage = document.getElementById("media-stage");
-      if (item.image) {
-        stage.innerHTML = `<img src="${item.image}" alt="${item.title}" />`;
+      const activeImageSrc = pinnedPhotos[item.id] || item.image;
+
+      if (isCameraOpen) {
+        stage.innerHTML = `<video id="live-cam-video" autoplay playsinline muted></video>`;
+        const videoEl = document.getElementById("live-cam-video");
+        if (videoEl && cameraStream) {
+          videoEl.srcObject = cameraStream;
+          videoEl.play().catch(() => {});
+        }
+      } else if (activeImageSrc) {
+        stage.innerHTML = `<img src="${activeImageSrc}" alt="${item.title}" />`;
+        const imgEl = stage.querySelector("img");
+        imgEl.onerror = () => renderPlaceholder(stage, item, activeTheme);
       } else {
-        stage.innerHTML = `
-          <div class="placeholder-art">
-            <div class="placeholder-swatch" style="background:${activeTheme.primary};">${item.icon}</div>
-            <div>${item.title}</div>
-            <div style="font-size:0.82rem;color:#475569;">اللون المختار: ${selectedColor.name}</div>
-          </div>
-        `;
+        renderPlaceholder(stage, item, activeTheme);
       }
+
+      updateCameraButtons(item);
 
       document.getElementById("add-current-btn").onclick = function () {
         addToCart(item, selectedColor.name);
@@ -978,13 +1235,17 @@
     }
 
     document.getElementById("right-arrow").addEventListener("click", () => {
+      if (isCameraOpen) stopLiveCamera(false);
       currentIndex -= 1;
       renderShowcase();
+      setCameraStatus("جاهز للتصوير الفوري");
     });
 
     document.getElementById("left-arrow").addEventListener("click", () => {
+      if (isCameraOpen) stopLiveCamera(false);
       currentIndex += 1;
       renderShowcase();
+      setCameraStatus("جاهز للتصوير الفوري");
     });
 
     document.querySelectorAll(".color-btn").forEach(btn => {
