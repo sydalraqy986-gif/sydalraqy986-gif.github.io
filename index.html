@@ -305,11 +305,15 @@
       background: #ffffff;
       border: 1px solid var(--border-soft);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 10px;
+      padding: 16px;
       overflow: hidden;
       position: relative;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      text-align: center;
     }
 
     .media-stage img {
@@ -317,6 +321,29 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .placeholder-art {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .placeholder-swatch {
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 2rem;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
     }
 
     .shape-caption {
@@ -730,4 +757,251 @@
 
       <div id="cart-items-container"></div>
 
-      <div class
+      <div class="cart-total-box">
+        <span>المجموع الكلي:</span>
+        <span id="cart-total-pi">0.0 Pi</span>
+      </div>
+
+      <a class="wa-checkout-btn" id="wa-checkout-link" href="#" target="_blank" rel="noopener noreferrer">
+        إرسال الطلب عبر واتساب
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // ضع رقم واتساب الخاص بك هنا بصيغة دولية بدون + أو مسافات
+    const WHATSAPP_NUMBER = "9647700000000";
+
+    const CATEGORY_LABELS = {
+      all: "جميع المنتجات",
+      men: "ملابس رجالية",
+      women: "ملابس نسائية",
+      accessories: "إكسسوارات",
+      perfumes: "عطور"
+    };
+
+    const THEMES = {
+      sky:     { bgTop: "#e0f2fe", bgBot: "#bae6fd", primary: "#0284c7", primaryDark: "#0369a1", softBg: "#f0f9ff", softPill: "#e0f2fe", borderSoft: "#bae6fd", shadow: "rgba(2, 132, 199, 0.25)" },
+      purple:  { bgTop: "#f3e8ff", bgBot: "#e9d5ff", primary: "#7e22ce", primaryDark: "#6b21a8", softBg: "#faf5ff", softPill: "#f3e8ff", borderSoft: "#d8b4fe", shadow: "rgba(126, 34, 206, 0.25)" },
+      pink:    { bgTop: "#fce7f3", bgBot: "#fbcfe8", primary: "#db2777", primaryDark: "#be185d", softBg: "#fdf2f8", softPill: "#fce7f3", borderSoft: "#f9a8d4", shadow: "rgba(219, 39, 119, 0.25)" },
+      green:   { bgTop: "#d1fae5", bgBot: "#a7f3d0", primary: "#059669", primaryDark: "#047857", softBg: "#ecfdf5", softPill: "#d1fae5", borderSoft: "#6ee7b7", shadow: "rgba(5, 150, 105, 0.25)" },
+      gold:    { bgTop: "#fef3c7", bgBot: "#fde68a", primary: "#d97706", primaryDark: "#b45309", softBg: "#fffbeb", softPill: "#fef3c7", borderSoft: "#fcd34d", shadow: "rgba(217, 119, 6, 0.25)" },
+      slate:   { bgTop: "#f1f5f9", bgBot: "#e2e8f0", primary: "#475569", primaryDark: "#334155", softBg: "#f8fafc", softPill: "#e2e8f0", borderSoft: "#cbd5e1", shadow: "rgba(71, 85, 105, 0.25)" },
+      red:     { bgTop: "#fee2e2", bgBot: "#fecaca", primary: "#dc2626", primaryDark: "#b91c1c", softBg: "#fef2f2", softPill: "#fee2e2", borderSoft: "#fca5a5", shadow: "rgba(220, 38, 38, 0.25)" },
+      royal:   { bgTop: "#dbeafe", bgBot: "#bfdbfe", primary: "#1d4ed8", primaryDark: "#1e40af", softBg: "#eff6ff", softPill: "#dbeafe", borderSoft: "#93c5fd", shadow: "rgba(29, 78, 216, 0.25)" },
+      teal:    { bgTop: "#ccfbf1", bgBot: "#99f6e4", primary: "#0d9488", primaryDark: "#0f766e", softBg: "#f0fdfa", softPill: "#ccfbf1", borderSoft: "#5eead4", shadow: "rgba(13, 148, 136, 0.25)" },
+      brown:   { bgTop: "#ffedd5", bgBot: "#fed7aa", primary: "#78350f", primaryDark: "#451a03", softBg: "#fff7ed", softPill: "#ffedd5", borderSoft: "#fdba74", shadow: "rgba(120, 53, 15, 0.25)" }
+    };
+
+    const PRODUCTS = [
+      { id: "p1", cat: "men", badge: "الأكثر طلباً", title: "تشكيلة بدلات ومعاطف كلاسيكية", pricePi: 2.5, icon: "👔", image: "" },
+      { id: "p2", cat: "women", badge: "جديد", title: "معطف وجاكيت رسمي أنيق", pricePi: 3.0, icon: "🧥", image: "" },
+      { id: "p3", cat: "accessories", badge: "مميز", title: "ساعة يد جلدية كلاسيكية", pricePi: 2.0, icon: "⌚", image: "" },
+      { id: "p4", cat: "perfumes", badge: "إصدار خاص", title: "عطر عود ملكي - ركن الأناقة", pricePi: 3.5, icon: "🧴", image: "" }
+    ];
+
+    let currentCategory = "all";
+    let currentIndex = 0;
+    let selectedColor = { theme: "sky", name: "سمائي" };
+    let cart = [];
+
+    function getFilteredProducts() {
+      if (currentCategory === "all") return PRODUCTS;
+      return PRODUCTS.filter(p => p.cat === currentCategory);
+    }
+
+    function applyTheme(themeKey, colorName) {
+      const t = THEMES[themeKey] || THEMES.sky;
+      const root = document.documentElement;
+      root.style.setProperty("--bg-top", t.bgTop);
+      root.style.setProperty("--bg-bot", t.bgBot);
+      root.style.setProperty("--primary", t.primary);
+      root.style.setProperty("--primary-dark", t.primaryDark);
+      root.style.setProperty("--soft-bg", t.softBg);
+      root.style.setProperty("--soft-pill", t.softPill);
+      root.style.setProperty("--border-soft", t.borderSoft);
+      root.style.setProperty("--shadow-primary", t.shadow);
+
+      selectedColor = { theme: themeKey, name: colorName };
+      document.getElementById("selected-color-text").textContent = "اللون: " + colorName;
+
+      document.querySelectorAll(".color-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.theme === themeKey);
+      });
+
+      renderShowcase();
+    }
+
+    function selectCategory(cat, scrollToSection) {
+      currentCategory = cat;
+      currentIndex = 0;
+
+      document.querySelectorAll(".cat-pill-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.cat === cat);
+      });
+
+      document.querySelectorAll(".quick-cat-card").forEach(card => {
+        card.classList.toggle("active", card.dataset.cat === cat);
+      });
+
+      const list = getFilteredProducts();
+      document.getElementById("active-section-title").textContent = CATEGORY_LABELS[cat] || "المنتجات";
+      document.getElementById("product-count").textContent = list.length + (list.length === 1 ? " منتج" : " منتجات");
+
+      renderShowcase();
+
+      if (scrollToSection) {
+        document.getElementById("products-section-head").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function renderShowcase() {
+      const list = getFilteredProducts();
+      if (!list.length) return;
+
+      if (currentIndex >= list.length) currentIndex = 0;
+      if (currentIndex < 0) currentIndex = list.length - 1;
+
+      const item = list[currentIndex];
+      const activeTheme = THEMES[selectedColor.theme] || THEMES.sky;
+
+      document.getElementById("item-badge").textContent = item.badge;
+      document.getElementById("item-cat-label").textContent = CATEGORY_LABELS[item.cat] || item.cat;
+      document.getElementById("shape-caption").textContent =
+        `شكل ${currentIndex + 1} من ${list.length}: ${item.title}`;
+      document.getElementById("item-price").textContent = `${item.pricePi.toFixed(1)} Pi`;
+
+      const stage = document.getElementById("media-stage");
+      if (item.image) {
+        stage.innerHTML = `<img src="${item.image}" alt="${item.title}" />`;
+      } else {
+        stage.innerHTML = `
+          <div class="placeholder-art">
+            <div class="placeholder-swatch" style="background:${activeTheme.primary};">${item.icon}</div>
+            <div>${item.title}</div>
+            <div style="font-size:0.82rem;color:#475569;">اللون المختار: ${selectedColor.name}</div>
+          </div>
+        `;
+      }
+
+      document.getElementById("add-current-btn").onclick = function () {
+        addToCart(item, selectedColor.name);
+      };
+    }
+
+    function addToCart(product, colorName) {
+      const existing = cart.find(c => c.id === product.id && c.color === colorName);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          title: product.title,
+          color: colorName,
+          pricePi: product.pricePi,
+          qty: 1
+        });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(index, delta) {
+      if (!cart[index]) return;
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+      renderCartItems();
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPi = cart.reduce((sum, item) => sum + item.qty * item.pricePi, 0);
+
+      document.getElementById("cart-count").textContent = totalCount;
+      document.getElementById("cart-total-pi").textContent = `${totalPi.toFixed(1)} Pi`;
+
+      const waBtn = document.getElementById("wa-checkout-link");
+      if (!cart.length) {
+        waBtn.href = "#";
+        waBtn.style.opacity = "0.6";
+        return;
+      }
+
+      waBtn.style.opacity = "1";
+      let msg = "مرحباً متجر ركن الأناقة، أود طلب المنتجات التالية:%0A";
+      cart.forEach((item, idx) => {
+        msg += `${idx + 1}. ${item.title} - اللون: ${item.color} - الكمية: ${item.qty} - السعر: ${(item.pricePi * item.qty).toFixed(1)} Pi%0A`;
+      });
+      msg += `%0Aالمجموع الكلي: ${totalPi.toFixed(1)} Pi`;
+
+      waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+    }
+
+    function renderCartItems() {
+      const container = document.getElementById("cart-items-container");
+      if (!cart.length) {
+        container.innerHTML = `<div class="empty-cart">السلة فارغة حالياً. أضف منتجاً للطلب عبر واتساب.</div>`;
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div>
+            <div class="cart-item-title">${item.title}</div>
+            <div class="cart-item-sub">اللون: ${item.color} • ${(item.pricePi * item.qty).toFixed(1)} Pi</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" type="button" onclick="changeQty(${idx}, -1)">-</button>
+            <span style="font-weight:800;min-width:18px;text-align:center;">${item.qty}</span>
+            <button class="qty-btn" type="button" onclick="changeQty(${idx}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openCart() {
+      renderCartItems();
+      updateCartUI();
+      document.getElementById("cart-backdrop").classList.add("open");
+    }
+
+    function closeCart() {
+      document.getElementById("cart-backdrop").classList.remove("open");
+    }
+
+    function handleBackdropClick(event) {
+      if (event.target.id === "cart-backdrop") {
+        closeCart();
+      }
+    }
+
+    document.getElementById("right-arrow").addEventListener("click", () => {
+      currentIndex -= 1;
+      renderShowcase();
+    });
+
+    document.getElementById("left-arrow").addEventListener("click", () => {
+      currentIndex += 1;
+      renderShowcase();
+    });
+
+    document.querySelectorAll(".color-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        applyTheme(btn.dataset.theme, btn.dataset.name);
+      });
+    });
+
+    document.getElementById("wa-checkout-link").addEventListener("click", (e) => {
+      if (!cart.length) {
+        e.preventDefault();
+        alert("أضف منتجاً واحداً على الأقل إلى السلة أولاً.");
+      }
+    });
+
+    renderShowcase();
+    updateCartUI();
+  </script>
+</body>
+</html>
