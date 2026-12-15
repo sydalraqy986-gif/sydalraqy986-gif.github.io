@@ -213,6 +213,20 @@
       flex-direction: column;
     }
 
+    .img-box {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #f3e8ff;
+      overflow: hidden;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .card-body {
       padding: 16px;
       display: flex;
@@ -493,6 +507,7 @@
         title: "منتج رجالي أنيق 1",
         category: "men",
         price: 15,
+        image: "1797236100601.jpg",
         description: "تصميم عملي وأنيق للاستخدام اليومي.",
         colors: [
           { name: "كحلي", hex: "#1e3a8a" },
@@ -505,6 +520,7 @@
         title: "منتج رجالي أنيق 2",
         category: "men",
         price: 12,
+        image: "1797236110605.jpg",
         description: "إطلالة متينة ومريحة طوال اليوم.",
         colors: [
           { name: "أسود", hex: "#1e293b" },
@@ -517,6 +533,7 @@
         title: "منتج نسائي أنيق 1",
         category: "women",
         price: 10,
+        image: "1797149223084.jpg",
         description: "تصميم أنيق ومريح مناسب للإطلالات اليومية.",
         colors: [
           { name: "بنفسجي", hex: "#7e22ce" },
@@ -529,6 +546,7 @@
         title: "منتج نسائي أنيق 2",
         category: "women",
         price: 14,
+        image: "1797149233449.jpg",
         description: "خامة لطيفة وقصّة عملية تناسب مختلف الأوقات.",
         colors: [
           { name: "أسود", hex: "#1e293b" },
@@ -541,6 +559,7 @@
         title: "طقم ملابس داخلية مريح 1",
         category: "underwear",
         price: 6,
+        image: "1797149242471.jpg",
         description: "خامة قطنية ناعمة ومريحة للاستخدام اليومي.",
         colors: [
           { name: "أبيض", hex: "#f8fafc" },
@@ -553,6 +572,7 @@
         title: "طقم ملابس داخلية مريح 2",
         category: "underwear",
         price: 8,
+        image: "1797149286544.jpg",
         description: "تصميم عملي مرن يوفر راحة كاملة.",
         colors: DEFAULT_COLORS
       },
@@ -561,6 +581,7 @@
         title: "عطر فاخر 1",
         category: "perfumes",
         price: 11,
+        image: "1797149223084.jpg",
         description: "رائحة جذابة وثبات يدوم لفترات طويلة.",
         colors: [
           { name: "بنفسجي ملكي", hex: "#581c87" },
@@ -573,6 +594,7 @@
         title: "عطر فاخر 2",
         category: "perfumes",
         price: 13,
+        image: "1797149233449.jpg",
         description: "مزيج عطري أنيق مناسب للاستخدام اليومي والمناسبات.",
         colors: DEFAULT_COLORS
       },
@@ -581,6 +603,7 @@
         title: "إكسسوار أنيق 1",
         category: "accessories",
         price: 7,
+        image: "1797229140129.jpg",
         description: "إكسسوار أنيق يكمل إطلالتك اليومية والمناسبات.",
         colors: [
           { name: "ذهبي", hex: "#d97706" },
@@ -593,6 +616,7 @@
         title: "إكسسوار أنيق 2",
         category: "accessories",
         price: 9,
+        image: "1797229148356.jpg",
         description: "تصميم عصري عملي سهل التنسيق.",
         colors: DEFAULT_COLORS
       }
@@ -620,6 +644,13 @@
       return `${Number(amount)} π`;
     }
 
+    function makePlaceholderImg(title, catLabel) {
+      const safeTitle = String(title).replace(/[<>&"]/g, "");
+      const safeCat = String(catLabel).replace(/[<>&"]/g, "");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600"><rect width="600" height="600" fill="#f3e8ff"/><circle cx="300" cy="230" r="72" fill="#6b21a8" opacity="0.14"/><text x="300" y="242" text-anchor="middle" fill="#581c87" font-family="sans-serif" font-size="38" font-weight="bold">ركن الأناقة</text><text x="300" y="325" text-anchor="middle" fill="#6b21a8" font-family="sans-serif" font-size="22" font-weight="bold">${safeCat}</text><text x="300" y="368" text-anchor="middle" fill="#334155" font-family="sans-serif" font-size="20">${safeTitle}</text></svg>`;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    }
+
     function renderGrid() {
       const grid = document.getElementById("productsGrid");
       const titleEl = document.getElementById("sectionTitle");
@@ -634,6 +665,7 @@
 
       grid.innerHTML = list.map((item) => {
         const itemCatLabel = CAT_NAMES[item.category] || item.category;
+        const fbUrl = makePlaceholderImg(item.title, itemCatLabel);
         const palette = item.colors && item.colors.length ? item.colors : DEFAULT_COLORS;
         const activeColorName = selectedColors[item.id] || palette[0].name;
 
@@ -653,6 +685,14 @@
 
         return `
           <article class="card">
+            <div class="img-box">
+              <img
+                src="${item.image}"
+                alt="${item.title}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='${fbUrl}';"
+              />
+            </div>
             <div class="card-body">
               <span class="tag">${itemCatLabel}</span>
               <h3 class="title">${item.title}</h3>
