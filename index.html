@@ -173,72 +173,6 @@
       line-height: 1.65;
     }
 
-    .horizontal-filters {
-      display: flex;
-      flex-direction: row;
-      gap: 10px;
-      overflow-x: auto;
-      padding: 4px 2px 10px;
-      margin-bottom: 14px;
-      scrollbar-width: thin;
-    }
-
-    .cat-pill-btn {
-      border: none;
-      padding: 11px 18px;
-      border-radius: 999px;
-      background: #ffffff;
-      color: #0f172a;
-      font-weight: 800;
-      font-size: 0.95rem;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .cat-pill-btn.active {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .quick-cats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .quick-cat-card {
-      background: #ffffff;
-      border: 2px solid transparent;
-      border-radius: 18px;
-      padding: 14px 12px;
-      text-align: center;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .quick-cat-card.active {
-      border-color: var(--primary);
-      background: var(--soft-bg);
-    }
-
-    .quick-cat-title {
-      font-weight: 900;
-      font-size: 1rem;
-      color: var(--primary-dark);
-      margin-bottom: 4px;
-    }
-
-    .quick-cat-sub {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #475569;
-    }
-
     .section-head {
       display: flex;
       justify-content: space-between;
@@ -463,9 +397,6 @@
     @media (min-width: 600px) {
       .color-buttons {
         grid-template-columns: repeat(5, minmax(0, 1fr));
-      }
-      .quick-cats-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
@@ -711,38 +642,6 @@
       </div>
     </section>
 
-    <div class="horizontal-filters" id="horizontal-filters">
-      <button class="cat-pill-btn active" type="button" data-cat="all" onclick="selectCategory('all', true)">الكل</button>
-      <button class="cat-pill-btn" type="button" data-cat="men" onclick="selectCategory('men', true)">ملابس رجالية</button>
-      <button class="cat-pill-btn" type="button" data-cat="women" onclick="selectCategory('women', true)">ملابس نسائية</button>
-      <button class="cat-pill-btn" type="button" data-cat="kids" onclick="selectCategory('kids', true)">ملابس أطفال</button>
-      <button class="cat-pill-btn" type="button" data-cat="accessories" onclick="selectCategory('accessories', true)">إكسسوارات</button>
-      <button class="cat-pill-btn" type="button" data-cat="perfumes" onclick="selectCategory('perfumes', true)">عطور</button>
-    </div>
-
-    <div class="quick-cats-grid" id="quick-cats-grid">
-      <button class="quick-cat-card" type="button" data-cat="men" onclick="selectCategory('men', true)">
-        <div class="quick-cat-title">ملابس رجالية</div>
-        <div class="quick-cat-sub">بدلات ومعاطف وطقم كتان</div>
-      </button>
-      <button class="quick-cat-card" type="button" data-cat="women" onclick="selectCategory('women', true)">
-        <div class="quick-cat-title">ملابس نسائية</div>
-        <div class="quick-cat-sub">معطف وجاكيت رسمي أنيق</div>
-      </button>
-      <button class="quick-cat-card" type="button" data-cat="kids" onclick="selectCategory('kids', true)">
-        <div class="quick-cat-title">ملابس أطفال</div>
-        <div class="quick-cat-sub">أطقم أطفال قطنية مريحة</div>
-      </button>
-      <button class="quick-cat-card" type="button" data-cat="accessories" onclick="selectCategory('accessories', true)">
-        <div class="quick-cat-title">إكسسوارات</div>
-        <div class="quick-cat-sub">ساعة يد جلدية كلاسيكية</div>
-      </button>
-      <button class="quick-cat-card" type="button" data-cat="perfumes" onclick="selectCategory('perfumes', true)">
-        <div class="quick-cat-title">عطور</div>
-        <div class="quick-cat-sub">عطر عود ملكي - ركن الأناقة</div>
-      </button>
-    </div>
-
     <div class="section-head" id="products-section-head">
       <h2 id="active-section-title">جميع المنتجات</h2>
       <span id="product-count">5 منتجات</span>
@@ -918,14 +817,6 @@
     function selectCategory(cat, scrollToSection) {
       currentCategory = cat;
       currentIndex = 0;
-
-      document.querySelectorAll(".cat-pill-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.cat === cat);
-      });
-
-      document.querySelectorAll(".quick-cat-card").forEach(card => {
-        card.classList.toggle("active", card.dataset.cat === cat);
-      });
 
       const list = getFilteredProducts();
       document.getElementById("active-section-title").textContent = CATEGORY_LABELS[cat] || "المنتجات";
