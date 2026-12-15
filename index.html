@@ -491,6 +491,27 @@
       flex-shrink: 0;
     }
 
+    .iraq-flag-strip {
+      margin-top: 12px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .iraq-flag-svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      display: block;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+
     footer {
       background: rgba(255, 255, 255, 0.92);
       border-radius: 20px;
@@ -767,6 +788,24 @@
             <span class="color-dot" style="background:#78350f;"></span> بني
           </button>
         </div>
+      </div>
+
+      <div class="iraq-flag-strip" aria-label="علم العراق">
+        <svg class="iraq-flag-svg" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="علم العراق العرضي">
+          <rect x="0" y="0" width="300" height="66.67" fill="#CE1126" />
+          <rect x="0" y="66.67" width="300" height="66.66" fill="#FFFFFF" />
+          <rect x="0" y="133.33" width="300" height="66.67" fill="#007A3D" />
+          <text
+            x="150"
+            y="108"
+            text-anchor="middle"
+            dominant-baseline="middle"
+            fill="#007A3D"
+            font-size="25"
+            font-weight="900"
+            font-family="Tahoma, 'Traditional Arabic', Arial, sans-serif"
+          >الله أكبر</text>
+        </svg>
       </div>
     </section>
 
