@@ -502,6 +502,7 @@
       { name: "أبيض", hex: "#f8fafc" }
     ];
 
+    // اضبط اسم ملف الصورة في حقل image لكل منتج حسب الاسم الفعلي للملف داخل المستودع
     const ITEMS = [
       {
         id: 1,
@@ -509,7 +510,7 @@
         category: "men",
         price: 16,
         image: "1797236100601.jpg",
-        description: "تصميم رسمي وأنيق يناسب الإطلالات اليومية والمناسبات.",
+        description: "جاكيت بليزر رجالي أنيق مناسب للإطلالات الرسمية واليومية.",
         colors: [
           { name: "بيج", hex: "#d6c7b2" },
           { name: "كحلي", hex: "#1e3a8a" },
@@ -518,41 +519,41 @@
       },
       {
         id: 2,
-        title: "حذاء رجالي كلاسيكي",
+        title: "معطف رجالي طويل",
         category: "men",
-        price: 14,
+        price: 18,
         image: "1797236110605.jpg",
-        description: "حذاء جلدي أنيق ومريح للاستخدام اليومي.",
+        description: "معطف رجالي بقصّة مرتبة وخامة مريحة للأجواء المعتدلة والباردة.",
         colors: [
-          { name: "بني", hex: "#78350f" },
-          { name: "أسود", hex: "#1e293b" },
-          { name: "رمادي", hex: "#64748b" }
+          { name: "رملي", hex: "#c2a878" },
+          { name: "بني داكن", hex: "#5c2d16" },
+          { name: "أسود", hex: "#1e293b" }
         ]
       },
       {
         id: 3,
-        title: "حذاء نسائي بكعب أنيق",
+        title: "فستان نسائي أنيق",
         category: "women",
-        price: 12,
+        price: 15,
         image: "1797149223084.jpg",
-        description: "تصميم نسائي راقٍ يجمع بين الأناقة والراحة.",
+        description: "إطلالة نسائية راقية وخفيفة تناسب المناسبات والطلعات.",
         colors: [
-          { name: "أخضر زمردي", hex: "#065f46" },
-          { name: "وردي هادئ", hex: "#fbcfe8" },
-          { name: "ذهبي فاتح", hex: "#e7d3b5" }
+          { name: "بنفسجي", hex: "#7e22ce" },
+          { name: "وردي داكن", hex: "#be185d" },
+          { name: "أبيض", hex: "#f8fafc" }
         ]
       },
       {
         id: 4,
-        title: "إطلالة نسائية عصرية",
+        title: "حذاء نسائي بكعب أنيق",
         category: "women",
-        price: 15,
+        price: 12,
         image: "1797149233449.jpg",
-        description: "قطعة أنيقة ومريحة تناسب مختلف الأوقات.",
+        description: "حذاء نسائي بكعب متوازن يجمع بين الفخامة والراحة.",
         colors: [
-          { name: "بنفسجي", hex: "#6b21a8" },
-          { name: "وردي داكن", hex: "#be185d" },
-          { name: "أبيض", hex: "#f8fafc" }
+          { name: "أخضر زمردي", hex: "#065f46" },
+          { name: "وردي هادئ", hex: "#fbcfe8" },
+          { name: "ذهبي فاتح", hex: "#e7d3b5" }
         ]
       },
       {
@@ -561,7 +562,7 @@
         category: "kids",
         price: 10,
         image: "1797149242471.jpg",
-        description: "طقم أطفال أنيق ومريح مع قميص ومعطف كحلي.",
+        description: "طقم أطفال ولادي أنيق مع قميص ومعطف كحلي مريح.",
         colors: [
           { name: "كحلي", hex: "#1e3a8a" },
           { name: "بيج", hex: "#d6c7b2" },
@@ -574,7 +575,7 @@
         category: "kids",
         price: 11,
         image: "1797149286544.jpg",
-        description: "فستان أطفال ناعم بتطريز جميل ومريح للحركة.",
+        description: "فستان بناتي ناعم بتطريز جميل وخامة مريحة للأطفال.",
         colors: [
           { name: "وردي", hex: "#f472b6" },
           { name: "أبيض", hex: "#f8fafc" },
@@ -586,7 +587,7 @@
         title: "طقم ملابس داخلية قطني 1",
         category: "underwear",
         price: 6,
-        image: "1797149242471.jpg",
+        image: "underwear-1.jpg",
         description: "خامة قطنية ناعمة ومريحة للاستخدام اليومي.",
         colors: [
           { name: "أبيض", hex: "#f8fafc" },
@@ -599,8 +600,8 @@
         title: "طقم ملابس داخلية قطني 2",
         category: "underwear",
         price: 8,
-        image: "1797149286544.jpg",
-        description: "تصميم عملي مرن يوفر راحة كاملة.",
+        image: "underwear-2.jpg",
+        description: "تصميم عملي مرن يوفر راحة كاملة طوال اليوم.",
         colors: DEFAULT_COLORS
       },
       {
@@ -609,7 +610,7 @@
         category: "perfumes",
         price: 13,
         image: "1797229140129.jpg",
-        description: "عطر شرقي فاخر برائحة مميزة وثبات طويل.",
+        description: "عطر شرقي فاخر برائحة مميزة وثبات يدوم لفترات طويلة.",
         colors: [
           { name: "عنبر ذهبي", hex: "#b45309" },
           { name: "بنفسجي ملكي", hex: "#581c87" },
@@ -622,7 +623,7 @@
         category: "accessories",
         price: 9,
         image: "1797229148356.jpg",
-        description: "ساعة يد عصرية بسوار جلدي أسود وإطار معدني.",
+        description: "ساعة يد أنيقة بسوار جلدي وإطار معدني كلاسيكي.",
         colors: [
           { name: "أسود", hex: "#1e293b" },
           { name: "فضي", hex: "#cbd5e1" },
