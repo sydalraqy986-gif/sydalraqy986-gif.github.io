@@ -111,8 +111,30 @@
       background: var(--whatsapp-dark);
     }
 
-    .notice-banner {
+    .welcome-card {
       margin: 18px auto 12px;
+      background: #ffffff;
+      border: 1.5px solid var(--purple-border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: 0 6px 18px rgba(88, 28, 135, 0.06);
+    }
+
+    .welcome-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--purple-dark);
+      margin-bottom: 4px;
+    }
+
+    .welcome-text {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .notice-banner {
+      margin: 12px auto 14px;
       background: var(--purple-soft);
       border: 2px solid var(--purple-border);
       border-right: 6px solid var(--purple);
@@ -400,6 +422,13 @@
   </header>
 
   <main class="container">
+    <section class="welcome-card" aria-label="رسالة ترحيبية">
+      <div class="welcome-title">أهلاً بك في متجر ركن الأناقة ✨</div>
+      <p class="welcome-text">
+        نسعد بزيارتك! تصفح الأقسام، اختر اللون المناسب لمنتجك، وأضفه إلى السلة لإتمام طلبك بكل سهولة عبر واتساب.
+      </p>
+    </section>
+
     <div class="notice-banner">
       تحقيق الدفع عملة بأي المعدنه تصل للمحفضه قبل التسليم
     </div>
