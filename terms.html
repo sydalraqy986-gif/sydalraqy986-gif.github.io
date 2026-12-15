@@ -1,743 +1,181 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ركن الأناقة - عزيزي الزبون</title>
-  <style>
-    :root {
-      --bg-top: #e0f2fe;
-      --bg-bot: #bae6fd;
-      --primary: #0284c7;
-      --primary-dark: #0369a1;
-      --soft-bg: #f0f9ff;
-      --soft-pill: #e0f2fe;
-      --border-soft: #bae6fd;
-      --shadow-primary: rgba(2, 132, 199, 0.25);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    html, body {
-      min-height: 100vh;
-      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
-      color: #0f172a;
-      transition: background 0.25s ease;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #ffffff;
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 4px 16px var(--shadow-primary);
-      position: sticky;
-      top: 0;
-      z-index: 30;
-    }
-
-    header h1 {
-      font-size: 1.45rem;
-      font-weight: 800;
-    }
-
-    .header-circles {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .circle-action-btn {
-      width: 78px;
-      height: 78px;
-      padding: 6px 8px;
-      border-radius: 50%;
-      background: #ffffff;
-      color: var(--primary-dark);
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      font-weight: 800;
-      font-size: 0.82rem;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 18px 14px 48px;
-    }
-
-    .welcome-card {
-      background: #ffffff;
-      border-radius: 24px;
-      padding: 20px 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-      border-right: 6px solid var(--primary);
-    }
-
-    .welcome-top {
-      display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-
-    @media (min-width: 640px) {
-      .welcome-top {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: flex-start;
-      }
-    }
-
-    .welcome-heading {
-      font-size: 1.55rem;
-      font-weight: 900;
-      color: var(--primary-dark);
-      line-height: 1.4;
-      margin-bottom: 8px;
-    }
-
-    .welcome-desc {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #334155;
-      line-height: 1.75;
-    }
-
-    .customer-badge-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--soft-bg);
-      padding: 10px 14px;
-      border-radius: 18px;
-      flex-shrink: 0;
-    }
-
-    @media (min-width: 640px) {
-      .customer-badge-box {
-        flex-direction: column;
-        justify-content: center;
-        background: transparent;
-        padding: 0;
-      }
-    }
-
-    .customer-label {
-      font-size: 0.96rem;
-      font-weight: 900;
-      color: var(--primary);
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .shop-icon-box {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
-      background: var(--soft-bg);
-      border: 2px solid var(--border-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .pi-alert-box {
-      background: var(--soft-pill);
-      border-radius: 18px;
-      padding: 14px;
-      text-align: center;
-      color: var(--primary-dark);
-      font-size: 1.08rem;
-      font-weight: 800;
-      line-height: 1.65;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .section-head h2 {
-      font-size: 1.35rem;
-      font-weight: 800;
-    }
-
-    #product-count {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      background: #ffffff;
-      padding: 6px 14px;
-      border-radius: 999px;
-    }
-
-    .showcase-card {
-      background: var(--soft-bg);
-      border-radius: 26px;
-      padding: 20px 16px 24px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-      border: 1px solid var(--border-soft);
-      margin-bottom: 24px;
-    }
-
-    .panel-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--primary);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.9rem;
-      padding: 6px 16px;
-      border-radius: 999px;
-    }
-
-    .cat-tag {
-      background: var(--soft-pill);
-      color: var(--primary-dark);
-      font-weight: 800;
-      font-size: 0.88rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-    }
-
-    .viewer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .arrow-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: none;
-      background: #ffffff;
-      color: var(--primary-dark);
-      font-size: 1.2rem;
-      font-weight: 800;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .arrow-btn:hover {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .media-stage {
-      flex: 1;
-      max-width: 360px;
-      height: 260px;
-      border-radius: 18px;
-      background: #ffffff;
-      border: 1px solid var(--border-soft);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 16px;
-      overflow: hidden;
-      position: relative;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-      text-align: center;
-    }
-
-    .media-stage img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      border-radius: 12px;
-    }
-
-    .placeholder-art {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: var(--primary-dark);
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-
-    .placeholder-swatch {
-      width: 84px;
-      height: 84px;
-      border-radius: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      font-size: 2rem;
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
-    }
-
-    .shape-caption {
-      background: #ffffff;
-      color: #0f172a;
-      font-weight: 800;
-      font-size: 1.05rem;
-      text-align: center;
-      padding: 11px 16px;
-      border-radius: 14px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-    }
-
-    .product-meta {
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .product-price {
-      font-weight: 800;
-      color: var(--primary);
-      font-size: 1.12rem;
-    }
-
-    .add-btn {
-      background: var(--primary);
-      color: #ffffff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-
-    .add-btn:hover {
-      background: var(--primary-dark);
-    }
-
-    .color-bar {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
-    .color-bar-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .color-bar-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: #334155;
-    }
-
-    .selected-color-badge {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      background: var(--soft-pill);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .color-buttons {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    @media (min-width: 600px) {
-      .color-buttons {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-      }
-    }
-
-    .color-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      border: 2px solid #e2e8f0;
-      background: #f8fafc;
-      color: #0f172a;
-      padding: 8px 10px;
-      border-radius: 14px;
-      font-weight: 800;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .color-btn.active {
-      border-color: var(--primary);
-      background: var(--soft-bg);
-      color: var(--primary-dark);
-    }
-
-    .color-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 1px solid rgba(15, 23, 42, 0.18);
-      flex-shrink: 0;
-    }
-
-    footer {
-      background: rgba(255, 255, 255, 0.92);
-      border-radius: 20px;
-      padding: 18px 16px;
-      text-align: center;
-      color: #334155;
-      line-height: 1.8;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-card {
-      width: 100%;
-      max-width: 480px;
-      background: #ffffff;
-      border-radius: 22px;
-      padding: 20px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
-      max-height: 88vh;
-      overflow-y: auto;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-
-    .modal-header h3 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-    }
-
-    .close-btn {
-      background: #f1f5f9;
-      color: #0f172a;
-      border: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .modal-cat-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .modal-cat-btn {
-      border: 2px solid var(--border-soft);
-      background: var(--soft-bg);
-      color: var(--primary-dark);
-      padding: 12px 10px;
-      border-radius: 14px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      background: var(--soft-bg);
-      padding: 12px;
-      border-radius: 14px;
-      margin-bottom: 10px;
-    }
-
-    .cart-item-title {
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: #0f172a;
-    }
-
-    .cart-item-sub {
-      font-size: 0.85rem;
-      color: var(--primary-dark);
-      font-weight: 700;
-      margin-top: 4px;
-    }
-
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .qty-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--border-soft);
-      background: #ffffff;
-      color: var(--primary-dark);
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .cart-total-box {
-      background: var(--soft-pill);
-      border-radius: 14px;
-      padding: 14px;
-      margin: 14px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-      color: var(--primary-dark);
-      font-size: 1.05rem;
-    }
-
-    .wa-checkout-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: #22c55e;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 13px 16px;
-      border-radius: 14px;
-      font-weight: 800;
-      font-size: 1rem;
-      box-shadow: 0 4px 12px rgba(34, 197, 94, 0.28);
-    }
-
-    .wa-checkout-btn:hover {
-      background: #16a34a;
-    }
-
-    .empty-cart {
-      text-align: center;
-      padding: 24px 10px;
-      color: #475569;
-      font-weight: 700;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4c1d95">
+<title>ركن الأناقة | متجر الأزياء</title>
+<style>
+:root{--purple:#581c87;--deep:#32105f;--gold:#d6a84f;--cream:#faf8ff;--ink:#241b2f;--muted:#766d80;--white:#fff;--line:#eee8f4;--shadow:0 12px 35px #32105f12}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--cream);color:var(--ink)}button,input{font:inherit}button{cursor:pointer}
+.topbar{background:var(--deep);color:#fff;text-align:center;padding:9px 12px;font-size:13px}
+header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;gap:18px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--deep);font-weight:900;font-size:22px;white-space:nowrap}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--deep));display:grid;place-items:center;color:var(--gold);font-size:23px;box-shadow:0 5px 14px #581c8730}
+.navlinks{display:flex;gap:19px;align-items:center}.navlinks a{color:#51465e;text-decoration:none;font-size:14px}.navlinks a:hover{color:var(--purple)}
+.nav-actions{display:flex;gap:9px;align-items:center}.iconbtn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 13px;color:var(--deep);position:relative}
+.count{position:absolute;top:-7px;left:-6px;background:var(--gold);color:#27183c;border-radius:50%;font-size:11px;min-width:19px;height:19px;display:grid;place-items:center;font-weight:bold}
+.menu-btn{display:none}
+.hero{max-width:1180px;margin:26px auto 0;padding:0 20px}
+.hero-inner{min-height:350px;border-radius:28px;overflow:hidden;background:linear-gradient(100deg,#2f1059ed 0%,#4c1d95dc 55%,#4c1d9570 100%),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1600&q=85') center/cover;display:flex;align-items:center;padding:clamp(28px,6vw,70px);color:#fff}
+.hero-copy{max-width:520px}.eyebrow{color:#f3d18c;font-size:13px;font-weight:bold;letter-spacing:1px}
+.hero h1{font-size:clamp(32px,5vw,54px);line-height:1.3;margin:12px 0}.hero p{color:#f0e8fa;line-height:1.9;margin:0 0 24px}
+.btn{border:0;border-radius:12px;padding:13px 20px;font-weight:bold;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn-gold{background:var(--gold);color:#2d1945}.btn-gold:hover{background:#e6bd70;transform:translateY(-2px)}
+.btn-purple{background:var(--purple);color:#fff}.btn-purple:hover{background:var(--deep)}
+.btn-light{background:#fff;color:var(--purple);border:1px solid var(--line)}
+.section{max-width:1180px;margin:48px auto;padding:0 20px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}
+.section-head h2{margin:0;color:var(--deep);font-size:25px}.section-head p{margin:7px 0 0;color:var(--muted);font-size:13px}
+.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:13px}
+.cat{border:1px solid var(--line);background:#fff;border-radius:17px;padding:18px 10px;text-align:center;color:var(--deep);font-weight:bold;box-shadow:var(--shadow);transition:.2s}
+.cat span{display:block;font-size:28px;margin-bottom:9px}.cat:hover,.cat.active{border-color:var(--gold);background:#fffaf0;transform:translateY(-3px)}
+.toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:18px 0;flex-wrap:wrap}
+.search{flex:1;min-width:220px;position:relative}.search input{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 42px 13px 14px;outline:none}.search input:focus{border-color:var(--purple)}
+.search:before{content:"⌕";position:absolute;right:15px;top:7px;font-size:25px;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 14px;color:#51465e}.filter.active{background:var(--deep);color:#fff;border-color:var(--deep)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:.2s;display:flex;flex-direction:column}
+.product:hover{transform:translateY(-4px);box-shadow:0 16px 38px #32105f1c}
+.product-img{height:230px;background:#f0ebf5;position:relative;overflow:hidden}
+.product-img img{width:100%;height:100%;object-fit:cover;display:block;transition:.4s}.product:hover .product-img img{transform:scale(1.04)}
+.tag{position:absolute;top:12px;right:12px;background:#fff;color:var(--purple);padding:6px 9px;border-radius:8px;font-size:11px;font-weight:bold}
+.product-info{padding:15px;display:flex;flex-direction:column;flex:1}.product-info h3{margin:0 0 8px;font-size:16px}.desc{font-size:12px;color:var(--muted);margin:0 0 12px}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:auto;gap:8px}.price{color:var(--purple);font-weight:900;font-size:16px}.price small{font-size:11px;color:var(--muted);font-weight:normal}
+.add{border:0;border-radius:10px;background:#f1eafa;color:var(--deep);padding:10px 12px;font-weight:bold}.add:hover{background:var(--purple);color:#fff}
+.empty{grid-column:1/-1;text-align:center;background:#fff;border:1px dashed #d9cce8;border-radius:16px;padding:35px;color:var(--muted)}
+.about{background:linear-gradient(135deg,#f1eafa,#fff8e9);border-radius:22px;padding:28px;display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:center}
+.about h2{color:var(--deep);margin-top:0}.about p{line-height:1.9;color:#665b70}.features{display:grid;grid-template-columns:1fr 1fr;gap:12px}.feature{background:#fff;border-radius:13px;padding:15px;font-size:13px;color:var(--deep);font-weight:bold}
+footer{background:var(--deep);color:#eee4fa;margin-top:55px;padding:35px 20px}.footer-inner{max-width:1180px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.footer-inner p{color:#cfc1df;font-size:13px;line-height:1.8}.footer-inner a{color:#f0ce87;text-decoration:none}
+.overlay{position:fixed;inset:0;background:#160b25a8;z-index:40;display:none;justify-content:flex-start}.overlay.show{display:flex}
+.drawer{background:#fff;width:min(460px,100%);height:100%;padding:22px;overflow:auto;box-shadow:10px 0 35px #0002;animation:slide .22s ease}
+@keyframes slide{from{transform:translateX(35px);opacity:.7}to{transform:none;opacity:1}}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.drawer-head h2{margin:0;color:var(--deep)}
+.close{border:0;background:#f2edf7;color:var(--deep);border-radius:10px;width:38px;height:38px;font-size:22px}
+.cart-list{padding:10px 0}.cart-item{display:grid;grid-template-columns:68px 1fr auto;gap:12px;align-items:center;border-bottom:1px solid var(--line);padding:13px 0}
+.cart-item img{width:68px;height:75px;object-fit:cover;border-radius:10px}.cart-item h4{margin:0 0 6px;font-size:14px}.cart-item small{color:var(--purple);font-weight:bold}
+.qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qty button{width:25px;height:25px;border:1px solid var(--line);background:#fff;border-radius:7px}
+.remove{border:0;background:none;color:#a34b61;font-size:12px;margin-top:6px}
+.total{border-top:1px solid var(--line);padding-top:15px;display:flex;justify-content:space-between;font-weight:bold;color:var(--deep);font-size:18px}
+.checkout{width:100%;margin-top:16px}.hint{font-size:11px;color:var(--muted);line-height:1.7;margin-top:12px}
+.formrow{margin:13px 0}.formrow label{display:block;font-size:13px;margin-bottom:7px;color:#51465e}.formrow input,.formrow textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;outline:none}.formrow input:focus,.formrow textarea:focus{border-color:var(--purple)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--deep);color:#fff;padding:12px 18px;border-radius:12px;opacity:0;pointer-events:none;z-index:70;transition:.25s;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.products{grid-template-columns:repeat(3,1fr)}.categories{grid-template-columns:repeat(3,1fr)}.navlinks{gap:10px}}
+@media(max-width:650px){.nav{padding:11px 14px}.brand{font-size:18px}.navlinks{display:none}.menu-btn{display:inline-block}.hero{margin-top:15px;padding:0 12px}.hero-inner{min-height:330px;border-radius:20px;background-position:58% center}.section{padding:0 13px;margin:38px auto}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.product-img{height:190px}.product-info{padding:11px}.product-info h3{font-size:14px}.desc{font-size:11px}.price{font-size:14px}.add{padding:9px;font-size:12px}.categories{gap:9px}.cat{padding:14px 6px;font-size:12px}.cat span{font-size:24px}.about{grid-template-columns:1fr;padding:21px}.section-head h2{font-size:21px}}
+@media(max-width:380px){.products{grid-template-columns:1fr 1fr}.product-img{height:160px}.nav-actions .iconbtn{padding:9px}}
+</style>
 </head>
 <body>
-  <header>
-    <h1>ركن الأناقة</h1>
-    <div class="header-circles">
-      <button class="circle-action-btn" type="button" onclick="openCatsModal()" aria-label="الأقسام">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7"></rect>
-          <rect x="14" y="3" width="7" height="7"></rect>
-          <rect x="14" y="14" width="7" height="7"></rect>
-          <rect x="3" y="14" width="7" height="7"></rect>
-        </svg>
-        <span>الأقسام</span>
-      </button>
-
-      <button class="circle-action-btn" type="button" onclick="openCart()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="9" cy="21" r="1"></circle>
-          <circle cx="20" cy="21" r="1"></circle>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-        </svg>
-        <span>السلة ( <span id="cart-count">0</span> )</span>
-      </button>
-    </div>
-  </header>
-
-  <main class="container">
-    <section class="welcome-card">
-      <div class="welcome-top">
-        <div>
-          <h2 class="welcome-heading">أهلاً بك في ركن الأناقة ✨</h2>
-          <p class="welcome-desc">
-            اختر القسم لعرض منتجاته مباشرة، وحدد اللون المناسب لكل منتج ثم أضفه إلى السلة للدفع عبر عملة Pi.
-          </p>
-        </div>
-
-        <div class="customer-badge-box">
-          <div class="customer-label">عزيزي الزبون</div>
-          <div class="shop-icon-box">
-            <svg width="44" height="44" viewBox="0 0 64 64" fill="none">
-              <path d="M10 24L15 12H49L54 24" stroke="#0284c7" stroke-width="3.2" stroke-linejoin="round"/>
-              <path d="M10 24C10 29 14 32 18 32C22 32 25 29 25 24C25 29 28 32 32 32C36 32 39 29 39 24C39 29 42 32 46 32C50 32 54 29 54 24H10Z" fill="#0284c7"/>
-              <path d="M14 32V52H50V32" stroke="#0369a1" stroke-width="3.2" stroke-linejoin="round"/>
-              <rect x="26" y="40" width="12" height="12" rx="2" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="pi-alert-box">
-        تحقيق الدفع عملة بأي تصل للمحفظه قبل التسليم
-      </div>
-    </section>
-
-    <div class="section-head" id="products-section-head">
-      <h2 id="active-section-title">جميع المنتجات</h2>
-      <span id="product-count">5 منتجات</span>
-    </div>
-
-    <section class="showcase-card" id="showcase-card">
-      <div class="panel-top">
-        <span class="badge" id="item-badge">الأكثر طلباً</span>
-        <span class="cat-tag" id="item-cat-label">ملابس رجالية</span>
-      </div>
-
-      <div class="viewer-row">
-        <button class="arrow-btn" id="right-arrow" type="button" aria-label="السابق">&lt;</button>
-        <div class="media-stage" id="media-stage"></div>
-        <button class="arrow-btn" id="left-arrow" type="button" aria-label="التالي">&gt;</button>
-      </div>
-
-      <div class="shape-caption" id="shape-caption">شكل 1 من 5: تشكيلة بدلات ومعاطف كلاسيكية</div>
-
-      <div class="product-meta">
-        <span class="product-price" id="item-price">2.5 Pi</span>
-        <button class="add-btn" id="add-current-btn" type="button">أضف للسلة</button>
-      </div>
-
-      <div class="color-bar">
-        <div class="color-bar-header">
-          <span class="color-bar-title">ألوان هذا المنتج (10 ألوان):</span>
-          <span class="selected-color-badge" id="selected-color-text">اللون: سمائي</span>
-        </div>
-        <div class="color-buttons" id="color-buttons">
-          <button class="color-btn active" type="button" data-theme="sky" data-name="سمائي">
-            <span class="color-dot" style="background:#0284c7;"></span> سمائي
-          </button>
-          <button class="color-btn" type="button" data-theme="purple" data-name="بنفسجي">
-            <span class="color-dot" style="background:#7e22ce;"></span> بنفسجي
-          </button>
-          <button class="color-btn" type="button" data-theme="pink" data-name="وردي">
-            <span class="color-dot" style="background:#db2777;"></span> وردي
-          </button>
-          <button class="color-btn" type="button" data-theme="green" data-name="أخضر">
-            <span class="color-dot" style="background:#059669;"></span> أخضر
-          </button>
-          <button class="color-btn" type="button" data-theme="gold" data-name="ذهبي">
-            <span class="color-dot" style="background:#d97706;"></span> ذهبي
-          </button>
-          <button class="color-btn" type="button" data-theme="slate" data-name="رمادي">
-            <span class="color-dot" style="background:#475569;"></span> رمادي
-          </button>
-          <button class="color-btn" type="button" data-theme="red" data-name="أحمر">
-            <span class="color-dot" style="background:#dc2626;"></span> أحمر
-          </button>
-          <button class="color-btn" type="button" data-theme="royal" data-name="أزرق ملكي">
-            <span class="color-dot" style="background:#1d4ed8;"></span> أزرق ملكي
-          </button>
-          <button class="color-btn" type="button" data-theme="teal" data-name="تركوازي">
-            <span class="color-dot" style="background:#0d9488;"></span> تركوازي
-          </button>
-          <button class="color-btn" type="button" data-theme="brown" data-name="بني">
-            <span class="color-dot" style="background:#78350f;"></span> بني
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <footer>
-      <div>عزيزي الزبون — تحقيق الدفع عملة بأي تصل للمحفظه قبل التسليم</div>
-      <div>جميع الحقوق محفوظة لمتجر ركن الأناقة © 2026</div>
-    </footer>
-  </main>
-
-  <div class="modal-backdrop" id="cats-backdrop" onclick="handleCatsBackdropClick(event)">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>اختر القسم</h3>
-        <button class="close-btn" type="button" onclick="closeCatsModal()">✕</button>
-      </div>
-      <div class="modal-cat-list">
-        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('all')">الكل</button>
-        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('men')">ملابس رجالية</button>
-        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('women')">ملابس نسائية</button>
-        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('kids')">ملابس أطفال</button>
-        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('accessories')">إكسسوارات</button>
-        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('perfumes')">عطور</button>
-      </div>
-    </div>
+<div class="topbar">✨ أناقتك تبدأ من هنا — تسوّق بسهولة من ركن الأناقة</div>
+<header>
+ <nav class="nav">
+  <a class="brand" href="#"><span class="logo">ر</span><span>ركن الأناقة</span></a>
+  <div class="navlinks"><a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">المنتجات</a><a href="#about">من نحن</a></div>
+  <div class="nav-actions">
+   <button class="iconbtn menu-btn" onclick="document.getElementById('categories').scrollIntoView()">☰</button>
+   <button class="iconbtn" onclick="openCart()">🛒 السلة <span class="count" id="cartCount">0</span></button>
   </div>
+ </nav>
+</header>
+<main>
+<section class="hero" id="home"><div class="hero-inner"><div class="hero-copy">
+ <div class="eyebrow">WELCOME TO RUKN ALANAQA</div>
+ <h1>أناقة تليق بك<br>في كل وقت</h1>
+ <p>اكتشف تشكيلتنا المختارة من الأزياء والإكسسوارات، واجعل إطلالتك تحكي ذوقك.</p>
+ <a class="btn btn-gold" href="#products">تسوّق الآن ←</a>
+</div></div></section>
+<section class="section" id="categories">
+ <div class="section-head"><div><h2>تسوّق حسب القسم</h2><p>اختر القسم الذي تبحث عنه</p></div></div>
+ <div class="categories">
+  <button class="cat active" data-cat="الكل" onclick="setCategory('الكل')"><span>✦</span>الكل</button>
+  <button class="cat" data-cat="رجالي" onclick="setCategory('رجالي')"><span>👔</span>ملابس رجالية</button>
+  <button class="cat" data-cat="نسائي" onclick="setCategory('نسائي')"><span>👗</span>ملابس نسائية</button>
+  <button class="cat" data-cat="أطفال" onclick="setCategory('أطفال')"><span>🧸</span>ملابس أطفال</button>
+  <button class="cat" data-cat="أحذية" onclick="setCategory('أحذية')"><span>👟</span>أحذية</button>
+  <button class="cat" data-cat="إكسسوارات" onclick="setCategory('إكسسوارات')"><span>⌚</span>إكسسوارات</button>
+ </div>
+</section>
+<section class="section" id="products">
+ <div class="section-head"><div><h2>منتجاتنا</h2><p>اختيارات أنيقة تناسب ذوقك</p></div></div>
+ <div class="toolbar">
+  <div class="search"><input id="searchInput" type="search" placeholder="ابحث عن منتج..." oninput="renderProducts()"></div>
+  <div class="filters"><button class="filter active" onclick="sortProducts('default',this)">الأحدث</button><button class="filter" onclick="sortProducts('low',this)">الأقل سعراً</button><button class="filter" onclick="sortProducts('high',this)">الأعلى سعراً</button></div>
+ </div>
+ <div class="products" id="productGrid"></div>
+</section>
+<section class="section" id="about"><div class="about">
+ <div><h2>مرحباً بك في ركن الأناقة</h2><p>متجرك لاختيار الأزياء والإكسسوارات التي تجمع بين الذوق والجمال. نتطلع إلى تقديم تجربة تسوّق سهلة ومريحة، مع إمكانية إرسال طلبك مباشرة.</p><a href="#products" class="btn btn-purple">اكتشف المنتجات</a></div>
+ <div class="features"><div class="feature">✨ اختيارات أنيقة</div><div class="feature">🛍️ تسوّق سهل</div><div class="feature">📱 مناسب للهاتف</div><div class="feature">💜 نهتم بذوقك</div></div>
+</div></section>
+</main>
+<footer><div class="footer-inner"><div><a class="brand" href="#" style="color:white"><span class="logo">ر</span> ركن الأناقة</a><p>أناقتك عنوانك، واختيارك يبدأ من هنا.</p></div><div><strong>روابط سريعة</strong><p><a href="#home">الرئيسية</a> · <a href="#categories">الأقسام</a> · <a href="#products">المنتجات</a></p><p>© <span id="year"></span> ركن الأناقة — جميع الحقوق محفوظة</p></div></div></footer>
 
-  <div class="modal-backdrop" id="cart-backdrop" onclick="handleBackdropClick(event)">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>سلة المشتريات</h3>
-        <button class="close-btn" type="button" onclick="closeCart()">✕</button>
-      </div>
-
-      <div id="cart-items-container"></div>
-
-      <div class="cart-total-box">
-        <span>المجموع الكلي:</span>
-        <span id="cart-total-pi">0.0 Pi</span
+<div class="overlay" id="cartOverlay" onclick="overlayClose(event)">
+ <aside class="drawer">
+  <div class="drawer-head"><h2>🛒 سلة المشتريات</h2><button class="close" onclick="closeCart()">×</button></div>
+  <div id="cartList" class="cart-list"></div>
+  <div class="total"><span>المجموع</span><span id="cartTotal">0 Pi</span></div>
+  <div class="formrow"><label for="customerName">الاسم</label><input id="customerName" placeholder="اكتب اسمك"></div>
+  <div class="formrow"><label for="customerPhone">رقم الهاتف</label><input id="customerPhone" type="tel" placeholder="07xxxxxxxxx"></div>
+  <div class="formrow"><label for="customerAddress">العنوان وملاحظات الطلب</label><textarea id="customerAddress" rows="2" placeholder="المحافظة، المنطقة، وأي تفاصيل أخرى"></textarea></div>
+  <button class="btn btn-purple checkout" onclick="sendOrder()">إرسال الطلب عبر واتساب</button>
+  <p class="hint">الأسعار المعروضة تجريبية بعملة Pi ويمكن تعديلها من قائمة المنتجات داخل الكود. إرسال الطلب لا يعني إتمام دفع إلكتروني.</p>
+ </aside>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const products = [
+ {id:1,name:"تيشيرت رجالي كلاسيكي",cat:"رجالي",price:2.5,tag:"اختيار مميز",desc:"تصميم عملي لإطلالة يومية",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80"},
+ {id:2,name:"قميص رجالي أنيق",cat:"رجالي",price:3.2,tag:"أنيق",desc:"قميص مناسب للمناسبات والعمل",img:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80"},
+ {id:3,name:"فستان نسائي",cat:"نسائي",price:5.8,tag:"جديد",desc:"إطلالة ناعمة ومميزة",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80"},
+ {id:4,name:"بلوزة نسائية",cat:"نسائي",price:3.7,tag:"مميز",desc:"قطعة جميلة لإطلالتك اليومية",img:"https://images.unsplash.com/photo-1564257577-6a9c3f3f3f3f?auto=format&fit=crop&w=700&q=80"},
+ {id:5,name:"ملابس أطفال",cat:"أطفال",price:2.8,tag:"لطيف",desc:"ملابس مريحة للصغار",img:"https://images.unsplash.com/photo-1519238263530-99b5a4b8b4b5?auto=format&fit=crop&w=700&q=80"},
+ {id:6,name:"حذاء رياضي",cat:"أحذية",price:4.6,tag:"عملي",desc:"راحة وأناقة في كل خطوة",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80"},
+ {id:7,name:"حذاء رجالي",cat:"أحذية",price:5.4,tag:"كلاسيكي",desc:"تصميم أنيق للمناسبات",img:"https://images.unsplash.com/photo-1614252369475-531c9c5e8e1f?auto=format&fit=crop&w=700&q=80"},
+ {id:8,name:"ساعة يد",cat:"إكسسوارات",price:6,tag:"أنيقة",desc:"إضافة راقية لإطلالتك",img:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80"},
+ {id:9,name:"حقيبة نسائية",cat:"إكسسوارات",price:4.4,tag:"مميزة",desc:"حقيبة عملية بتصميم جميل",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80"},
+ {id:10,name:"عطر أنيق",cat:"إكسسوارات",price:5.2,tag:"رائحة مميزة",desc:"لمسة جميلة تكمل أناقتك",img:"https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80"},
+ {id:11,name:"جاكيت رجالي",cat:"رجالي",price:7.2,tag:"إطلالة عصرية",desc:"قطعة مميزة للأجواء الباردة",img:"https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80"},
+ {id:12,name:"نظارة شمسية",cat:"إكسسوارات",price:2.9,tag:"لمسة أناقة",desc:"إكسسوار يكمل إطلالتك",img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80"}
+];
+let activeCategory="الكل", sortMode="default", cart={};
+const money=n=>Number(n).toFixed(2).replace(/\.00$/,"")+" Pi";
+function renderProducts(){
+ let q=document.getElementById("searchInput").value.trim().toLowerCase();
+ let list=products.filter(p=>(activeCategory==="الكل"||p.cat===activeCategory)&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));
+ if(sortMode==="low")list.sort((a,b)=>a.price-b.price);
+ if(sortMode==="high")list.sort((a,b)=>b.price-a.price);
+ const grid=document.getElementById("productGrid");
+ if(!list.length){grid.innerHTML='<div class="empty">لا توجد منتجات مطابقة لبحثك.</div>';return}
+ grid.innerHTML=list.map(p=>`<article class="product"><div class="product-img"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none';this.parentElement.style.background='linear-gradient(135deg,#eee5f8,#f9efd9)';this.parentElement.insertAdjacentHTML('beforeend','<span style=&quot;position:absolute;inset:0;display:grid;place-items:center;font-size:42px&quot;>🛍️</span>')"><span class="tag">${p.tag}</span></div><div class="product-info"><h3>${p.name}</h3><p class="desc">${p.desc}</p><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${p.id})">＋ أضف للسلة</button></div></div></article>`).join("");
+}
+function setCategory(cat){activeCategory=cat;document.querySelectorAll(".cat").forEach(b=>b.classList.toggle("active",b.dataset.cat===cat));renderProducts();document.getElementById("products").scrollIntoView({behavior:"smooth"})}
+function sortProducts(mode,btn){sortMode=mode;document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderProducts()}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();toast("تمت إضافة المنتج إلى السلة")}
+function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];updateCart()}
+function updateCart(){
+ const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById("cartCount").textContent=count;
+ const entries=Object.entries(cart);let total=0;
+ document.getElementById("cartList").innerHTML=entries.length?entries.map(([id,qty])=>{let p=products.find(x=>x.id===Number(id));total+=p.price*qty;return `<div class="cart-item"><img src="${p.img}" alt="${p.name}" onerror="this.style.visibility='hidden'"><div><h4>${p.name}</h4><small>${money(p.price)}</small><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><b>${qty}</b><button onclick="changeQty(${p.id},1)">+</button></div></div><button class="remove" onclick="changeQty(${p.id},-${qty})">حذف</button></div>`}).join(""):'<div class="empty">سلتك فارغة حالياً 🛒<br>أضف بعض المنتجات لتبدأ التسوّق.</div>';
+ document.getElementById("cartTotal").textContent=money(total);
+}
+function openCart(){document.getElementById("cartOverlay").classList.add("show");updateCart()}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("show")}
+function overlayClose(e){if(e.target.id==="cartOverlay")closeCart()}
+function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove("show"),2200)}
+function sendOrder(){
+ const entries=Object.entries(cart);if(!entries.length){toast("السلة فارغة، أضف منتجاً أولاً");return}
+ const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim();
+ if(!name||!phone||!address){toast("يرجى ملء الاسم والهاتف والعنوان");return}
+ let total=0,lines=entries.map(([id,qty])=>{let p=products.find(x=>x.id===Number(id));total+=p.price*qty;return `- ${p.name} × ${qty} = ${money(p.price*qty)}`});
+ const message=`طلب جديد من متجر ركن الأناقة%0Aالاسم: ${encodeURIComponent(name)}%0Aالهاتف: ${encodeURIComponent(phone)}%0Aالعنوان: ${encodeURIComponent(address)}%0A%0Aالمنتجات:%0A${encodeURIComponent(lines.join("\n"))}%0A%0Aالمجموع: ${encodeURIComponent(money(total))}`;
+ // استبدل الرقم التالي برقم واتسابك مع رمز الدولة، من دون علامة + أو أصفار البداية.
+ const whatsappNumber="9647XXXXXXXXX";
+ if(whatsappNumber.includes("X")){toast("قبل استقبال الطلبات، ضع رقم واتسابك داخل الكود");return}
+ window.open(`https://wa.me/${whatsappNumber}?text=${message}`,"_blank");
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+renderProducts();updateCart();
+</script>
+</body>
+</html>
