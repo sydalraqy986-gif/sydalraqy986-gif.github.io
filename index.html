@@ -37,7 +37,6 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
       box-shadow: 0 4px 16px var(--shadow-primary);
       position: sticky;
       top: 0;
@@ -45,21 +44,14 @@
     }
 
     header h1 {
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 800;
     }
 
-    .header-circles {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
-    }
-
-    .circle-action-btn {
-      width: 78px;
+    .cart-circle {
+      min-width: 78px;
       height: 78px;
-      padding: 6px 8px;
+      padding: 6px 10px;
       border-radius: 50%;
       background: #ffffff;
       color: var(--primary-dark);
@@ -68,9 +60,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       font-weight: 800;
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
       cursor: pointer;
       flex-shrink: 0;
@@ -93,18 +85,10 @@
 
     .welcome-top {
       display: flex;
-      flex-direction: column;
-      align-items: stretch;
+      justify-content: space-between;
+      align-items: flex-start;
       gap: 14px;
       margin-bottom: 14px;
-    }
-
-    @media (min-width: 640px) {
-      .welcome-top {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: flex-start;
-      }
     }
 
     .welcome-heading {
@@ -124,22 +108,10 @@
 
     .customer-badge-box {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--soft-bg);
-      padding: 10px 14px;
-      border-radius: 18px;
+      gap: 8px;
       flex-shrink: 0;
-    }
-
-    @media (min-width: 640px) {
-      .customer-badge-box {
-        flex-direction: column;
-        justify-content: center;
-        background: transparent;
-        padding: 0;
-      }
     }
 
     .customer-label {
@@ -151,15 +123,14 @@
     }
 
     .shop-icon-box {
-      width: 64px;
-      height: 64px;
-      border-radius: 18px;
+      width: 74px;
+      height: 74px;
+      border-radius: 20px;
       background: var(--soft-bg);
       border: 2px solid var(--border-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
     }
 
     .pi-alert-box {
@@ -171,6 +142,72 @@
       font-size: 1.08rem;
       font-weight: 800;
       line-height: 1.65;
+    }
+
+    .horizontal-filters {
+      display: flex;
+      flex-direction: row;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 14px;
+      scrollbar-width: thin;
+    }
+
+    .cat-pill-btn {
+      border: none;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.08);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .cat-pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .quick-cats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .quick-cat-card {
+      background: #ffffff;
+      border: 2px solid transparent;
+      border-radius: 18px;
+      padding: 14px 12px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.07);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .quick-cat-card.active {
+      border-color: var(--primary);
+      background: var(--soft-bg);
+    }
+
+    .quick-cat-title {
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .quick-cat-sub {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
     }
 
     .section-head {
@@ -268,15 +305,11 @@
       background: #ffffff;
       border: 1px solid var(--border-soft);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 16px;
       overflow: hidden;
       position: relative;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
-      text-align: center;
     }
 
     .media-stage img {
@@ -284,30 +317,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      border-radius: 12px;
-    }
-
-    .placeholder-art {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      color: var(--primary-dark);
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-
-    .placeholder-swatch {
-      width: 84px;
-      height: 84px;
-      border-radius: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffffff;
-      font-size: 2rem;
-      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
     }
 
     .shape-caption {
@@ -370,7 +379,6 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
 
     .color-bar-title {
@@ -397,6 +405,9 @@
     @media (min-width: 600px) {
       .color-buttons {
         grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .quick-cats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
     }
 
@@ -440,7 +451,7 @@
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
 
-    .modal-backdrop {
+    .cart-modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.55);
@@ -451,11 +462,11 @@
       z-index: 50;
     }
 
-    .modal-backdrop.open {
+    .cart-modal-backdrop.open {
       display: flex;
     }
 
-    .modal-card {
+    .cart-modal {
       width: 100%;
       max-width: 480px;
       background: #ffffff;
@@ -466,7 +477,7 @@
       overflow-y: auto;
     }
 
-    .modal-header {
+    .cart-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -475,7 +486,7 @@
       border-bottom: 1px solid #e2e8f0;
     }
 
-    .modal-header h3 {
+    .cart-header h3 {
       font-size: 1.25rem;
       font-weight: 800;
       color: var(--primary-dark);
@@ -489,23 +500,6 @@
       height: 34px;
       border-radius: 50%;
       font-weight: 800;
-      cursor: pointer;
-    }
-
-    .modal-cat-list {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .modal-cat-btn {
-      border: 2px solid var(--border-soft);
-      background: var(--soft-bg);
-      color: var(--primary-dark);
-      padding: 12px 10px;
-      border-radius: 14px;
-      font-weight: 800;
-      font-size: 0.92rem;
       cursor: pointer;
     }
 
@@ -592,26 +586,14 @@
 <body>
   <header>
     <h1>ركن الأناقة</h1>
-    <div class="header-circles">
-      <button class="circle-action-btn" type="button" onclick="openCatsModal()" aria-label="الأقسام">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="3" width="7" height="7"></rect>
-          <rect x="14" y="3" width="7" height="7"></rect>
-          <rect x="14" y="14" width="7" height="7"></rect>
-          <rect x="3" y="14" width="7" height="7"></rect>
-        </svg>
-        <span>الأقسام</span>
-      </button>
-
-      <button class="circle-action-btn" type="button" onclick="openCart()">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="9" cy="21" r="1"></circle>
-          <circle cx="20" cy="21" r="1"></circle>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-        </svg>
-        <span>السلة ( <span id="cart-count">0</span> )</span>
-      </button>
-    </div>
+    <button class="cart-circle" type="button" onclick="openCart()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span>السلة ( <span id="cart-count">0</span> )</span>
+    </button>
   </header>
 
   <main class="container">
@@ -642,9 +624,36 @@
       </div>
     </section>
 
+    <div class="horizontal-filters" id="horizontal-filters">
+      <button class="cat-pill-btn active" type="button" data-cat="all" onclick="selectCategory('all', true)">الكل</button>
+      <button class="cat-pill-btn" type="button" data-cat="men" onclick="selectCategory('men', true)">ملابس رجالية</button>
+      <button class="cat-pill-btn" type="button" data-cat="women" onclick="selectCategory('women', true)">ملابس نسائية</button>
+      <button class="cat-pill-btn" type="button" data-cat="accessories" onclick="selectCategory('accessories', true)">إكسسوارات</button>
+      <button class="cat-pill-btn" type="button" data-cat="perfumes" onclick="selectCategory('perfumes', true)">عطور</button>
+    </div>
+
+    <div class="quick-cats-grid" id="quick-cats-grid">
+      <button class="quick-cat-card" type="button" data-cat="men" onclick="selectCategory('men', true)">
+        <div class="quick-cat-title">ملابس رجالية</div>
+        <div class="quick-cat-sub">بدلات ومعاطف وطقم كتان</div>
+      </button>
+      <button class="quick-cat-card" type="button" data-cat="women" onclick="selectCategory('women', true)">
+        <div class="quick-cat-title">ملابس نسائية</div>
+        <div class="quick-cat-sub">معطف وجاكيت رسمي أنيق</div>
+      </button>
+      <button class="quick-cat-card" type="button" data-cat="accessories" onclick="selectCategory('accessories', true)">
+        <div class="quick-cat-title">إكسسوارات</div>
+        <div class="quick-cat-sub">ساعة يد جلدية كلاسيكية</div>
+      </button>
+      <button class="quick-cat-card" type="button" data-cat="perfumes" onclick="selectCategory('perfumes', true)">
+        <div class="quick-cat-title">عطور</div>
+        <div class="quick-cat-sub">عطر عود ملكي - ركن الأناقة</div>
+      </button>
+    </div>
+
     <div class="section-head" id="products-section-head">
       <h2 id="active-section-title">جميع المنتجات</h2>
-      <span id="product-count">5 منتجات</span>
+      <span id="product-count">4 منتجات</span>
     </div>
 
     <section class="showcase-card" id="showcase-card">
@@ -659,7 +668,7 @@
         <button class="arrow-btn" id="left-arrow" type="button" aria-label="التالي">&gt;</button>
       </div>
 
-      <div class="shape-caption" id="shape-caption">شكل 1 من 5: تشكيلة بدلات ومعاطف كلاسيكية</div>
+      <div class="shape-caption" id="shape-caption">شكل 1 من 4: تشكيلة بدلات ومعاطف كلاسيكية</div>
 
       <div class="product-meta">
         <span class="product-price" id="item-price">2.5 Pi</span>
@@ -712,32 +721,13 @@
     </footer>
   </main>
 
-  <div class="modal-backdrop" id="cats-backdrop" onclick="handleCatsBackdropClick(event)">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>اختر القسم</h3>
-        <button class="close-btn" type="button" onclick="closeCatsModal()">✕</button>
-      </div>
-      <div class="modal-cat-list">
-        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('all')">الكل</button>
-        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('men')">ملابس رجالية</button>
-        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('women')">ملابس نسائية</button>
-        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('kids')">ملابس أطفال</button>
-        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('accessories')">إكسسوارات</button>
-        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('perfumes')">عطور</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="cart-backdrop" onclick="handleBackdropClick(event)">
-    <div class="modal-card">
-      <div class="modal-header">
+  <div class="cart-modal-backdrop" id="cart-backdrop" onclick="handleBackdropClick(event)">
+    <div class="cart-modal">
+      <div class="cart-header">
         <h3>سلة المشتريات</h3>
         <button class="close-btn" type="button" onclick="closeCart()">✕</button>
       </div>
 
       <div id="cart-items-container"></div>
 
-      <div class="cart-total-box">
-        <span>المجموع الكلي:</span>
-        <span id="cart-total-pi">0.0 Pi</span
+      <div class
