@@ -37,6 +37,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       box-shadow: 0 4px 16px var(--shadow-primary);
       position: sticky;
       top: 0;
@@ -44,14 +45,21 @@
     }
 
     header h1 {
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 800;
     }
 
-    .cart-circle {
-      min-width: 78px;
+    .header-circles {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .circle-action-btn {
+      width: 78px;
       height: 78px;
-      padding: 6px 10px;
+      padding: 6px 8px;
       border-radius: 50%;
       background: #ffffff;
       color: var(--primary-dark);
@@ -60,9 +68,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
       cursor: pointer;
       flex-shrink: 0;
@@ -501,7 +509,7 @@
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
 
-    .cart-modal-backdrop {
+    .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.55);
@@ -512,11 +520,11 @@
       z-index: 50;
     }
 
-    .cart-modal-backdrop.open {
+    .modal-backdrop.open {
       display: flex;
     }
 
-    .cart-modal {
+    .modal-card {
       width: 100%;
       max-width: 480px;
       background: #ffffff;
@@ -527,7 +535,7 @@
       overflow-y: auto;
     }
 
-    .cart-header {
+    .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -536,7 +544,7 @@
       border-bottom: 1px solid #e2e8f0;
     }
 
-    .cart-header h3 {
+    .modal-header h3 {
       font-size: 1.25rem;
       font-weight: 800;
       color: var(--primary-dark);
@@ -550,6 +558,23 @@
       height: 34px;
       border-radius: 50%;
       font-weight: 800;
+      cursor: pointer;
+    }
+
+    .modal-cat-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .modal-cat-btn {
+      border: 2px solid var(--border-soft);
+      background: var(--soft-bg);
+      color: var(--primary-dark);
+      padding: 12px 10px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
       cursor: pointer;
     }
 
@@ -636,14 +661,26 @@
 <body>
   <header>
     <h1>ركن الأناقة</h1>
-    <button class="cart-circle" type="button" onclick="openCart()">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="9" cy="21" r="1"></circle>
-        <circle cx="20" cy="21" r="1"></circle>
-        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-      </svg>
-      <span>السلة ( <span id="cart-count">0</span> )</span>
-    </button>
+    <div class="header-circles">
+      <button class="circle-action-btn" type="button" onclick="openCatsModal()" aria-label="الأقسام">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>الأقسام</span>
+      </button>
+
+      <button class="circle-action-btn" type="button" onclick="openCart()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span>السلة ( <span id="cart-count">0</span> )</span>
+      </button>
+    </div>
   </header>
 
   <main class="container">
@@ -776,9 +813,26 @@
     </footer>
   </main>
 
-  <div class="cart-modal-backdrop" id="cart-backdrop" onclick="handleBackdropClick(event)">
-    <div class="cart-modal">
-      <div class="cart-header">
+  <div class="modal-backdrop" id="cats-backdrop" onclick="handleCatsBackdropClick(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>اختر القسم</h3>
+        <button class="close-btn" type="button" onclick="closeCatsModal()">✕</button>
+      </div>
+      <div class="modal-cat-list">
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('all')">الكل</button>
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('men')">ملابس رجالية</button>
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('women')">ملابس نسائية</button>
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('kids')">ملابس أطفال</button>
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('accessories')">إكسسوارات</button>
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('perfumes')">عطور</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cart-backdrop" onclick="handleBackdropClick(event)">
+    <div class="modal-card">
+      <div class="modal-header">
         <h3>سلة المشتريات</h3>
         <button class="close-btn" type="button" onclick="closeCart()">✕</button>
       </div>
@@ -882,6 +936,25 @@
       if (scrollToSection) {
         document.getElementById("products-section-head").scrollIntoView({ behavior: "smooth", block: "start" });
       }
+    }
+
+    function openCatsModal() {
+      document.getElementById("cats-backdrop").classList.add("open");
+    }
+
+    function closeCatsModal() {
+      document.getElementById("cats-backdrop").classList.remove("open");
+    }
+
+    function handleCatsBackdropClick(event) {
+      if (event.target.id === "cats-backdrop") {
+        closeCatsModal();
+      }
+    }
+
+    function chooseCatFromModal(cat) {
+      closeCatsModal();
+      selectCategory(cat, true);
     }
 
     function renderPlaceholder(stage, item, activeTheme) {
