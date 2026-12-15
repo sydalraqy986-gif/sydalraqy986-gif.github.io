@@ -451,6 +451,7 @@
       <button class="filter-btn active" data-cat="all" type="button">الكل</button>
       <button class="filter-btn" data-cat="men" type="button">ملابس رجالية</button>
       <button class="filter-btn" data-cat="women" type="button">ملابس نسائية</button>
+      <button class="filter-btn" data-cat="kids" type="button">ملابس أطفال</button>
       <button class="filter-btn" data-cat="underwear" type="button">ملابس داخلية</button>
       <button class="filter-btn" data-cat="perfumes" type="button">عطور</button>
       <button class="filter-btn" data-cat="accessories" type="button">إكسسوارات</button>
@@ -504,59 +505,85 @@
     const ITEMS = [
       {
         id: 1,
-        title: "منتج رجالي أنيق 1",
+        title: "بليزر رجالي أنيق",
         category: "men",
-        price: 15,
+        price: 16,
         image: "1797236100601.jpg",
-        description: "تصميم عملي وأنيق للاستخدام اليومي.",
+        description: "تصميم رسمي وأنيق يناسب الإطلالات اليومية والمناسبات.",
         colors: [
+          { name: "بيج", hex: "#d6c7b2" },
           { name: "كحلي", hex: "#1e3a8a" },
-          { name: "أسود", hex: "#0f172a" },
-          { name: "رمادي", hex: "#64748b" }
+          { name: "أسود", hex: "#0f172a" }
         ]
       },
       {
         id: 2,
-        title: "منتج رجالي أنيق 2",
+        title: "حذاء رجالي كلاسيكي",
         category: "men",
-        price: 12,
+        price: 14,
         image: "1797236110605.jpg",
-        description: "إطلالة متينة ومريحة طوال اليوم.",
+        description: "حذاء جلدي أنيق ومريح للاستخدام اليومي.",
         colors: [
-          { name: "أسود", hex: "#1e293b" },
           { name: "بني", hex: "#78350f" },
-          { name: "أبيض", hex: "#f8fafc" }
+          { name: "أسود", hex: "#1e293b" },
+          { name: "رمادي", hex: "#64748b" }
         ]
       },
       {
         id: 3,
-        title: "منتج نسائي أنيق 1",
+        title: "حذاء نسائي بكعب أنيق",
         category: "women",
-        price: 10,
+        price: 12,
         image: "1797149223084.jpg",
-        description: "تصميم أنيق ومريح مناسب للإطلالات اليومية.",
+        description: "تصميم نسائي راقٍ يجمع بين الأناقة والراحة.",
         colors: [
-          { name: "بنفسجي", hex: "#7e22ce" },
+          { name: "أخضر زمردي", hex: "#065f46" },
+          { name: "وردي هادئ", hex: "#fbcfe8" },
+          { name: "ذهبي فاتح", hex: "#e7d3b5" }
+        ]
+      },
+      {
+        id: 4,
+        title: "إطلالة نسائية عصرية",
+        category: "women",
+        price: 15,
+        image: "1797149233449.jpg",
+        description: "قطعة أنيقة ومريحة تناسب مختلف الأوقات.",
+        colors: [
+          { name: "بنفسجي", hex: "#6b21a8" },
           { name: "وردي داكن", hex: "#be185d" },
           { name: "أبيض", hex: "#f8fafc" }
         ]
       },
       {
-        id: 4,
-        title: "منتج نسائي أنيق 2",
-        category: "women",
-        price: 14,
-        image: "1797149233449.jpg",
-        description: "خامة لطيفة وقصّة عملية تناسب مختلف الأوقات.",
+        id: 5,
+        title: "طقم ملابس أطفال ولادي",
+        category: "kids",
+        price: 10,
+        image: "1797149242471.jpg",
+        description: "طقم أطفال أنيق ومريح مع قميص ومعطف كحلي.",
         colors: [
-          { name: "أسود", hex: "#1e293b" },
-          { name: "بنفسجي", hex: "#6b21a8" },
-          { name: "رمادي", hex: "#94a3b8" }
+          { name: "كحلي", hex: "#1e3a8a" },
+          { name: "بيج", hex: "#d6c7b2" },
+          { name: "أزرق سماوي", hex: "#93c5fd" }
         ]
       },
       {
-        id: 5,
-        title: "طقم ملابس داخلية مريح 1",
+        id: 6,
+        title: "فستان أطفال بناتي أنيق",
+        category: "kids",
+        price: 11,
+        image: "1797149286544.jpg",
+        description: "فستان أطفال ناعم بتطريز جميل ومريح للحركة.",
+        colors: [
+          { name: "وردي", hex: "#f472b6" },
+          { name: "أبيض", hex: "#f8fafc" },
+          { name: "بنفسجي", hex: "#7e22ce" }
+        ]
+      },
+      {
+        id: 7,
+        title: "طقم ملابس داخلية قطني 1",
         category: "underwear",
         price: 6,
         image: "1797149242471.jpg",
@@ -568,8 +595,8 @@
         ]
       },
       {
-        id: 6,
-        title: "طقم ملابس داخلية مريح 2",
+        id: 8,
+        title: "طقم ملابس داخلية قطني 2",
         category: "underwear",
         price: 8,
         image: "1797149286544.jpg",
@@ -577,48 +604,30 @@
         colors: DEFAULT_COLORS
       },
       {
-        id: 7,
-        title: "عطر فاخر 1",
+        id: 9,
+        title: "عطر عود ملكي فاخر",
         category: "perfumes",
-        price: 11,
-        image: "1797149223084.jpg",
-        description: "رائحة جذابة وثبات يدوم لفترات طويلة.",
+        price: 13,
+        image: "1797229140129.jpg",
+        description: "عطر شرقي فاخر برائحة مميزة وثبات طويل.",
         colors: [
-          { name: "بنفسجي ملكي", hex: "#581c87" },
           { name: "عنبر ذهبي", hex: "#b45309" },
+          { name: "بنفسجي ملكي", hex: "#581c87" },
           { name: "أبيض نقي", hex: "#f8fafc" }
         ]
       },
       {
-        id: 8,
-        title: "عطر فاخر 2",
-        category: "perfumes",
-        price: 13,
-        image: "1797149233449.jpg",
-        description: "مزيج عطري أنيق مناسب للاستخدام اليومي والمناسبات.",
-        colors: DEFAULT_COLORS
-      },
-      {
-        id: 9,
-        title: "إكسسوار أنيق 1",
-        category: "accessories",
-        price: 7,
-        image: "1797229140129.jpg",
-        description: "إكسسوار أنيق يكمل إطلالتك اليومية والمناسبات.",
-        colors: [
-          { name: "ذهبي", hex: "#d97706" },
-          { name: "فضي", hex: "#cbd5e1" },
-          { name: "أسود", hex: "#1e293b" }
-        ]
-      },
-      {
         id: 10,
-        title: "إكسسوار أنيق 2",
+        title: "ساعة يد أنيقة",
         category: "accessories",
         price: 9,
         image: "1797229148356.jpg",
-        description: "تصميم عصري عملي سهل التنسيق.",
-        colors: DEFAULT_COLORS
+        description: "ساعة يد عصرية بسوار جلدي أسود وإطار معدني.",
+        colors: [
+          { name: "أسود", hex: "#1e293b" },
+          { name: "فضي", hex: "#cbd5e1" },
+          { name: "ذهبي", hex: "#d97706" }
+        ]
       }
     ];
 
@@ -626,6 +635,7 @@
       all: "جميع المنتجات",
       men: "ملابس رجالية",
       women: "ملابس نسائية",
+      kids: "ملابس أطفال",
       underwear: "ملابس داخلية",
       perfumes: "عطور",
       accessories: "إكسسوارات"
