@@ -502,15 +502,15 @@
       { name: "أبيض", hex: "#f8fafc" }
     ];
 
-    // الخطوة 1: تثبيت الملابس الرجالية في قسم الرجال فقط
+    // قسم الرجال فقط: بدّل قيمة image إلى اسم ملف صورة الملابس الرجالية الحقيقي في المستودع
     const ITEMS = [
       {
         id: 1,
         title: "بليزر رجالي أنيق",
         category: "men",
         price: 16,
-        image: "1797236100601.jpg",
-        description: "بليزر رجالي بقصّة رسمية أنيقة ومناسبة للاستخدام اليومي.",
+        image: "men-blazer.jpg",
+        description: "بليزر رجالي أنيق بقصّة رسمية مريحة ومناسبة للدوام والمناسبات.",
         colors: [
           { name: "بيج", hex: "#d6c7b2" },
           { name: "كحلي", hex: "#1e3a8a" },
@@ -522,8 +522,8 @@
         title: "معطف رجالي كلاسيكي",
         category: "men",
         price: 18,
-        image: "1797236110605.jpg",
-        description: "معطف رجالي أنيق بخامة مريحة وإطلالة مرتبة.",
+        image: "men-coat.jpg",
+        description: "معطف رجالي راقٍ بخامة متينة وإطلالة مرتبة.",
         colors: [
           { name: "رملي", hex: "#c2a878" },
           { name: "بني داكن", hex: "#5c2d16" },
@@ -535,7 +535,7 @@
         title: "فستان نسائي أنيق",
         category: "women",
         price: 15,
-        image: "1797149223084.jpg",
+        image: "women-dress.jpg",
         description: "إطلالة نسائية راقية وخفيفة تناسب مختلف الأوقات.",
         colors: [
           { name: "بنفسجي", hex: "#7e22ce" },
@@ -548,7 +548,7 @@
         title: "حذاء نسائي بكعب أنيق",
         category: "women",
         price: 12,
-        image: "1797149233449.jpg",
+        image: "women-heels.jpg",
         description: "حذاء نسائي بكعب مريح وتصميم أنيق للطلعات والمناسبات.",
         colors: [
           { name: "أخضر زمردي", hex: "#065f46" },
@@ -561,8 +561,8 @@
         title: "طقم ملابس أطفال ولادي",
         category: "kids",
         price: 10,
-        image: "1797149242471.jpg",
-        description: "طقم أطفال ولادي أنيق مع قميص ومعطف كحلي مريح.",
+        image: "kids-boy.jpg",
+        description: "طقم أطفال ولادي أنيق ومريح للاستخدام اليومي.",
         colors: [
           { name: "كحلي", hex: "#1e3a8a" },
           { name: "بيج", hex: "#d6c7b2" },
@@ -574,7 +574,7 @@
         title: "فستان أطفال بناتي أنيق",
         category: "kids",
         price: 11,
-        image: "1797149286544.jpg",
+        image: "kids-girl.jpg",
         description: "فستان بناتي ناعم بتطريز جميل وخامة مريحة للأطفال.",
         colors: [
           { name: "وردي", hex: "#f472b6" },
@@ -609,7 +609,7 @@
         title: "عطر عود ملكي فاخر",
         category: "perfumes",
         price: 13,
-        image: "1797229140129.jpg",
+        image: "perfume-oud.jpg",
         description: "عطر شرقي فاخر برائحة مميزة وثبات يدوم لفترات طويلة.",
         colors: [
           { name: "عنبر ذهبي", hex: "#b45309" },
@@ -622,7 +622,7 @@
         title: "ساعة يد أنيقة",
         category: "accessories",
         price: 9,
-        image: "1797229148356.jpg",
+        image: "watch-classic.jpg",
         description: "ساعة يد أنيقة بسوار جلدي وإطار معدني كلاسيكي.",
         colors: [
           { name: "أسود", hex: "#1e293b" },
