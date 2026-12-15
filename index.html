@@ -1,358 +1,88 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ركن الأناقة - اختيار الألوان والسلة</title>
-  <style>
-    :root {
-      --primary: #0b78b8;
-      --bg: #eef7fc;
-      --card: #ffffff;
-      --border: #dce7ef;
-      --text: #1b2a38;
-    }
-
-    * {
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-    }
-
-    /* الشريط العلوي */
-    .topbar {
-      background: var(--primary);
-      color: #fff;
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand {
-      font-size: 1.35rem;
-      font-weight: 800;
-    }
-
-    .cart-btn {
-      background: #fff;
-      color: var(--primary);
-      border: none;
-      border-radius: 999px;
-      padding: 8px 16px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .container {
-      max-width: 640px;
-      margin: 20px auto;
-      padding: 0 14px;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 6px 20px rgba(11, 120, 184, 0.08);
-      margin-bottom: 16px;
-    }
-
-    .product-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .selected-badge {
-      background: #e3f2fd;
-      color: var(--primary);
-      padding: 8px 14px;
-      border-radius: 14px;
-      font-weight: 700;
-    }
-
-    /* شبكة الألوان */
-    .colors-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin: 14px 0 18px;
-    }
-
-    .color-btn {
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-      transition: all 0.2s ease;
-    }
-
-    .color-btn:hover {
-      border-color: var(--primary);
-    }
-
-    .color-btn.active {
-      border: 2.5px solid var(--primary);
-      background: #f4fafe;
-      box-shadow: 0 0 0 3px rgba(11, 120, 184, 0.12);
-    }
-
-    .dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--swatch);
-      flex-shrink: 0;
-    }
-
-    .add-btn {
-      width: 100%;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      padding: 13px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .add-btn:hover {
-      opacity: 0.94;
-    }
-
-    /* نافذة السلة */
-    .cart-panel {
-      display: none;
-    }
-
-    .cart-panel.open {
-      display: block;
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      gap: 10px;
-    }
-
-    .remove-btn {
-      background: #ffe8e8;
-      color: #c62828;
-      border: none;
-      border-radius: 8px;
-      padding: 5px 10px;
-      cursor: pointer;
-      font-weight: 700;
-    }
-
-    .toast {
-      margin-top: 10px;
-      font-size: 0.92rem;
-      color: #0b78b8;
-      font-weight: 700;
-      min-height: 22px;
-    }
-  </style>
-</head>
-<body>
-
-  <header class="topbar">
-    <div class="brand">ركن الأناقة</div>
-    <button type="button" class="cart-btn" id="toggleCartBtn">
-      <span>🛒 السلة (<span id="cartCount">0</span>)</span>
-    </button>
-  </header>
-
-  <main class="container">
-    <section class="card" data-product-id="prod-1" data-product-name="منتج ركن الأناقة">
-      <div class="product-header">
-        <div>
-          <strong>ألوان هذا المنتج (10 ألوان):</strong>
-        </div>
-        <div class="selected-badge">
-          اللون: <span id="selectedColorName">سمائي</span>
-        </div>
+UXUY🇮🇶 Shakwq:
+<div class="viewer-row">
+        <button class="arrow-btn" id="right-arrow" type="button" aria-label="السابق">&lt;</button>
+        <div class="media-stage" id="media-stage"></div>
+        <button class="arrow-btn" id="left-arrow" type="button" aria-label="التالي">&gt;</button>
       </div>
 
-      <!-- أزرار الألوان -->
-      <div class="colors-grid" id="colorsGrid">
-        <button type="button" class="color-btn active" data-color="سمائي" style="--swatch: #0099db;">
-          <span>سمائي</span>
-          <span class="dot"></span>
-        </button>
+      <div class="shape-caption" id="shape-caption">شكل 1 من 6: تشكيلة بدلات ومعاطف كلاسيكية</div>
 
-        <button type="button" class="color-btn" data-color="بنفسجي" style="--swatch: #8e24aa;">
-          <span>بنفسجي</span>
-          <span class="dot"></span>
-        </button>
-
-        <button type="button" class="color-btn" data-color="وردي" style="--swatch: #e91e63;">
-          <span>وردي</span>
-          <span class="dot"></span>
-        </button>
-
-        <button type="button" class="color-btn" data-color="أخضر" style="--swatch: #00965e;">
-          <span>أخضر</span>
-          <span class="dot"></span>
-        </button>
-
-        <button type="button" class="color-btn" data-color="ذهبي" style="--swatch: #e68a00;">
-          <span>ذهبي</span>
-          <span class="dot"></span>
-        </button>
-
-        <button type="button" class="color-btn" data-color="رمادي" style="--swatch: #54626f;">
-          <span>رمادي</span>
-          <span class="dot"></span>
-        </button>
-
-        <button type="button" class="color-btn" data-color="أحمر" style="--swatch: #e53935;">
-          <span>أحمر</span>
-          <span class="dot"></span>
-        </button>
-
-        <button type="button" class="color-btn" data-color="أزرق ملكي" style="--swatch: #1e56d6;">
-          <span>أزرق ملكي</span>
-          <span class="dot"></span>
-        </button>
-
-        <button type="button" class="color-btn" data-color="تركوازي" style="--swatch: #009688;">
-          <span>تركوازي</span>
-          <span class="dot"></span>
-        </button>
-
-        <button type="button" class="color-btn" data-color="بني" style="--swatch: #793818;">
-          <span>بني</span>
-          <span class="dot"></span>
-        </button>
+      <div class="product-meta">
+        <span class="product-price" id="item-price">2.5 Pi</span>
+        <button class="add-btn" id="add-current-btn" type="button">أضف للسلة</button>
       </div>
 
-      <button type="button" class="add-btn" id="addToCartBtn">
-        إضافة إلى السلة باللون المختار
-      </button>
-      <div class="toast" id="statusMessage"></div>
+      <div class="color-bar">
+        <div class="color-bar-header">
+          <span class="color-bar-title">ألوان هذا المنتج (10 ألوان):</span>
+          <span class="selected-color-badge" id="selected-color-text">اللون: سمائي</span>
+        </div>
+        <div class="color-buttons" id="color-buttons">
+          <button class="color-btn active" type="button" data-theme="sky" data-name="سمائي">
+            <span class="color-dot" style="background:#0284c7;"></span> سمائي
+          </button>
+          <button class="color-btn" type="button" data-theme="purple" data-name="بنفسجي">
+            <span class="color-dot" style="background:#7e22ce;"></span> بنفسجي
+          </button>
+          <button class="color-btn" type="button" data-theme="pink" data-name="وردي">
+            <span class="color-dot" style="background:#db2777;"></span> وردي
+          </button>
+          <button class="color-btn" type="button" data-theme="green" data-name="أخضر">
+            <span class="color-dot" style="background:#059669;"></span> أخضر
+          </button>
+          <button class="color-btn" type="button" data-theme="gold" data-name="ذهبي">
+            <span class="color-dot" style="background:#d97706;"></span> ذهبي
+          </button>
+          <button class="color-btn" type="button" data-theme="slate" data-name="رمادي">
+            <span class="color-dot" style="background:#475569;"></span> رمادي
+          </button>
+          <button class="color-btn" type="button" data-theme="red" data-name="أحمر">
+            <span class="color-dot" style="background:#dc2626;"></span> أحمر
+          </button>
+          <button class="color-btn" type="button" data-theme="royal" data-name="أزرق ملكي">
+            <span class="color-dot" style="background:#1d4ed8;"></span> أزرق ملكي
+          </button>
+          <button class="color-btn" type="button" data-theme="teal" data-name="تركوازي">
+            <span class="color-dot" style="background:#0d9488;"></span> تركوازي
+          </button>
+          <button class="color-btn" type="button" data-theme="brown" data-name="بني">
+            <span class="color-dot" style="background:#78350f;"></span> بني
+          </button>
+        </div>
+      </div>
     </section>
 
-    <!-- قسم عرض محتويات السلة -->
-    <section class="card cart-panel" id="cartPanel">
-      <h3>محتويات السلة</h3>
-      <div id="cartItemsList">السلة فارغة حالياً.</div>
-    </section>
+    <footer>
+      <div>عزيزي الزبون — تحقيق الدفع عملة بأي تصل للمحفظه قبل التسليم</div>
+      <div>جميع الحقوق محفوظة لمتجر ركن الأناقة © 2026</div>
+    </footer>
   </main>
 
-  <script>
-    (function () {
-      const colorsGrid = document.getElementById("colorsGrid");
-      const selectedColorEl = document.getElementById("selectedColorName");
-      const addToCartBtn = document.getElementById("addToCartBtn");
-      const toggleCartBtn = document.getElementById("toggleCartBtn");
-      const cartPanel = document.getElementById("cartPanel");
-      const cartCountEl = document.getElementById("cartCount");
-      const cartItemsList = document.getElementById("cartItemsList");
-      const statusMessage = document.getElementById("statusMessage");
+  <div class="modal-backdrop" id="cats-backdrop" onclick="handleCatsBackdropClick(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>اختر القسم</h3>
+        <button class="close-btn" type="button" onclick="closeCatsModal()">✕</button>
+      </div>
+      <div class="modal-cat-list">
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('all')">الكل</button>
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('men')">ملابس رجالية</button>
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('women')">ملابس نسائية</button>
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('kids')">ملابس أطفال</button>
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('shoes')">أحذية</button>
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('accessories')">إكسسوارات</button>
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('perfumes')">عطور</button>
+      </div>
+    </div>
+  </div>
 
-      let selectedColor = selectedColorEl ? selectedColorEl.textContent.trim() : "سمائي";
-      let cart = JSON.parse(localStorage.getItem("elegance_cart") || "[]");
+<div class="modal-backdrop" id="cart-backdrop" onclick="handleBackdropClick(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>سلة المشتريات</h3>
+        <button class="close-btn" type="button" onclick="closeCart()">✕</button>
+      </div>
 
-      function saveAndRenderCart() {
-        localStorage.setItem("elegance_cart", JSON.stringify(cart));
-        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-        cartCountEl.textContent = totalQty;
+      <div id="cart-items-container"></div>
 
-        if (cart.length === 0) {
-          cartItemsList.innerHTML = "<p>السلة فارغة حالياً.</p>";
-          return;
-        }
-
-        cartItemsList.innerHTML = cart
-          .map(
-            (item, index) => `
-            <div class="cart-item">
-              <div>
-                <strong>${item.name}</strong> — اللون: <b>${item.color}</b> (العدد: ${item.qty})
-              </div>
-              <button type="button" class="remove-btn" data-index="${index}">حذف</button>
-            </div>
-          `
-          )
-          .join("");
-      }
-
-      // تشغيل أزرار الألوان عبر Event Delegation (يعمل حتى لو تم توليد الأزرار ديناميكياً)
-      colorsGrid.addEventListener("click", function (e) {
-        const btn = e.target.closest(".color-btn");
-        if (!btn) return;
-
-        const colorName = btn.dataset.color || btn.textContent.trim();
-        selectedColor = colorName;
-        selectedColorEl.textContent = colorName;
-
-        colorsGrid.querySelectorAll(".color-btn").forEach((el) => {
-          el.classList.remove("active");
-        });
-        btn.classList.add("active");
-      });
-
-      // إضافة المنتج باللون المحدد إلى السلة
-      addToCartBtn.addEventListener("click", function () {
-        const productCard = addToCartBtn.closest("[data-product-name]");
-        const productName = productCard ? productCard.dataset.productName : "منتج";
-
-        const existingIndex = cart.findIndex(
-          (item) => item.name === productName && item.color === selectedColor
-        );
-
-        if (existingIndex > -1) {
-          cart[existingIndex].qty += 1;
-        } else {
-          cart.push({ name: productName, color: selectedColor, qty: 1 });
-        }
-
-        saveAndRenderCart();
-        statusMessage.textContent = `تمت إضافة (${productName} - لون ${selectedColor}) إلى السلة.`;
-      });
-
-      // فتح وإغلاق السلة
-      toggleCartBtn.addEventListener("click", function () {
-        cartPanel.classList.toggle("open");
-      });
-
-      // حذف عنصر من السلة
-      cartItemsList.addEventListener("click", function (e) {
-        const removeBtn = e.target.closest(".remove-btn");
-        if (!removeBtn) return;
-        const idx = Number(removeBtn.dataset.index);
-        cart.splice(idx, 1);
-        saveAndRenderCart();
-      });
-
-      // عرض السلة المحفوظة عند فتح الصفحة
-      saveAndRenderCart();
-    })();
-  </script>
-</body>
-</html>
+      <div
