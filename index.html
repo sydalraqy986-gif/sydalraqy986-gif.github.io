@@ -5,503 +5,202 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ركن الأناقة</title>
   <style>
-    :root {
-      --primary: #0b78b8;
-      --bg: #eef7fc;
-      --card: #ffffff;
-      --border: #dce7ef;
-      --text: #1b2a38;
-      --wa: #1ea952;
-    }
-
     * {
       box-sizing: border-box;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
     body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 40px;
+      background-color: #f0f6fa;
+      color: #1e293b;
+      min-height: 100vh;
     }
 
-    .topbar {
-      background: var(--primary);
-      color: #fff;
-      padding: 14px 16px;
+    /* الهيدر العلوي */
+    .header {
+      background-color: #0277bd;
+      color: #ffffff;
+      padding: 18px 20px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand {
-      font-size: 1.35rem;
-      font-weight: 800;
-    }
-
-    .circle-actions {
-      display: flex;
       align-items: center;
-      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .brand-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
     }
 
     .circle-btn {
-      width: 68px;
-      height: 68px;
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
-      background: #fff;
-      color: var(--primary);
+      background-color: #ffffff;
+      color: #0277bd;
       border: none;
-      font-weight: 800;
-      font-size: 0.78rem;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    }
-
-    .container {
-      max-width: 640px;
-      margin: 18px auto;
-      padding: 0 14px;
-    }
-
-    .card {
-      background: var(--card);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 6px 20px rgba(11, 120, 184, 0.08);
-      margin-bottom: 16px;
-    }
-
-    /* شريط الأقسام الأفقي المتحرك */
-    .categories-box {
-      display: block;
-      margin-bottom: 16px;
-      padding: 14px 16px;
-    }
-
-    .categories-box.hidden {
-      display: none;
-    }
-
-    .cat-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .cat-hint {
-      font-size: 0.8rem;
-      color: #5b7285;
-    }
-
-    .cat-list {
-      display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      gap: 10px;
-      padding-bottom: 6px;
-      scroll-behavior: smooth;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none; /* إخفاء شريط التمرير في فايرفوكس */
-    }
-
-    .cat-list::-webkit-scrollbar {
-      display: none; /* إخفاء شريط التمرير في كروم وسفاري */
-    }
-
-    .cat-chip {
-      flex: 0 0 auto;
-      white-space: nowrap;
-      background: #eef7fc;
-      color: var(--primary);
-      border: 1.5px solid #cbe4f5;
-      border-radius: 999px;
-      padding: 9px 18px;
-      font-size: 0.95rem;
+      gap: 4px;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.12);
+      transition: transform 0.15s ease;
     }
 
-    .cat-chip:active {
+    .circle-btn:active {
       transform: scale(0.95);
     }
 
-    .cat-chip.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-      box-shadow: 0 4px 10px rgba(11, 120, 184, 0.25);
+    .circle-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: #0277bd;
     }
 
-    .product-top {
+    /* حاوية المحتوى */
+    .container {
+      padding: 16px;
+      max-width: 600px;
+      margin: 0 auto;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
+      flex-direction: column;
+      gap: 16px;
     }
 
-    .category-tag {
+    /* البطاقات البيضاء */
+    .card {
+      background-color: #ffffff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .swipe-hint {
       font-size: 0.85rem;
-      color: var(--primary);
-      background: #e8f4fc;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
+      color: #64748b;
     }
 
-    .selected-badge {
-      background: #e3f2fd;
-      color: var(--primary);
-      padding: 8px 14px;
-      border-radius: 14px;
-      font-weight: 700;
-    }
-
-    .colors-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin: 14px 0 16px;
-    }
-
-    .color-btn {
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
+    /* شريط الأقسام القابل للسحب */
+    .categories-scroll {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      cursor: pointer;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
     }
 
-    .color-btn.active {
-      border: 2.5px solid var(--primary);
-      background: #f4fafe;
-    }
-
-    .dot {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--swatch);
-      flex-shrink: 0;
-    }
-
-    .add-btn {
-      width: 100%;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      border-radius: 14px;
-      padding: 13px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .cart-box {
+    .categories-scroll::-webkit-scrollbar {
       display: none;
     }
 
-    .cart-box.open {
-      display: block;
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      gap: 10px;
-    }
-
-    .remove-btn {
-      background: #ffe8e8;
-      color: #c62828;
-      border: none;
-      border-radius: 8px;
-      padding: 6px 10px;
+    .category-pill {
+      flex: 0 0 auto;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background-color: #f8fafc;
+      color: #0277bd;
+      font-size: 1.05rem;
+      font-weight: 700;
       cursor: pointer;
-      font-weight: 700;
+      transition: all 0.2s ease;
     }
 
-    .wa-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      background: var(--wa);
-      color: #fff;
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 1rem;
-      font-weight: 800;
-      margin-top: 14px;
+    .category-pill.active,
+    .category-pill:hover {
+      background-color: #e0f2fe;
+      border-color: #0277bd;
     }
 
-    .msg {
-      margin-top: 10px;
-      color: var(--primary);
-      font-weight: 700;
-      min-height: 22px;
+    /* المساحة السفلية الفارغة بعد حذف الألوان */
+    .empty-product-area {
+      min-height: 360px;
     }
   </style>
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="brand">ركن الأناقة</div>
-    <div class="circle-actions">
-      <button type="button" class="circle-btn" id="openCategoriesBtn" aria-label="الأقسام">
-        <span>⊞</span>
+  <!-- الشريط العلوي -->
+  <header class="header">
+    <h1 class="brand-title">ركن الأناقة</h1>
+    <div class="header-actions">
+      <button class="circle-btn" type="button">
+        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+        </svg>
         <span>الأقسام</span>
       </button>
-      <button type="button" class="circle-btn" id="openCartBtn" aria-label="السلة">
-        <span>🛒</span>
-        <span>السلة (<span id="cartCount">0</span>)</span>
+
+      <button class="circle-btn" type="button">
+        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span>السلة (<span id="cart-count">0</span>)</span>
       </button>
     </div>
   </header>
 
+  <!-- المحتوى الرئيسي -->
   <main class="container">
-    <!-- شريط الأقسام الأفقي المتحرك -->
-    <section class="card categories-box" id="categoriesBox">
-      <div class="cat-header">
-        <strong>اختر القسم:</strong>
-        <span class="cat-hint">اسحب لليسار أو اليمين ⇄</span>
+    <!-- بطاقة اختيار القسم -->
+    <section class="card">
+      <div class="section-header">
+        <h2 class="section-title">اختر القسم:</h2>
+        <span class="swipe-hint">اسحب لليسار أو اليمين ⇄</span>
       </div>
-      <div class="cat-list" id="categoryList">
-        <button type="button" class="cat-chip active" data-category="الكل">الكل</button>
-        <button type="button" class="cat-chip" data-category="إكسسوارات">إكسسوارات</button>
-        <button type="button" class="cat-chip" data-category="عبايات وأزياء">عبايات وأزياء</button>
-        <button type="button" class="cat-chip" data-category="حقائب">حقائب</button>
-        <button type="button" class="cat-chip" data-category="أحذية">أحذية</button>
-        <button type="button" class="cat-chip" data-category="عطور">عطور</button>
+
+      <div class="categories-scroll" id="categories-list">
+        <button class="category-pill active" type="button">إكسسوارات</button>
+        <button class="category-pill" type="button">حقائب</button>
+        <button class="category-pill" type="button">أحذية</button>
+        <button class="category-pill" type="button">عطور</button>
       </div>
     </section>
 
-    <!-- لوحة السلة وزر واتساب -->
-    <section class="card cart-box" id="cartBox">
-      <h3>السلة وطلب واتساب</h3>
-      <div id="cartItems">السلة فارغة حالياً.</div>
-      <a href="#" class="wa-btn" id="whatsappOrderBtn" target="_blank" rel="noopener noreferrer">
-        إرسال الطلب عبر واتساب (0096407707831539)
-      </a>
-    </section>
-
-    <!-- بطاقة المنتج والألوان -->
-    <section class="card product-card" id="productCard" data-product-name="منتج ركن الأناقة" data-category="إكسسوارات">
-      <div class="product-top">
-        <div>
-          <strong>ألوان هذا المنتج (10 ألوان):</strong>
-          <span class="category-tag" id="productCategoryLabel">القسم: إكسسوارات</span>
-        </div>
-        <div class="selected-badge">
-          اللون: <span id="selectedColorText">سمائي</span>
-        </div>
-      </div>
-
-      <div class="colors-grid" id="colorsGrid">
-        <button type="button" class="color-btn active" data-color="سمائي" style="--swatch: #0099db;">
-          <span>سمائي</span>
-          <span class="dot"></span>
-        </button>
-        <button type="button" class="color-btn" data-color="بنفسجي" style="--swatch: #8e24aa;">
-          <span>بنفسجي</span>
-          <span class="dot"></span>
-        </button>
-        <button type="button" class="color-btn" data-color="وردي" style="--swatch: #e91e63;">
-          <span>وردي</span>
-          <span class="dot"></span>
-        </button>
-        <button type="button" class="color-btn" data-color="أخضر" style="--swatch: #00965e;">
-          <span>أخضر</span>
-          <span class="dot"></span>
-        </button>
-        <button type="button" class="color-btn" data-color="ذهبي" style="--swatch: #e68a00;">
-          <span>ذهبي</span>
-          <span class="dot"></span>
-        </button>
-        <button type="button" class="color-btn" data-color="رمادي" style="--swatch: #54626f;">
-          <span>رمادي</span>
-          <span class="dot"></span>
-        </button>
-        <button type="button" class="color-btn" data-color="أحمر" style="--swatch: #e53935;">
-          <span>أحمر</span>
-          <span class="dot"></span>
-        </button>
-        <button type="button" class="color-btn" data-color="أزرق ملكي" style="--swatch: #1e56d6;">
-          <span>أزرق ملكي</span>
-          <span class="dot"></span>
-        </button>
-        <button type="button" class="color-btn" data-color="تركوازي" style="--swatch: #009688;">
-          <span>تركوازي</span>
-          <span class="dot"></span>
-        </button>
-        <button type="button" class="color-btn" data-color="بني" style="--swatch: #793818;">
-          <span>بني</span>
-          <span class="dot"></span>
-        </button>
-      </div>
-
-      <button type="button" class="add-btn" id="addToCartBtn">إضافة إلى السلة</button>
-      <div class="msg" id="feedbackMsg"></div>
+    <!-- البطاقة السفلية (تم مسح أزرار الألوان منها بالكامل) -->
+    <section class="card empty-product-area" id="product-section">
+      <!-- لا توجد أزرار ألوان هنا -->
     </section>
   </main>
 
   <script>
-    (function () {
-      const WHATSAPP_NUMBER = "9647707831539";
-
-      const openCategoriesBtn = document.getElementById("openCategoriesBtn");
-      const categoriesBox = document.getElementById("categoriesBox");
-      const categoryList = document.getElementById("categoryList");
-
-      const openCartBtn = document.getElementById("openCartBtn");
-      const cartBox = document.getElementById("cartBox");
-      const cartCountEl = document.getElementById("cartCount");
-      const cartItemsEl = document.getElementById("cartItems");
-      const whatsappOrderBtn = document.getElementById("whatsappOrderBtn");
-
-      const colorsGrid = document.getElementById("colorsGrid");
-      const selectedColorText = document.getElementById("selectedColorText");
-      const addToCartBtn = document.getElementById("addToCartBtn");
-      const feedbackMsg = document.getElementById("feedbackMsg");
-      const productCard = document.getElementById("productCard");
-      const productCategoryLabel = document.getElementById("productCategoryLabel");
-
-      let selectedColor = "سمائي";
-      let activeCategory = "الكل";
-      let cart = JSON.parse(localStorage.getItem("elegance_wa_cart") || "[]");
-
-      function buildWhatsappLink() {
-        if (cart.length === 0) {
-          const text = encodeURIComponent("مرحباً متجر ركن الأناقة، أريد الاستفسار عن المنتجات.");
-          whatsappOrderBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
-          return;
-        }
-
-        const lines = cart.map(
-          (item, i) => `${i + 1}. ${item.name} | القسم: ${item.category} | اللون: ${item.color} | العدد: ${item.qty}`
-        );
-        const message = `مرحباً متجر ركن الأناقة، أود تأكيد الطلب التالي:\n${lines.join("\n")}`;
-        whatsappOrderBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      }
-
-      function renderCart() {
-        localStorage.setItem("elegance_wa_cart", JSON.stringify(cart));
-        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-        cartCountEl.textContent = totalQty;
-
-        if (cart.length === 0) {
-          cartItemsEl.innerHTML = "<p>السلة فارغة حالياً.</p>";
-        } else {
-          cartItemsEl.innerHTML = cart
-            .map(
-              (item, idx) => `
-              <div class="cart-item">
-                <div>
-                  <strong>${item.name}</strong><br />
-                  <span>القسم: ${item.category} — اللون: <b>${item.color}</b> — العدد: ${item.qty}</span>
-                </div>
-                <button type="button" class="remove-btn" data-index="${idx}">حذف</button>
-              </div>
-            `
-            )
-            .join("");
-        }
-
-        buildWhatsappLink();
-      }
-
-      // إظهار أو إخفاء شريط الأقسام عند الضغط على دائرة الأقسام
-      openCategoriesBtn.addEventListener("click", function () {
-        categoriesBox.classList.toggle("hidden");
+    // تفعيل التبديل بين الأقسام
+    const categoryButtons = document.querySelectorAll('.category-pill');
+    categoryButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        categoryButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
       });
-
-      // اختيار القسم وتوسيطه تلقائياً في الشريط الأفقي المتحرك
-      categoryList.addEventListener("click", function (e) {
-        const chip = e.target.closest(".cat-chip");
-        if (!chip) return;
-
-        activeCategory = chip.dataset.category;
-        categoryList.querySelectorAll(".cat-chip").forEach((el) => el.classList.remove("active"));
-        chip.classList.add("active");
-
-        // تمرير سلس ليظهر القسم المختار في منتصف الشريط
-        chip.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-
-        const cardCategory = productCard.dataset.category;
-        const shouldShow = activeCategory === "الكل" || activeCategory === cardCategory;
-        productCard.style.display = shouldShow ? "block" : "none";
-        productCategoryLabel.textContent = `القسم: ${cardCategory}`;
-        feedbackMsg.textContent = shouldShow
-          ? `تم عرض قسم: ${activeCategory}`
-          : `لا توجد منتجات في قسم "${activeCategory}" حالياً.`;
-      });
-
-      // اختيار اللون
-      colorsGrid.addEventListener("click", function (e) {
-        const btn = e.target.closest(".color-btn");
-        if (!btn) return;
-
-        selectedColor = btn.dataset.color || btn.textContent.trim();
-        selectedColorText.textContent = selectedColor;
-
-        colorsGrid.querySelectorAll(".color-btn").forEach((el) => el.classList.remove("active"));
-        btn.classList.add("active");
-      });
-
-      // إضافة للسلة
-      addToCartBtn.addEventListener("click", function () {
-        const name = productCard.dataset.productName || "منتج";
-        const category = productCard.dataset.category || "عام";
-
-        const existing = cart.find(
-          (item) => item.name === name && item.color === selectedColor && item.category === category
-        );
-
-        if (existing) {
-          existing.qty += 1;
-        } else {
-          cart.push({ name, category, color: selectedColor, qty: 1 });
-        }
-
-        renderCart();
-        feedbackMsg.textContent = `تمت إضافة (${name} - لون ${selectedColor}) إلى السلة.`;
-      });
-
-      // فتح وإغلاق السلة
-      openCartBtn.addEventListener("click", function () {
-        cartBox.classList.toggle("open");
-      });
-
-      // حذف عنصر
-      cartItemsEl.addEventListener("click", function (e) {
-        const btn = e.target.closest(".remove-btn");
-        if (!btn) return;
-        const idx = Number(btn.dataset.index);
-        cart.splice(idx, 1);
-        renderCart();
-      });
-
-      renderCart();
-    })();
+    });
   </script>
 </body>
 </html>
