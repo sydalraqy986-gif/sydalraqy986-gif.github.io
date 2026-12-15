@@ -1,159 +1,329 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ركن الأناقة</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
-
-    body {
-      background-color: #146c60;
-      color: #ffffff;
-      min-height: 100vh;
-    }
-
-    /* الهيدر العلوي */
-    header {
-      background-color: #0d5a50;
-      padding: 16px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
-    }
-
-    .logo {
-      font-size: 24px;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .header-actions {
-      display: flex;
-      gap: 12px;
-    }
-
-    .circle-btn {
-      background-color: #ffffff;
-      color: #146c60;
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      border: none;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-      transition: transform 0.2s;
-    }
-
-    .circle-btn:active {
-      transform: scale(0.95);
-    }
-
-    .circle-btn svg {
-      width: 24px;
-      height: 24px;
-      margin-bottom: 4px;
-      stroke: #146c60;
-    }
-
-    /* حاوية المحتوى */
-    .container {
-      max-width: 500px;
-      margin: 20px auto;
-      padding: 0 16px;
-    }
-
-    /* بطاقة المنتج */
-    .product-card {
-      background-color: #ffffff;
-      border-radius: 20px;
-      padding: 20px;
-      color: #146c60;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .product-price {
-      font-size: 22px;
-      font-weight: 700;
-      color: #146c60;
-      direction: ltr;
-    }
-
-    .add-to-cart-btn {
-      background-color: #146c60;
-      color: #ffffff;
-      border: none;
-      padding: 12px 28px;
-      border-radius: 14px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.2s;
-    }
-
-    .add-to-cart-btn:hover {
-      background-color: #0e4e45;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أناقة ستور | متجر الأزياء والهدايا المتكامل</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo و Tajawal من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- مكتبة الأيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            primary: '#1e293b',
+                            accent: '#d97706',
+                            accentHover: '#b45309',
+                            light: '#f8fafc'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+        .cart-slide-in {
+            animation: slideInRight 0.3s ease-out forwards;
+        }
+    </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-amber-500 selection:text-white">
 
-  <!-- الهيدر -->
-  <header>
-    <div class="logo">ركن الأناقة</div>
-    <div class="header-actions">
-      <button class="circle-btn" onclick="alert('قائمة الأقسام')">
-        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
-          <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-          <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-          <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-          <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-        </svg>
-        الأقسام
-      </button>
-
-      <button class="circle-btn" onclick="alert('تم فتح السلة')">
-        <svg fill="none" viewBox="0 0 24 24" stroke-width="2">
-          <circle cx="9" cy="21" r="1"></circle>
-          <circle cx="20" cy="21" r="1"></circle>
-          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
-        </svg>
-        السلة ( <span id="cart-count">1</span> )
-      </button>
+    <!-- شريط الإعلانات العلوي -->
+    <div class="bg-slate-900 text-white text-xs sm:text-sm py-2 px-4 text-center">
+        <p class="flex items-center justify-center gap-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span>توصيل مجاني للطلبات فوق 75,000 د.ع | الدفع عند الاستلام متاح لجميع المحافظات</span>
+        </p>
     </div>
-  </header>
 
-  <!-- تفاصيل المنتج -->
-  <main class="container">
-    <div class="product-card">
-      <div class="product-price">Pi 2.5</div>
-      <button class="add-to-cart-btn" onclick="addToCart()">أضف للسلة</button>
+    <!-- الهيدر وشريط التنقل -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-4">
+                
+                <!-- زر القائمة للموبايل + الشعار -->
+                <div class="flex items-center gap-3">
+                    <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-xl text-slate-600 hover:bg-slate-100 transition" aria-label="القائمة">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                    <a href="#" onclick="filterByCategory('all'); return false;" class="flex items-center gap-2.5 group">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 to-slate-700 text-amber-400 flex items-center justify-center shadow-md group-hover:scale-105 transition">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">أناقة<span class="text-amber-600">ستور</span></span>
+                            <span class="hidden sm:block text-[11px] text-slate-400 -mt-1">أزياء • هدايا • مستلزمات</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- شريط البحث (سطح المكتب) -->
+                <div class="hidden md:flex flex-1 max-w-md mx-4">
+                    <div class="relative w-full">
+                        <input type="text" id="desktop-search" placeholder="ابحث عن ملابس، أحذية، هدايا، ساعات..." 
+                            class="w-full bg-slate-100 border border-transparent focus:border-amber-500 focus:bg-white rounded-2xl py-2.5 pr-11 pl-4 text-sm transition outline-none">
+                        <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute right-3.5 top-2.5"></i>
+                    </div>
+                </div>
+
+                <!-- أيقونات التفاعل (المفضلة والسلة) -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <button onclick="scrollToProducts()" class="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i>
+                        <span>العروض</span>
+                    </button>
+
+                    <!-- زر سلة التسوق -->
+                    <button id="open-cart-btn" class="relative flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white px-3.5 sm:px-4 py-2.5 rounded-2xl transition shadow-sm">
+                        <i data-lucide="shopping-cart" class="w-5 h-5 text-amber-400"></i>
+                        <span class="hidden sm:inline text-sm font-semibold">السلة</span>
+                        <span id="cart-badge" class="bg-amber-500 text-slate-950 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- شريط البحث للموبايل -->
+            <div class="md:hidden pb-3">
+                <div class="relative w-full">
+                    <input type="text" id="mobile-search" placeholder="ابحث في جميع الأقسام..." 
+                        class="w-full bg-slate-100 border border-transparent focus:border-amber-500 focus:bg-white rounded-xl py-2 pr-10 pl-4 text-sm transition outline-none">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3 top-2.5"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- شريط الأقسام الرئيسي -->
+        <nav class="bg-white border-t border-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="category-tabs" class="flex items-center gap-2 py-2.5 overflow-x-auto no-scrollbar">
+                    <!-- يتم توليد أزرار الأقسام برمجياً -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- القائمة الجانبية للموبايل -->
+    <div id="mobile-drawer" class="fixed inset-0 z-50 hidden">
+        <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm"></div>
+        <div class="relative w-72 max-w-[80vw] bg-white h-full shadow-2xl p-6 flex flex-col justify-between overflow-y-auto">
+            <div>
+                <div class="flex items-center justify-between pb-5 border-b border-slate-100">
+                    <span class="text-xl font-extrabold text-slate-900">أقسام <span class="text-amber-600">المتجر</span></span>
+                    <button id="close-mobile-menu" class="p-2 rounded-xl bg-slate-100 text-slate-600">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <div id="mobile-category-list" class="mt-5 flex flex-col gap-2">
+                    <!-- روابط الأقسام للموبايل -->
+                </div>
+            </div>
+            <div class="pt-6 border-t border-slate-100 text-xs text-slate-500 space-y-2">
+                <p class="font-bold text-slate-700">خدمة العملاء</p>
+                <p>متاحون يومياً من 9 صباحاً حتى 11 مساءً</p>
+                <p class="text-amber-600 font-bold" dir="ltr">+964 770 000 0000</p>
+            </div>
+        </div>
     </div>
-  </main>
 
-  <script>
-    let count = 1;
-    function addToCart() {
-      count++;
-      document.getElementById('cart-count').innerText = count;
-    }
-  </script>
+    <!-- القسم الترحيبي (Hero Banner) -->
+    <section class="relative bg-gradient-to-bl from-slate-900 via-slate-800 to-slate-900 text-white overflow-hidden">
+        <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:24px_24px]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-5 text-center lg:text-right">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-semibold">
+                        <i data-lucide="award" class="w-4 h-4"></i>
+                        تشكيلة الموسم الجديدة 2026
+                    </span>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight">
+                        كل ما تحتاجه لأناقتك <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-l from-amber-300 to-amber-500">في مكان واحد متكامل</span>
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        تسوق أحدث صيحات الملابس الرجالية والنسائية، الأحذية العصرية، الإكسسوارات الفاخرة، أفكار الهدايا المميزة، والمستلزمات اليومية بجودة عالية وأسعار تنافسية.
+                    </p>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+                        <button onclick="scrollToProducts()" class="px-6 py-3.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm sm:text-base transition shadow-lg shadow-amber-500/25 flex items-center gap-2">
+                            <span>تصفح المنتجات الآن</span>
+                            <i data-lucide="arrow-down-left" class="w-5 h-5"></i>
+                        </button>
+                        <button onclick="filterByCategory('gifts'); scrollToProducts();" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm sm:text-base transition border border-white/15">
+                            قسم الهدايا الفاخرة
+                        </button>
+                    </div>
+                </div>
 
-</body>
-</html>
+                <!-- بطاقات سريعة للأقسام الستة -->
+                <div class="lg:col-span-5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-3">
+                    <div onclick="filterByCategory('men'); scrollToProducts();" class="cursor-pointer bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/10 p-4 rounded-2xl transition group">
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i data-lucide="shirt" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-sm">ملابس رجالية</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">كاجوال ورسمي</p>
+                    </div>
+                    <div onclick="filterByCategory('women'); scrollToProducts();" class="cursor-pointer bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/10 p-4 rounded-2xl transition group">
+                        <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-300 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-sm">ملابس نسائية</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">أزياء راقية وعصرية</p>
+                    </div>
+                    <div onclick="filterByCategory('shoes'); scrollToProducts();" class="cursor-pointer bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/10 p-4 rounded-2xl transition group">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i data-lucide="footprints" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-sm">أحذية</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">رياضية وكلاسيكية</p>
+                    </div>
+                    <div onclick="filterByCategory('accessories'); scrollToProducts();" class="cursor-pointer bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/10 p-4 rounded-2xl transition group">
+                        <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i data-lucide="watch" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-sm">إكسسوارات</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">ساعات، نظارات، حقائب</p>
+                    </div>
+                    <div onclick="filterByCategory('gifts'); scrollToProducts();" class="cursor-pointer bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/10 p-4 rounded-2xl transition group">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i data-lucide="gift" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-sm">هدايا</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">بوكسات وعطور فاخرة</p>
+                    </div>
+                    <div onclick="filterByCategory('essentials'); scrollToProducts();" class="cursor-pointer bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/10 p-4 rounded-2xl transition group">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center mb-3 group-hover:scale-110 transition">
+                            <i data-lucide="briefcase" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-bold text-white text-sm">مستلزمات</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">عناية ومستلزمات يومية</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- المحتوى الرئيسي: عرض الأقسام والمنتجات -->
+    <main id="products-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        
+        <!-- رأس القسم مع الفلترة والترتيب -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+            <div>
+                <div class="flex items-center gap-2">
+                    <h2 id="current-category-title" class="text-xl sm:text-2xl font-extrabold text-slate-900">جميع المنتجات</h2>
+                    <span id="products-count" class="bg-slate-100 text-slate-600 text-xs font-bold px-2.5 py-1 rounded-full">0 منتج</span>
+                </div>
+                <p id="current-category-desc" class="text-xs sm:text-sm text-slate-500 mt-1">استعرض كافة التشكيلات المتوفرة في المتجر</p>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <label for="sort-select" class="text-xs sm:text-sm text-slate-500 whitespace-nowrap">ترتيب حسب:</label>
+                <select id="sort-select" class="bg-slate-50 border border-slate-200 text-slate-700 text-xs sm:text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-amber-500 font-medium">
+                    <option value="featured">الأكثر تميزاً</option>
+                    <option value="price-asc">السعر: من الأقل للأعلى</option>
+                    <option value="price-desc">السعر: من الأعلى للأقل</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- حاوية عرض المنتجات (إما مقسمة حسب الأقسام أو شبكة قسم محدد) -->
+        <div id="products-container" class="space-y-14">
+            <!-- يتم توليد المنتجات هنا بواسطة JavaScript -->
+        </div>
+
+        <!-- حالة عدم وجود نتائج بحث -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200">
+            <div class="w-16 h-16 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800">لم نجد منتجات مطابقة لبحثك</h3>
+            <p class="text-sm text-slate-500 mt-1 mb-5">جرب البحث بكلمات أخرى أو تصفح جميع الأقسام</p>
+            <button onclick="resetFilters()" class="px-5 py-2.5 bg-slate-900 text-white rounded-xl text-sm font-semibold hover:bg-slate-800 transition">
+                عرض كل المنتجات
+            </button>
+        </div>
+    </main>
+
+    <!-- مميزات المتجر -->
+    <section class="bg-white border-t border-slate-200 py-12 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="truck" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm">توصيل سريع وآمن</h4>
+                        <p class="text-xs text-slate-500 mt-1">توصيل خلال 24-48 ساعة لباب المنزل</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm">ضمان الجودة والاستبدال</h4>
+                        <p class="text-xs text-slate-500 mt-1">إمكانية الاستبدال خلال 7 أيام بكل سهولة</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="banknote" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm">الدفع عند الاستلام</h4>
+                        <p class="text-xs text-slate-500 mt-1">افحص طلبك قبل الدفع بكل ثقة وأمان</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-slate-50">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center shrink-0">
+                        <i data-lucide="gift" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-900 text-sm">تغليف هدايا مجاني</h4>
+                        <p class="text-xs text-slate-500 mt-1">تغليف أنيق مع بطاقة إهداء خاصة لطلبات الهدايا</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- الفوتر (تذييل الصفحة) -->
+    <footer cl
