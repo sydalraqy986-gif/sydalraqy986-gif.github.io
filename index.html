@@ -502,15 +502,15 @@
       { name: "أبيض", hex: "#f8fafc" }
     ];
 
-    // قسم الرجال فقط: بدّل قيمة image إلى اسم ملف صورة الملابس الرجالية الحقيقي في المستودع
     const ITEMS = [
       {
         id: 1,
         title: "بليزر رجالي أنيق",
         category: "men",
         price: 16,
-        image: "men-blazer.jpg",
-        description: "بليزر رجالي أنيق بقصّة رسمية مريحة ومناسبة للدوام والمناسبات.",
+        image: "1797236100601.jpg",
+        fallbackImages: ["1797236110605.jpg", "men-blazer.jpg"],
+        description: "بليزر رجالي أنيق بقصّة رسمية مريحة ومناسبة للاستخدام اليومي والمناسبات.",
         colors: [
           { name: "بيج", hex: "#d6c7b2" },
           { name: "كحلي", hex: "#1e3a8a" },
@@ -522,7 +522,8 @@
         title: "معطف رجالي كلاسيكي",
         category: "men",
         price: 18,
-        image: "men-coat.jpg",
+        image: "1797236110605.jpg",
+        fallbackImages: ["1797236100601.jpg", "men-coat.jpg"],
         description: "معطف رجالي راقٍ بخامة متينة وإطلالة مرتبة.",
         colors: [
           { name: "رملي", hex: "#c2a878" },
@@ -662,6 +663,23 @@
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
+    window.handleImgError = function (imgEl, candidatesJson, fbUrl) {
+      let candidates = [];
+      try {
+        candidates = JSON.parse(decodeURIComponent(candidatesJson));
+      } catch (e) {
+        candidates = [];
+      }
+      const nextIdx = Number(imgEl.dataset.fbIdx || "0");
+      if (nextIdx < candidates.length) {
+        imgEl.dataset.fbIdx = String(nextIdx + 1);
+        imgEl.src = candidates[nextIdx];
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = fbUrl;
+      }
+    };
+
     function renderGrid() {
       const grid = document.getElementById("productsGrid");
       const titleEl = document.getElementById("sectionTitle");
@@ -677,6 +695,8 @@
       grid.innerHTML = list.map((item) => {
         const itemCatLabel = CAT_NAMES[item.category] || item.category;
         const fbUrl = makePlaceholderImg(item.title, itemCatLabel);
+        const candidates = Array.isArray(item.fallbackImages) ? item.fallbackImages : [];
+        const encodedCandidates = encodeURIComponent(JSON.stringify(candidates));
         const palette = item.colors && item.colors.length ? item.colors : DEFAULT_COLORS;
         const activeColorName = selectedColors[item.id] || palette[0].name;
 
@@ -701,7 +721,8 @@
                 src="${item.image}"
                 alt="${item.title}"
                 loading="lazy"
-                onerror="this.onerror=null;this.src='${fbUrl}';"
+                data-fb-idx="0"
+                onerror="handleImgError(this, '${encodedCandidates}', '${fbUrl.replace(/'/g, "\\'")}');"
               />
             </div>
             <div class="card-body">
