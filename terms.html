@@ -170,7 +170,7 @@ function sendOrder(){
  let total=0,lines=entries.map(([id,qty])=>{let p=products.find(x=>x.id===Number(id));total+=p.price*qty;return `- ${p.name} × ${qty} = ${money(p.price*qty)}`});
  const message=`طلب جديد من متجر ركن الأناقة%0Aالاسم: ${encodeURIComponent(name)}%0Aالهاتف: ${encodeURIComponent(phone)}%0Aالعنوان: ${encodeURIComponent(address)}%0A%0Aالمنتجات:%0A${encodeURIComponent(lines.join("\n"))}%0A%0Aالمجموع: ${encodeURIComponent(money(total))}`;
  // استبدل الرقم التالي برقم واتسابك مع رمز الدولة، من دون علامة + أو أصفار البداية.
- const whatsappNumber="9647XXXXXXXXX";
+ const whatsappNumber="9647707831539";
  if(whatsappNumber.includes("X")){toast("قبل استقبال الطلبات، ضع رقم واتسابك داخل الكود");return}
  window.open(`https://wa.me/${whatsappNumber}?text=${message}`,"_blank");
 }
