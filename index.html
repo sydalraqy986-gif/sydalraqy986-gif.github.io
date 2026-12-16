@@ -436,7 +436,7 @@
 
       <div class="total-box">
         <span id="label-total">الإجمالي:</span>
-        <span id="cart-total">$0</span>
+        <span id="cart-total">0 Pi</span>
       </div>
 
       <a id="wa-order-link" class="wa-btn" href="#" target="_blank" rel="noopener noreferrer">
@@ -531,15 +531,15 @@
     ];
 
     const PRODUCTS = [
-      { id: 1, nameAr: "طقم ملابس رجالية أنيق", nameEn: "Elegant Men's Outfit", categoryKey: "men", price: 25, emoji: "👔" },
-      { id: 2, nameAr: "عباية وفستان نسائي عصري", nameEn: "Modern Women's Abaya & Dress", categoryKey: "women", price: 35, emoji: "👗" },
-      { id: 3, nameAr: "طقم ملابس أطفال مريح", nameEn: "Comfortable Kids' Outfit", categoryKey: "kids", price: 18, emoji: "🧸" },
-      { id: 4, nameAr: "عطر فاخر ثابت", nameEn: "Long-Lasting Luxury Perfume", categoryKey: "perfumes", price: 30, emoji: "🧴" },
-      { id: 5, nameAr: "مستلزمات يومية مختارة", nameEn: "Selected Daily Essentials", categoryKey: "essentials", price: 15, emoji: "🛍️" },
-      { id: 6, nameAr: "ساعة بايشنز فضي أبيض", nameEn: "Baishuns Silver & White Watch", categoryKey: "accessories", price: 22, emoji: "⌚", image: "watch-baishuns-silver-white.png" },
-      { id: 7, nameAr: "ساعة رياضية حمراء", nameEn: "Red Sport Watch", categoryKey: "accessories", price: 19, emoji: "⌚", image: "watch-sport-red.jpg" },
-      { id: 8, nameAr: "حذاء رجالي عملي مريح", nameEn: "Comfortable Men's Casual Shoes", categoryKey: "shoes", price: 28, emoji: "👟", image: "shoe-men.jpg" },
-      { id: 9, nameAr: "ساعة CURREN فضي وأسود", nameEn: "CURREN Silver & Black Watch", categoryKey: "accessories", price: 24, emoji: "⌚", image: "curren-watch-silver-black.jpg.png" }
+      { id: 1, nameAr: "طقم ملابس رجالية أنيق", nameEn: "Elegant Men's Outfit", categoryKey: "men", price: 2.5, emoji: "👔" },
+      { id: 2, nameAr: "عباية وفستان نسائي عصري", nameEn: "Modern Women's Abaya & Dress", categoryKey: "women", price: 3.5, emoji: "👗" },
+      { id: 3, nameAr: "طقم ملابس أطفال مريح", nameEn: "Comfortable Kids' Outfit", categoryKey: "kids", price: 1.8, emoji: "🧸" },
+      { id: 4, nameAr: "عطر فاخر ثابت", nameEn: "Long-Lasting Luxury Perfume", categoryKey: "perfumes", price: 3.0, emoji: "🧴" },
+      { id: 5, nameAr: "مستلزمات يومية مختارة", nameEn: "Selected Daily Essentials", categoryKey: "essentials", price: 1.5, emoji: "🛍️" },
+      { id: 6, nameAr: "ساعة بايشنز فضي أبيض", nameEn: "Baishuns Silver & White Watch", categoryKey: "accessories", price: 2.2, emoji: "⌚", image: "watch-baishuns-silver-white.png" },
+      { id: 7, nameAr: "ساعة رياضية حمراء", nameEn: "Red Sport Watch", categoryKey: "accessories", price: 1.9, emoji: "⌚", image: "watch-sport-red.jpg" },
+      { id: 8, nameAr: "حذاء رجالي عملي مريح", nameEn: "Comfortable Men's Casual Shoes", categoryKey: "shoes", price: 2.8, emoji: "👟", image: "shoe-men.jpg" },
+      { id: 9, nameAr: "ساعة CURREN فضي وأسود", nameEn: "CURREN Silver & Black Watch", categoryKey: "accessories", price: 2.4, emoji: "⌚", image: "curren-watch-silver-black.jpg.png" }
     ];
 
     let currentLang = "ar";
@@ -579,6 +579,10 @@
     const labelName = document.getElementById("label-name");
     const labelPhone = document.getElementById("label-phone");
     const labelTotal = document.getElementById("label-total");
+
+    function formatPi(amount) {
+      return Number(amount).toFixed(1) + " Pi";
+    }
 
     function loadSavedState() {
       try {
@@ -690,7 +694,7 @@
       catProductsCount.textContent = list.length + " " + t.productUnit;
       prodCategory.textContent = getCategoryLabel(item.categoryKey);
       prodName.textContent = getProductName(item);
-      prodPrice.textContent = "$" + item.price;
+      prodPrice.textContent = formatPi(item.price);
       prodPosition.textContent = (currentIndex + 1) + " / " + list.length;
 
       prodEmoji.textContent = item.emoji || "🛍️";
@@ -748,7 +752,7 @@
         if (!product) return "";
         const lineTotal = product.price * entry.qty;
         total += lineTotal;
-        return `${idx + 1}. ${getProductName(product)} (${entry.qty} × $${product.price} = $${lineTotal})`;
+        return `${idx + 1}. ${getProductName(product)} (${entry.qty} × ${formatPi(product.price)} = ${formatPi(lineTotal)})`;
       }).filter(Boolean);
 
       const message =
@@ -756,7 +760,7 @@
         `${t.waName}: ${name}\n` +
         `${t.waPhone}: ${phone}\n` +
         `${t.waProducts}:\n${lines.join("\n")}\n` +
-        `${t.waTotal}: $${total}`;
+        `${t.waTotal}: ${formatPi(total)}`;
 
       waOrderLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     }
@@ -775,7 +779,7 @@
       });
 
       cartCountEl.textContent = totalQty;
-      cartTotalEl.textContent = "$" + totalPrice;
+      cartTotalEl.textContent = formatPi(totalPrice);
 
       if (!cart.length) {
         cartItemsList.innerHTML = `<p class="empty-msg">${t.emptyCart}</p>`;
@@ -789,7 +793,7 @@
           row.className = "cart-item";
 
           const info = document.createElement("div");
-          info.innerHTML = `<strong>${getProductName(product)}</strong><br><small>${entry.qty} × $${product.price}</small>`;
+          info.innerHTML = `<strong>${getProductName(product)}</strong><br><small>${entry.qty} × ${formatPi(product.price)}</small>`;
 
           const delBtn = document.createElement("button");
           delBtn.type = "button";
