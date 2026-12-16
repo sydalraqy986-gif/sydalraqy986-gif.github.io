@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>رمز الأناقة - عزيزي الزبون</title>
+  <title>ركن الأناقة - عزيزي الزبون</title>
   <style>
     :root {
       --bg-top: #e0f2fe;
@@ -33,11 +33,11 @@
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #ffffff;
-      padding: 14px 16px;
+      padding: 16px 20px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       box-shadow: 0 4px 16px var(--shadow-primary);
       position: sticky;
       top: 0;
@@ -45,21 +45,21 @@
     }
 
     header h1 {
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       font-weight: 800;
     }
 
     .header-circles {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-shrink: 0;
     }
 
     .circle-action-btn {
-      width: 72px;
-      height: 72px;
-      padding: 5px 6px;
+      width: 78px;
+      height: 78px;
+      padding: 6px 8px;
       border-radius: 50%;
       background: #ffffff;
       color: var(--primary-dark);
@@ -68,9 +68,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       font-weight: 800;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.15);
       cursor: pointer;
       flex-shrink: 0;
@@ -79,14 +79,14 @@
     .container {
       max-width: 980px;
       margin: 0 auto;
-      padding: 12px 8px 40px;
+      padding: 18px 14px 48px;
     }
 
     .welcome-card {
       background: #ffffff;
-      border-radius: 22px;
-      padding: 16px 14px;
-      margin-bottom: 14px;
+      border-radius: 24px;
+      padding: 20px 18px;
+      margin-bottom: 18px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
       border-right: 6px solid var(--primary);
     }
@@ -95,8 +95,8 @@
       display: flex;
       flex-direction: column;
       align-items: stretch;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: 14px;
+      margin-bottom: 14px;
     }
 
     @media (min-width: 640px) {
@@ -108,28 +108,28 @@
     }
 
     .welcome-heading {
-      font-size: 1.45rem;
+      font-size: 1.55rem;
       font-weight: 900;
       color: var(--primary-dark);
-      line-height: 1.35;
-      margin-bottom: 6px;
+      line-height: 1.4;
+      margin-bottom: 8px;
     }
 
     .welcome-desc {
-      font-size: 0.94rem;
+      font-size: 0.98rem;
       font-weight: 700;
       color: #334155;
-      line-height: 1.7;
+      line-height: 1.75;
     }
 
     .customer-badge-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       background: var(--soft-bg);
-      padding: 8px 12px;
-      border-radius: 16px;
+      padding: 10px 14px;
+      border-radius: 18px;
       flex-shrink: 0;
     }
 
@@ -143,7 +143,7 @@
     }
 
     .customer-label {
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       font-weight: 900;
       color: var(--primary);
       text-align: center;
@@ -151,9 +151,9 @@
     }
 
     .shop-icon-box {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
       background: var(--soft-bg);
       border: 2px solid var(--border-soft);
       display: flex;
@@ -164,188 +164,45 @@
 
     .pi-alert-box {
       background: var(--soft-pill);
-      border-radius: 16px;
-      padding: 12px;
+      border-radius: 18px;
+      padding: 14px;
       text-align: center;
       color: var(--primary-dark);
-      font-size: 1.02rem;
+      font-size: 1.08rem;
       font-weight: 800;
-      line-height: 1.6;
-    }
-
-    .top-bar-card {
-      background: var(--soft-bg);
-      border-radius: 22px;
-      padding: 12px 10px;
-      margin-bottom: 14px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
-      border: 1px solid var(--border-soft);
-    }
-
-    .color-bar {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
-    .color-bar-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .color-bar-title {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: #334155;
-    }
-
-    .selected-color-badge {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      background: var(--soft-pill);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .color-buttons {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 7px;
-    }
-
-    @media (min-width: 600px) {
-      .color-buttons {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-      }
-    }
-
-    .color-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: 2px solid #e2e8f0;
-      background: #f8fafc;
-      color: #0f172a;
-      padding: 7px 8px;
-      border-radius: 13px;
-      font-weight: 800;
-      font-size: 0.84rem;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .color-btn.active {
-      border-color: var(--primary);
-      background: var(--soft-bg);
-      color: var(--primary-dark);
-    }
-
-    .color-dot {
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      border: 1px solid rgba(15, 23, 42, 0.18);
-      flex-shrink: 0;
-    }
-
-    .promo-ticker {
-      margin-top: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #ffffff;
-      border-radius: 15px;
-      padding: 9px 0;
-      overflow: hidden;
-      position: relative;
-      box-shadow: 0 6px 16px var(--shadow-primary);
-      direction: ltr;
-    }
-
-    .promo-ticker-track {
-      display: flex;
-      width: max-content;
-      animation: ticker-scroll 24s linear infinite;
-    }
-
-    .promo-ticker:hover .promo-ticker-track,
-    .promo-ticker:active .promo-ticker-track {
-      animation-play-state: paused;
-    }
-
-    .promo-ticker-group {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding-right: 16px;
-      direction: rtl;
-      white-space: nowrap;
-      font-weight: 800;
-      font-size: 0.85rem;
-    }
-
-    .ticker-pill {
-      background: rgba(255, 255, 255, 0.18);
-      padding: 4px 11px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    @keyframes ticker-scroll {
-      0% {
-        transform: translateX(-50%);
-      }
-      100% {
-        transform: translateX(0%);
-      }
+      line-height: 1.65;
     }
 
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       gap: 8px;
       flex-wrap: wrap;
-      padding: 0 2px;
     }
 
     .section-head h2 {
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       font-weight: 800;
     }
 
     #product-count {
-      font-size: 1.02rem;
+      font-size: 1.1rem;
       font-weight: 800;
       color: var(--primary-dark);
       background: #ffffff;
-      padding: 5px 13px;
+      padding: 6px 14px;
       border-radius: 999px;
     }
 
     .showcase-card {
       background: var(--soft-bg);
-      border-radius: 24px;
-      padding: 14px 8px 18px;
+      border-radius: 26px;
+      padding: 20px 16px 24px;
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
       border: 1px solid var(--border-soft);
-      margin-bottom: 20px;
-    }
-
-    @media (min-width: 640px) {
-      .showcase-card {
-        padding: 18px 16px 22px;
-      }
+      margin-bottom: 24px;
     }
 
     .panel-top {
@@ -353,8 +210,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      margin-bottom: 10px;
-      padding: 0 4px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
     }
 
@@ -363,8 +219,8 @@
       background: var(--primary);
       color: #ffffff;
       font-weight: 800;
-      font-size: 0.88rem;
-      padding: 5px 14px;
+      font-size: 0.9rem;
+      padding: 6px 16px;
       border-radius: 999px;
     }
 
@@ -372,8 +228,8 @@
       background: var(--soft-pill);
       color: var(--primary-dark);
       font-weight: 800;
-      font-size: 0.86rem;
-      padding: 5px 13px;
+      font-size: 0.88rem;
+      padding: 6px 14px;
       border-radius: 999px;
     }
 
@@ -381,18 +237,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .arrow-btn {
-      width: 38px;
-      height: 38px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: none;
       background: #ffffff;
       color: var(--primary-dark);
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 800;
       box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
       cursor: pointer;
@@ -406,38 +262,29 @@
 
     .media-stage {
       flex: 1;
-      max-width: 560px;
-      min-height: 330px;
-      height: auto;
+      max-width: 360px;
+      height: 260px;
       border-radius: 18px;
       background: #ffffff;
-      border: 1.5px solid var(--border-soft);
+      border: 1px solid var(--border-soft);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      padding: 8px;
+      padding: 16px;
       overflow: hidden;
       position: relative;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
       text-align: center;
-    }
-
-    @media (min-width: 640px) {
-      .media-stage {
-        min-height: 410px;
-        padding: 12px;
-      }
     }
 
     .media-stage img {
       width: 100%;
-      max-height: 390px;
-      object-fit: contain;
+      height: 100%;
+      object-fit: cover;
       display: block;
       border-radius: 12px;
-      background: #f8fafc;
     }
 
     .placeholder-art {
@@ -449,7 +296,6 @@
       color: var(--primary-dark);
       font-weight: 800;
       font-size: 0.95rem;
-      padding: 14px;
     }
 
     .placeholder-swatch {
@@ -468,18 +314,19 @@
       background: #ffffff;
       color: #0f172a;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 1.05rem;
       text-align: center;
-      padding: 10px 12px;
+      padding: 11px 16px;
       border-radius: 14px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
 
     .product-meta {
       background: #ffffff;
-      border-radius: 16px;
-      padding: 12px 14px;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -490,7 +337,7 @@
     .product-price {
       font-weight: 800;
       color: var(--primary);
-      font-size: 1.1rem;
+      font-size: 1.12rem;
     }
 
     .add-btn {
@@ -508,163 +355,89 @@
       background: var(--primary-dark);
     }
 
-    .studio-panel {
+    .color-bar {
       background: #ffffff;
-      border-radius: 22px;
-      padding: 16px 12px;
-      margin-bottom: 16px;
-      border: 2px solid var(--primary);
-      box-shadow: 0 10px 26px var(--shadow-primary);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
 
-    .studio-panel.hidden {
-      display: none;
-    }
-
-    .studio-header {
+    .color-bar-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #e2e8f0;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .studio-header h3 {
-      font-size: 1.1rem;
-      font-weight: 900;
-      color: var(--primary-dark);
-    }
-
-    .studio-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    @media (min-width: 640px) {
-      .studio-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .studio-field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
-    .studio-field label {
-      font-size: 0.86rem;
+    .color-bar-title {
+      font-size: 0.92rem;
       font-weight: 800;
       color: #334155;
     }
 
-    .studio-input,
-    .studio-select {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 12px;
-      border: 1.5px solid #cbd5e1;
-      background: #f8fafc;
-      color: #0f172a;
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .studio-preview-box {
-      margin-top: 10px;
-      background: var(--soft-bg);
-      border: 1px dashed var(--primary);
-      border-radius: 16px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      text-align: center;
-    }
-
-    .studio-preview-img {
-      max-width: 240px;
-      max-height: 180px;
-      border-radius: 12px;
-      object-fit: contain;
-      display: none;
-    }
-
-    .studio-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .studio-btn {
-      border: none;
-      border-radius: 12px;
-      padding: 9px 14px;
+    .selected-color-badge {
+      font-size: 0.82rem;
       font-weight: 800;
-      font-size: 0.86rem;
-      cursor: pointer;
-      text-decoration: none;
+      color: var(--primary-dark);
+      background: var(--soft-pill);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .color-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .color-buttons {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .color-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 7px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 8px 10px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .studio-btn.primary {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .studio-btn.secondary {
-      background: var(--soft-pill);
+    .color-btn.active {
+      border-color: var(--primary);
+      background: var(--soft-bg);
       color: var(--primary-dark);
     }
 
-    .studio-btn.danger {
-      background: #fee2e2;
-      color: #b91c1c;
-    }
-
-    .studio-code-box {
-      width: 100%;
-      min-height: 76px;
-      margin-top: 10px;
-      padding: 10px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      background: #0f172a;
-      color: #e2e8f0;
-      font-family: monospace;
-      font-size: 0.78rem;
-      direction: ltr;
-      text-align: left;
-      resize: vertical;
+    .color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.18);
+      flex-shrink: 0;
     }
 
     footer {
       background: rgba(255, 255, 255, 0.92);
       border-radius: 20px;
-      padding: 16px 14px;
+      padding: 18px 16px;
       text-align: center;
       color: #334155;
       line-height: 1.8;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-    }
-
-    .private-owner-trigger {
-      margin-top: 8px;
-      background: transparent;
-      border: none;
-      color: #94a3b8;
-      padding: 4px 8px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      cursor: pointer;
     }
 
     .modal-backdrop {
@@ -674,7 +447,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 16px;
       z-index: 50;
     }
 
@@ -687,7 +460,7 @@
       max-width: 480px;
       background: #ffffff;
       border-radius: 22px;
-      padding: 18px;
+      padding: 20px;
       box-shadow: 0 12px 32px rgba(15, 23, 42, 0.25);
       max-height: 88vh;
       overflow-y: auto;
@@ -697,13 +470,13 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid #e2e8f0;
     }
 
     .modal-header h3 {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: var(--primary-dark);
     }
@@ -722,17 +495,17 @@
     .modal-cat-list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
+      gap: 10px;
     }
 
     .modal-cat-btn {
       border: 2px solid var(--border-soft);
       background: var(--soft-bg);
       color: var(--primary-dark);
-      padding: 11px 10px;
+      padding: 12px 10px;
       border-radius: 14px;
       font-weight: 800;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       cursor: pointer;
     }
 
@@ -742,34 +515,22 @@
       align-items: center;
       gap: 10px;
       background: var(--soft-bg);
-      padding: 11px;
+      padding: 12px;
       border-radius: 14px;
-      margin-bottom: 9px;
+      margin-bottom: 10px;
     }
 
     .cart-item-title {
       font-weight: 800;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       color: #0f172a;
     }
 
     .cart-item-sub {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: var(--primary-dark);
       font-weight: 700;
-      margin-top: 3px;
-    }
-
-    .item-snap-mini-btn {
-      margin-top: 6px;
-      border: 1px solid var(--border-soft);
-      background: #ffffff;
-      color: var(--primary-dark);
-      padding: 4px 10px;
-      border-radius: 9px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
+      margin-top: 4px;
     }
 
     .qty-controls {
@@ -789,65 +550,17 @@
       cursor: pointer;
     }
 
-    .cart-snapshot-box {
-      background: var(--soft-bg);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 11px;
-      margin-bottom: 12px;
-      text-align: center;
-    }
-
-    .cart-snapshot-preview {
-      max-width: 100%;
-      max-height: 220px;
-      border-radius: 12px;
-      display: none;
-      margin: 8px auto 0;
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-    }
-
-    .cart-snap-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-      margin-top: 8px;
-    }
-
-    .snap-btn {
-      border: none;
-      border-radius: 11px;
-      padding: 8px 12px;
-      font-weight: 800;
-      font-size: 0.84rem;
-      cursor: pointer;
-      background: var(--primary);
-      color: #ffffff;
-      text-decoration: none;
-    }
-
-    .snap-btn.save {
-      background: #0f172a;
-      color: #ffffff;
-    }
-
-    .snap-btn.share {
-      background: #0284c7;
-      color: #ffffff;
-    }
-
     .cart-total-box {
       background: var(--soft-pill);
       border-radius: 14px;
-      padding: 12px 14px;
-      margin: 12px 0;
+      padding: 14px;
+      margin: 14px 0;
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-weight: 800;
       color: var(--primary-dark);
-      font-size: 1.02rem;
+      font-size: 1.05rem;
     }
 
     .wa-checkout-btn {
@@ -870,7 +583,7 @@
 
     .empty-cart {
       text-align: center;
-      padding: 22px 10px;
+      padding: 24px 10px;
       color: #475569;
       font-weight: 700;
     }
@@ -878,9 +591,9 @@
 </head>
 <body>
   <header>
-    <h1>رمز الأناقة</h1>
+    <h1>ركن الأناقة</h1>
     <div class="header-circles">
-      <button class="circle-action-btn" id="open-cats-btn" type="button" aria-label="الأقسام">
+      <button class="circle-action-btn" type="button" onclick="openCatsModal()" aria-label="الأقسام">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="3" y="3" width="7" height="7"></rect>
           <rect x="14" y="3" width="7" height="7"></rect>
@@ -890,7 +603,7 @@
         <span>الأقسام</span>
       </button>
 
-      <button class="circle-action-btn" id="open-cart-btn" type="button">
+      <button class="circle-action-btn" type="button" onclick="openCart()">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="9" cy="21" r="1"></circle>
           <circle cx="20" cy="21" r="1"></circle>
@@ -903,4 +616,128 @@
 
   <main class="container">
     <section class="welcome-card">
-      <di
+      <div class="welcome-top">
+        <div>
+          <h2 class="welcome-heading">أهلاً بك في ركن الأناقة ✨</h2>
+          <p class="welcome-desc">
+            اختر القسم لعرض منتجاته مباشرة، وحدد اللون المناسب لكل منتج ثم أضفه إلى السلة للدفع عبر عملة Pi.
+          </p>
+        </div>
+
+        <div class="customer-badge-box">
+          <div class="customer-label">عزيزي الزبون</div>
+          <div class="shop-icon-box">
+            <svg width="44" height="44" viewBox="0 0 64 64" fill="none">
+              <path d="M10 24L15 12H49L54 24" stroke="#0284c7" stroke-width="3.2" stroke-linejoin="round"/>
+              <path d="M10 24C10 29 14 32 18 32C22 32 25 29 25 24C25 29 28 32 32 32C36 32 39 29 39 24C39 29 42 32 46 32C50 32 54 29 54 24H10Z" fill="#0284c7"/>
+              <path d="M14 32V52H50V32" stroke="#0369a1" stroke-width="3.2" stroke-linejoin="round"/>
+              <rect x="26" y="40" width="12" height="12" rx="2" fill="#e0f2fe" stroke="#0369a1" stroke-width="2.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="pi-alert-box">
+        تحقيق الدفع عملة بأي تصل للمحفظه قبل التسليم
+      </div>
+    </section>
+
+    <div class="section-head" id="products-section-head">
+      <h2 id="active-section-title">جميع المنتجات</h2>
+      <span id="product-count">5 منتجات</span>
+    </div>
+
+    <section class="showcase-card" id="showcase-card">
+      <div class="panel-top">
+        <span class="badge" id="item-badge">الأكثر طلباً</span>
+        <span class="cat-tag" id="item-cat-label">ملابس رجالية</span>
+      </div>
+
+      <div class="viewer-row">
+        <button class="arrow-btn" id="right-arrow" type="button" aria-label="السابق">&lt;</button>
+        <div class="media-stage" id="media-stage"></div>
+        <button class="arrow-btn" id="left-arrow" type="button" aria-label="التالي">&gt;</button>
+      </div>
+
+      <div class="shape-caption" id="shape-caption">شكل 1 من 5: تشكيلة بدلات ومعاطف كلاسيكية</div>
+
+      <div class="product-meta">
+        <span class="product-price" id="item-price">2.5 Pi</span>
+        <button class="add-btn" id="add-current-btn" type="button">أضف للسلة</button>
+      </div>
+
+      <div class="color-bar">
+        <div class="color-bar-header">
+          <span class="color-bar-title">ألوان هذا المنتج (10 ألوان):</span>
+          <span class="selected-color-badge" id="selected-color-text">اللون: سمائي</span>
+        </div>
+        <div class="color-buttons" id="color-buttons">
+          <button class="color-btn active" type="button" data-theme="sky" data-name="سمائي">
+            <span class="color-dot" style="background:#0284c7;"></span> سمائي
+          </button>
+          <button class="color-btn" type="button" data-theme="purple" data-name="بنفسجي">
+            <span class="color-dot" style="background:#7e22ce;"></span> بنفسجي
+          </button>
+          <button class="color-btn" type="button" data-theme="pink" data-name="وردي">
+            <span class="color-dot" style="background:#db2777;"></span> وردي
+          </button>
+          <button class="color-btn" type="button" data-theme="green" data-name="أخضر">
+            <span class="color-dot" style="background:#059669;"></span> أخضر
+          </button>
+          <button class="color-btn" type="button" data-theme="gold" data-name="ذهبي">
+            <span class="color-dot" style="background:#d97706;"></span> ذهبي
+          </button>
+          <button class="color-btn" type="button" data-theme="slate" data-name="رمادي">
+            <span class="color-dot" style="background:#475569;"></span> رمادي
+          </button>
+          <button class="color-btn" type="button" data-theme="red" data-name="أحمر">
+            <span class="color-dot" style="background:#dc2626;"></span> أحمر
+          </button>
+          <button class="color-btn" type="button" data-theme="royal" data-name="أزرق ملكي">
+            <span class="color-dot" style="background:#1d4ed8;"></span> أزرق ملكي
+          </button>
+          <button class="color-btn" type="button" data-theme="teal" data-name="تركوازي">
+            <span class="color-dot" style="background:#0d9488;"></span> تركوازي
+          </button>
+          <button class="color-btn" type="button" data-theme="brown" data-name="بني">
+            <span class="color-dot" style="background:#78350f;"></span> بني
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>عزيزي الزبون — تحقيق الدفع عملة بأي تصل للمحفظه قبل التسليم</div>
+      <div>جميع الحقوق محفوظة لمتجر ركن الأناقة © 2026</div>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="cats-backdrop" onclick="handleCatsBackdropClick(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>اختر القسم</h3>
+        <button class="close-btn" type="button" onclick="closeCatsModal()">✕</button>
+      </div>
+      <div class="modal-cat-list">
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('all')">الكل</button>
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('men')">ملابس رجالية</button>
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('women')">ملابس نسائية</button>
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('kids')">ملابس أطفال</button>
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('accessories')">إكسسوارات</button>
+        <button class="modal-cat-btn" type="button" onclick="chooseCatFromModal('perfumes')">عطور</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cart-backdrop" onclick="handleBackdropClick(event)">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>سلة المشتريات</h3>
+        <button class="close-btn" type="button" onclick="closeCart()">✕</button>
+      </div>
+
+      <div id="cart-items-container"></div>
+
+      <div class="cart-total-box">
+        <span>المجموع الكلي:</span>
+        <span id="cart-total-pi">0.0 Pi</span
