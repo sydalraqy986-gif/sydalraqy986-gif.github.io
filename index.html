@@ -173,6 +173,143 @@
       line-height: 1.65;
     }
 
+    /* قسم الألوان والشريط المتحرك أعلى الصفحة تحت الرسالة الترحيبية */
+    .top-bar-card {
+      background: var(--soft-bg);
+      border-radius: 24px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border-soft);
+    }
+
+    .color-bar {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .color-bar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .color-bar-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .selected-color-badge {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--soft-pill);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .color-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .color-buttons {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .color-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: #0f172a;
+      padding: 8px 10px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .color-btn.active {
+      border-color: var(--primary);
+      background: var(--soft-bg);
+      color: var(--primary-dark);
+    }
+
+    .color-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(15, 23, 42, 0.18);
+      flex-shrink: 0;
+    }
+
+    .promo-ticker {
+      margin-top: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 10px 0;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 6px 16px var(--shadow-primary);
+      direction: ltr;
+    }
+
+    .promo-ticker-track {
+      display: flex;
+      width: max-content;
+      animation: ticker-scroll 24s linear infinite;
+    }
+
+    .promo-ticker:hover .promo-ticker-track,
+    .promo-ticker:active .promo-ticker-track {
+      animation-play-state: paused;
+    }
+
+    .promo-ticker-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-right: 16px;
+      direction: rtl;
+      white-space: nowrap;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .ticker-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 11px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    @keyframes ticker-scroll {
+      0% {
+        transform: translateX(-50%);
+      }
+      100% {
+        transform: translateX(0%);
+      }
+    }
+
     .section-head {
       display: flex;
       justify-content: space-between;
@@ -326,7 +463,6 @@
       background: #ffffff;
       border-radius: 18px;
       padding: 14px 16px;
-      margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -353,134 +489,6 @@
 
     .add-btn:hover {
       background: var(--primary-dark);
-    }
-
-    .color-bar {
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-    }
-
-    .color-bar-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .color-bar-title {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: #334155;
-    }
-
-    .selected-color-badge {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      background: var(--soft-pill);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .color-buttons {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
-    @media (min-width: 600px) {
-      .color-buttons {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-      }
-    }
-
-    .color-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      border: 2px solid #e2e8f0;
-      background: #f8fafc;
-      color: #0f172a;
-      padding: 8px 10px;
-      border-radius: 14px;
-      font-weight: 800;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .color-btn.active {
-      border-color: var(--primary);
-      background: var(--soft-bg);
-      color: var(--primary-dark);
-    }
-
-    .color-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 1px solid rgba(15, 23, 42, 0.18);
-      flex-shrink: 0;
-    }
-
-    /* الشريط المتحرك أسفل الألوان */
-    .promo-ticker {
-      margin-top: 14px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #ffffff;
-      border-radius: 16px;
-      padding: 11px 0;
-      overflow: hidden;
-      position: relative;
-      box-shadow: 0 6px 16px var(--shadow-primary);
-      direction: ltr;
-    }
-
-    .promo-ticker-track {
-      display: flex;
-      width: max-content;
-      animation: ticker-scroll 22s linear infinite;
-    }
-
-    .promo-ticker:hover .promo-ticker-track,
-    .promo-ticker:active .promo-ticker-track {
-      animation-play-state: paused;
-    }
-
-    .promo-ticker-group {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      padding-right: 28px;
-      direction: rtl;
-      white-space: nowrap;
-      font-weight: 800;
-      font-size: 0.94rem;
-    }
-
-    .ticker-pill {
-      background: rgba(255, 255, 255, 0.18);
-      padding: 4px 12px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    @keyframes ticker-scroll {
-      0% {
-        transform: translateX(-50%);
-      }
-      100% {
-        transform: translateX(0%);
-      }
     }
 
     footer {
@@ -695,30 +703,8 @@
       </div>
     </section>
 
-    <div class="section-head" id="products-section-head">
-      <h2 id="active-section-title">جميع المنتجات</h2>
-      <span id="product-count">6 منتجات</span>
-    </div>
-
-    <section class="showcase-card" id="showcase-card">
-      <div class="panel-top">
-        <span class="badge" id="item-badge">الأكثر طلباً</span>
-        <span class="cat-tag" id="item-cat-label">ملابس رجالية</span>
-      </div>
-
-      <div class="viewer-row">
-        <button class="arrow-btn" id="right-arrow" type="button" aria-label="السابق">&lt;</button>
-        <div class="media-stage" id="media-stage"></div>
-        <button class="arrow-btn" id="left-arrow" type="button" aria-label="التالي">&gt;</button>
-      </div>
-
-      <div class="shape-caption" id="shape-caption">شكل 1 من 6: تشكيلة بدلات ومعاطف كلاسيكية</div>
-
-      <div class="product-meta">
-        <span class="product-price" id="item-price">2.5 Pi</span>
-        <button class="add-btn" id="add-current-btn" type="button">أضف للسلة</button>
-      </div>
-
+    <!-- الألوان الـ 17 والشريط المتحرك مباشرة أسفل الرسالة الترحيبية -->
+    <section class="top-bar-card" aria-label="اختيار اللون والشريط المتحرك">
       <div class="color-bar">
         <div class="color-bar-header">
           <span class="color-bar-title">ألوان هذا المنتج (17 لوناً):</span>
@@ -779,7 +765,6 @@
         </div>
       </div>
 
-      <!-- الشريط المتحرك الجذاب أسفل الألوان -->
       <div class="promo-ticker" aria-label="شريط عروض ومزايا متجر رمز الأناقة">
         <div class="promo-ticker-track">
           <div class="promo-ticker-group">
@@ -795,6 +780,31 @@
             <span>⚡ طلب سريع ومباشر عبر واتساب</span>
           </div>
         </div>
+      </div>
+    </section>
+
+    <div class="section-head" id="products-section-head">
+      <h2 id="active-section-title">جميع المنتجات</h2>
+      <span id="product-count">6 منتجات</span>
+    </div>
+
+    <section class="showcase-card" id="showcase-card">
+      <div class="panel-top">
+        <span class="badge" id="item-badge">الأكثر طلباً</span>
+        <span class="cat-tag" id="item-cat-label">ملابس رجالية</span>
+      </div>
+
+      <div class="viewer-row">
+        <button class="arrow-btn" id="right-arrow" type="button" aria-label="السابق">&lt;</button>
+        <div class="media-stage" id="media-stage"></div>
+        <button class="arrow-btn" id="left-arrow" type="button" aria-label="التالي">&gt;</button>
+      </div>
+
+      <div class="shape-caption" id="shape-caption">شكل 1 من 6: تشكيلة بدلات ومعاطف كلاسيكية</div>
+
+      <div class="product-meta">
+        <span class="product-price" id="item-price">2.5 Pi</span>
+        <button class="add-btn" id="add-current-btn" type="button">أضف للسلة</button>
       </div>
     </section>
 
