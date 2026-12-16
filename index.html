@@ -30,49 +30,6 @@
       transition: background 0.25s ease;
     }
 
-    /* شريط اسم المتجر المتحرك أفقياً باللغة الإنجليزية */
-    .brand-marquee-banner {
-      width: 100%;
-      background: linear-gradient(90deg, #0f172a, #1e1b4b, #0f172a);
-      border-bottom: 2px solid #fbbf24;
-      overflow: hidden;
-      padding: 10px 0;
-      direction: ltr;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
-    }
-
-    .brand-marquee-track {
-      display: flex;
-      width: max-content;
-      animation: brand-horizontal-scroll 16s linear infinite;
-    }
-
-    .brand-marquee-banner:hover .brand-marquee-track,
-    .brand-marquee-banner:active .brand-marquee-track {
-      animation-play-state: paused;
-    }
-
-    .brand-marquee-item {
-      font-size: 1.35rem;
-      font-weight: 900;
-      letter-spacing: 3px;
-      padding: 0 36px;
-      white-space: nowrap;
-      background: linear-gradient(90deg, #facc15, #fb7185, #38bdf8, #4ade80, #c084fc, #facc15);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-transform: uppercase;
-    }
-
-    @keyframes brand-horizontal-scroll {
-      0% {
-        transform: translateX(0%);
-      }
-      100% {
-        transform: translateX(-50%);
-      }
-    }
-
     header {
       background: linear-gradient(135deg, var(--primary), var(--primary-dark));
       color: #ffffff;
@@ -944,17 +901,6 @@
     </div>
   </header>
 
-  <div class="brand-marquee-banner" aria-label="RAMZ AL-ANAQA">
-    <div class="brand-marquee-track">
-      <span class="brand-marquee-item">RAMZ AL-ANAQA</span>
-      <span class="brand-marquee-item">RAMZ AL-ANAQA</span>
-      <span class="brand-marquee-item">RAMZ AL-ANAQA</span>
-      <span class="brand-marquee-item">RAMZ AL-ANAQA</span>
-      <span class="brand-marquee-item">RAMZ AL-ANAQA</span>
-      <span class="brand-marquee-item">RAMZ AL-ANAQA</span>
-    </div>
-  </div>
-
   <main class="container">
     <section class="welcome-card">
-      <div class="welcome-top">
+      <di
