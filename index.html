@@ -215,6 +215,52 @@
       font-weight: 800;
       line-height: 1.6;
     }
+
+    .product-stage-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .side-nav-arrow {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid #bae6fd;
+      background: #ffffff;
+      color: #0369a1;
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.12);
+    }
+
+    .product-media-frame {
+      width: 190px;
+      height: 190px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 8px;
+      flex-shrink: 0;
+    }
+
+    .product-media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -289,8 +335,9 @@
     { id: 3, name: "طقم ملابس أطفال مريح", category: "ملابس أطفال", price: 18, emoji: "🧸" },
     { id: 4, name: "عطر فاخر ثابت", category: "عطور", price: 30, emoji: "🧴" },
     { id: 5, name: "مستلزمات يومية مختارة", category: "مستلزمات", price: 15, emoji: "🛍️" },
-    { id: 6, name: "إكسسوارات مميزة", category: "إكسسوارات", price: 12, emoji: "⌚" },
-    { id: 7, name: "حذاء عملي مريح", category: "أحذية", price: 28, emoji: "👟" }
+    { id: 6, name: "ساعة بايشنز فضي أبيض", category: "إكسسوارات", price: 14, emoji: "⌚", image: "./watch-baishuns-silver-white.png" },
+    { id: 7, name: "ساعة رياضية حمراء", category: "إكسسوارات", price: 12, emoji: "⌚", image: "./watch-sport-red.jpg" },
+    { id: 8, name: "حذاء رجالي عملي مريح", category: "أحذية", price: 28, emoji: "👟", image: "./shoe-men.jpg" }
   ];
 
   let selectedCategory = "الكل";
@@ -310,7 +357,14 @@
           <span id="cat-products-count" style="background:#e0f2fe;color:#0369a1;padding:4px 12px;border-radius:999px;font-weight:800;font-size:0.85rem;"></span>
         </div>
         <div id="product-showcase-box" style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:16px;padding:16px;text-align:center;">
-          <div id="prod-emoji" style="font-size:2.6rem;margin-bottom:8px;"></div>
+          <div class="product-stage-row">
+            <button type="button" id="side-prev-btn" class="side-nav-arrow" aria-label="المنتج السابق">❯</button>
+            <div class="product-media-frame">
+              <div id="prod-emoji" style="font-size:3rem;"></div>
+              <img id="prod-image" alt="" style="display:none;" />
+            </div>
+            <button type="button" id="side-next-btn" class="side-nav-arrow" aria-label="المنتج التالي">❮</button>
+          </div>
           <div id="prod-name" style="font-size:1.1rem;font-weight:900;color:#0f172a;margin-bottom:4px;"></div>
           <div id="prod-cat" style="font-size:0.85rem;font-weight:700;color:#0369a1;margin-bottom:10px;"></div>
           <div id="prod-price" style="font-size:1.05rem;font-weight:900;color:#0284c7;margin-bottom:12px;"></div>
@@ -375,10 +429,41 @@
     if (countEl) countEl.textContent = list.length + " منتج";
 
     const item = list[currentIndex] || PRODUCTS[0];
-    document.getElementById("prod-emoji").textContent = item.emoji;
+    const emojiEl = document.getElementById("prod-emoji");
+    const imgEl = document.getElementById("prod-image");
+
+    if (item.image) {
+      imgEl.src = item.image;
+      imgEl.alt = item.name;
+      imgEl.style.display = "block";
+      emojiEl.style.display = "none";
+      imgEl.onerror = function () {
+        imgEl.style.display = "none";
+        emojiEl.textContent = item.emoji || "🛍️";
+        emojiEl.style.display = "block";
+      };
+    } else {
+      imgEl.style.display = "none";
+      imgEl.removeAttribute("src");
+      emojiEl.textContent = item.emoji;
+      emojiEl.style.display = "block";
+    }
+
     document.getElementById("prod-name").textContent = item.name;
     document.getElementById("prod-cat").textContent = "القسم: " + item.category;
     document.getElementById("prod-price").textContent = "السعر: " + item.price + " Pi";
+  }
+
+  function goPrevProduct() {
+    const list = getFilteredProducts();
+    currentIndex = (currentIndex - 1 + list.length) % list.length;
+    renderShowcase();
+  }
+
+  function goNextProduct() {
+    const list = getFilteredProducts();
+    currentIndex = (currentIndex + 1) % list.length;
+    renderShowcase();
   }
 
   function updateCartBadge() {
@@ -493,17 +578,10 @@
       cartModal.style.display = "none";
     });
 
-    document.getElementById("prev-prod-btn").addEventListener("click", () => {
-      const list = getFilteredProducts();
-      currentIndex = (currentIndex - 1 + list.length) % list.length;
-      renderShowcase();
-    });
-
-    document.getElementById("next-prod-btn").addEventListener("click", () => {
-      const list = getFilteredProducts();
-      currentIndex = (currentIndex + 1) % list.length;
-      renderShowcase();
-    });
+    document.getElementById("prev-prod-btn").addEventListener("click", goPrevProduct);
+    document.getElementById("next-prod-btn").addEventListener("click", goNextProduct);
+    document.getElementById("side-prev-btn").addEventListener("click", goPrevProduct);
+    document.getElementById("side-next-btn").addEventListener("click", goNextProduct);
 
     document.getElementById("add-current-btn").addEventListener("click", () => {
       const list = getFilteredProducts();
