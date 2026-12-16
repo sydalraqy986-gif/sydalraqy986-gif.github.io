@@ -490,6 +490,144 @@
       background: var(--primary-dark);
     }
 
+    .studio-panel {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      border: 2px solid var(--primary);
+      box-shadow: 0 10px 26px var(--shadow-primary);
+    }
+
+    .studio-panel.hidden {
+      display: none;
+    }
+
+    .studio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+
+    .studio-header h3 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .studio-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .studio-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .studio-field label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .studio-input,
+    .studio-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .studio-preview-box {
+      margin-top: 12px;
+      background: var(--soft-bg);
+      border: 1px dashed var(--primary);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .studio-preview-img {
+      max-width: 220px;
+      max-height: 170px;
+      border-radius: 12px;
+      object-fit: cover;
+      display: none;
+    }
+
+    .studio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .studio-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .studio-btn.primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .studio-btn.secondary {
+      background: var(--soft-pill);
+      color: var(--primary-dark);
+    }
+
+    .studio-btn.danger {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .studio-code-box {
+      width: 100%;
+      min-height: 78px;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: monospace;
+      font-size: 0.78rem;
+      direction: ltr;
+      text-align: left;
+      resize: vertical;
+    }
+
     footer {
       background: rgba(255, 255, 255, 0.92);
       border-radius: 20px;
@@ -498,6 +636,17 @@
       color: #334155;
       line-height: 1.8;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .private-owner-trigger {
+      margin-top: 8px;
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .modal-backdrop {
@@ -593,6 +742,18 @@
       margin-top: 4px;
     }
 
+    .item-snap-mini-btn {
+      margin-top: 6px;
+      border: 1px solid var(--border-soft);
+      background: #ffffff;
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .qty-controls {
       display: flex;
       align-items: center;
@@ -608,6 +769,54 @@
       color: var(--primary-dark);
       font-weight: 800;
       cursor: pointer;
+    }
+
+    .cart-snapshot-box {
+      background: var(--soft-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .cart-snapshot-preview {
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 12px;
+      display: none;
+      margin: 8px auto 0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+
+    .cart-snap-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .snap-btn {
+      border: none;
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      background: var(--primary);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .snap-btn.save {
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .snap-btn.share {
+      background: #0284c7;
+      color: #ffffff;
     }
 
     .cart-total-box {
@@ -781,6 +990,69 @@
       </div>
     </section>
 
+    <section class="studio-panel hidden" id="owner-studio-panel" aria-label="قسم التصوير الخاص">
+      <div class="studio-header">
+        <h3>📷 كاميرا التصوير الخاصة — إضافة صور للأقسام</h3>
+        <button class="studio-btn danger" id="lock-studio-btn" type="button">إقفال الكاميرا</button>
+      </div>
+
+      <div class="studio-grid">
+        <div class="studio-field">
+          <label for="studio-cat">اختر القسم الذي ستوضع فيه الصورة</label>
+          <select class="studio-select" id="studio-cat">
+            <option value="men">ملابس رجالية</option>
+            <option value="women">ملابس نسائية</option>
+            <option value="kids">ملابس أطفال</option>
+            <option value="shoes">أحذية</option>
+            <option value="accessories">إكسسوارات</option>
+            <option value="perfumes">عطور</option>
+          </select>
+        </div>
+
+        <div class="studio-field">
+          <label for="studio-title">اسم المنتج</label>
+          <input class="studio-input" id="studio-title" type="text" placeholder="مثال: ساعة جلدية فاخرة" />
+        </div>
+
+        <div class="studio-field">
+          <label for="studio-badge">الشارة / الوصف القصير</label>
+          <input class="studio-input" id="studio-badge" type="text" value="تصوير خاص" placeholder="مثال: جديد أو حصري" />
+        </div>
+
+        <div class="studio-field">
+          <label for="studio-price">السعر بعملة Pi</label>
+          <input class="studio-input" id="studio-price" type="number" step="0.1" min="0.1" value="2.5" />
+        </div>
+
+        <div class="studio-field">
+          <label for="studio-image-file">التقط صورة بالكاميرا الآن</label>
+          <input class="studio-input" id="studio-image-file" type="file" accept="image/*" capture="environment" />
+        </div>
+
+        <div class="studio-field">
+          <label for="studio-image-name">اسم ملف الصورة في المستودع (للنشر للجميع)</label>
+          <input class="studio-input" id="studio-image-name" type="text" placeholder="مثال: watch-baishuns-silver-white.png" />
+        </div>
+      </div>
+
+      <div class="studio-preview-box">
+        <img class="studio-preview-img" id="studio-preview-img" alt="معاينة الصورة الملتقطة" />
+        <div id="studio-preview-status" style="font-size:0.86rem;font-weight:800;color:#475569;">
+          التقط صورة بالكاميرا لمعاينتها، ثم أضفها للقسم لتظهر في مكان عرض الصورة.
+        </div>
+        <a class="studio-btn secondary" id="studio-download-photo-btn" href="#" download="product-photo.jpg" style="display:none;">
+          💾 تحميل الصورة لرفعها إلى GitHub
+        </a>
+      </div>
+
+      <div class="studio-actions">
+        <button class="studio-btn primary" id="studio-add-product-btn" type="button">إضافة المنتج للقسم الآن</button>
+        <button class="studio-btn secondary" id="studio-clear-custom-btn" type="button">مسح المنتجات المضافة محلياً</button>
+      </div>
+
+      <textarea class="studio-code-box" id="studio-exported-code" readonly placeholder="سيظهر هنا سطر الكود الجاهز لنسخه داخل BASE_PRODUCTS كي يظهر لجميع الزوار..."></textarea>
+    </section>
+
     <div class="section-head" id="products-section-head">
       <h2 id="active-section-title">جميع المنتجات</h2>
       <span id="product-count">8 منتجات</span>
@@ -809,6 +1081,7 @@
     <footer>
       <div>عزيزي الزبون — تحقيق الدفع عملة بأي تصل للمحفظه قبل التسليم</div>
       <div>جميع الحقوق محفوظة لمتجر رمز الأناقة © 2026</div>
+      <button class="private-owner-trigger" id="open-studio-btn" type="button">•</button>
     </footer>
   </main>
 
@@ -839,13 +1112,26 @@
 
       <div id="cart-items-container"></div>
 
+      <div class="cart-snapshot-box" id="cart-snapshot-box">
+        <div style="font-weight:800;font-size:0.9rem;color:var(--primary-dark);">📸 لقطة المنتج المختار لإرسالها للأصدقاء</div>
+        <div id="snapshot-status" style="font-size:0.8rem;color:#475569;font-weight:700;margin-top:4px;">
+          اضغط "أخذ لقطة للمنتج" ثم احفظها أو شاركها مع أصدقائك.
+        </div>
+        <img class="cart-snapshot-preview" id="cart-snapshot-preview" alt="لقطة المنتج المختار" />
+        <div class="cart-snap-actions">
+          <button class="snap-btn" id="capture-selected-snap-btn" type="button">أخذ لقطة للمنتج</button>
+          <button class="snap-btn share" id="share-snap-btn" type="button" style="display:none;">مشاركة اللقطة للأصدقاء</button>
+          <a class="snap-btn save" id="download-snap-link" href="#" download="ramz-alanaqa-product.png" style="display:none;">حفظ اللقطة</a>
+        </div>
+      </div>
+
       <div class="cart-total-box">
         <span>المجموع الكلي:</span>
         <span id="cart-total-pi">0.0 Pi</span>
       </div>
 
       <a class="wa-checkout-btn" id="wa-checkout-link" href="#" target="_blank" rel="noopener noreferrer">
-        إرسال الطلب عبر واتساب
+        أخذ لقطة وإرسال الطلب عبر واتساب
       </a>
     </div>
   </div>
@@ -853,6 +1139,8 @@
   <script>
     (function () {
       const WHATSAPP_NUMBER = "9647700000000";
+      const OWNER_STUDIO_PIN = "1234";
+      const CUSTOM_STORAGE_KEY = "ramz_alanaqa_custom_products_v1";
 
       const CATEGORY_LABELS = {
         all: "جميع المنتجات",
@@ -862,6 +1150,15 @@
         shoes: "أحذية",
         accessories: "إكسسوارات",
         perfumes: "عطور"
+      };
+
+      const CATEGORY_ICONS = {
+        men: "👔",
+        women: "🧥",
+        kids: "🧸",
+        shoes: "👞",
+        accessories: "⌚",
+        perfumes: "🧴"
       };
 
       const THEMES = {
@@ -884,27 +1181,58 @@
         indigo:  { bgTop: "#e0e7ff", bgBot: "#c7d2fe", primary: "#4338ca", primaryDark: "#312e81", softBg: "#eef2ff", softPill: "#e0e7ff", borderSoft: "#a5b4fc", shadow: "rgba(67, 56, 202, 0.25)" }
       };
 
-      const PRODUCTS = [
+      const BASE_PRODUCTS = [
         { id: "p1", cat: "men", badge: "الأكثر طلباً", title: "تشكيلة بدلات ومعاطف كلاسيكية", pricePi: 2.5, icon: "👔", image: "" },
         { id: "p2", cat: "women", badge: "جديد", title: "معطف وجاكيت رسمي أنيق", pricePi: 3.0, icon: "🧥", image: "" },
         { id: "p3", cat: "kids", badge: "مريح للأطفال", title: "طقم ملابس أطفال قطني أنيق", pricePi: 2.0, icon: "🧸", image: "" },
         { id: "p4", cat: "shoes", badge: "أنيق ورسمي", title: "حذاء جلدي رجالي كلاسيكي", pricePi: 2.5, icon: "👞", image: "shoe-men.jpg" },
-        { id: "p5", cat: "accessories", badge: "مميز", title: "ساعة يد جلدية كلاسيكية", pricePi: 2.0, icon: "⌚", image: "watch-sport-red.jpg" },
+        { id: "p5", cat: "accessories", badge: "مميز", title: "ساعة يد جلدية كلاسيكية", pricePi: 2.0, icon: "⌚", image: "watch-sport-red,1" },
         { id: "p6", cat: "perfumes", badge: "إصدار خاص", title: "عطر عود ملكي - رمز الأناقة", pricePi: 3.5, icon: "🧴", image: "" },
-        { id: "p7", cat: "accessories", badge: "ساعة أولى", title: "ساعة رياضية أنيقة - رمز الأناقة", pricePi: 2.2, icon: "⌚", image: "watch-sport-red.jpg" },
-        { id: "p8", cat: "accessories", badge: "ساعة ثانية", title: "ساعة كلاسيكية فاخرة - رمز الأناقة", pricePi: 2.8, icon: "🕰️", image: "watch-classic.jpg" }
+        { id: "p7", cat: "accessories", badge: "ساعة أولى", title: "ساعة رياضية أنيقة - رمز الأناقة", pricePi: 2.2, icon: "⌚", image: "watch-sport-red,1" },
+        { id: "p8", cat: "accessories", badge: "ساعة ثانية", title: "ساعة كلاسيكية فاخرة - رمز الأناقة", pricePi: 2.8, icon: "🕰️", image: "watch-baishuns-silver-white.png" }
       ];
 
+      function loadCustomProducts() {
+        try {
+          const raw = localStorage.getItem(CUSTOM_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveCustomProducts(items) {
+        try {
+          localStorage.setItem(CUSTOM_STORAGE_KEY, JSON.stringify(items));
+        } catch (e) {}
+      }
+
+      let customProducts = loadCustomProducts();
       let currentCategory = "all";
       let currentIndex = 0;
       let selectedColor = { theme: "sky", name: "سمائي" };
       let cart = [];
+      let activeSnapIndex = 0;
+      let latestSnapDataUrl = "";
+      let capturedDataUrl = "";
+      let generatedFileName = "";
+
+      function getAllProducts() {
+        return BASE_PRODUCTS.concat(customProducts);
+      }
 
       function getFilteredProducts() {
-        if (currentCategory === "all") return PRODUCTS;
-        return PRODUCTS.filter(function (p) {
+        const all = getAllProducts();
+        if (currentCategory === "all") return all;
+        return all.filter(function (p) {
           return p.cat === currentCategory;
         });
+      }
+
+      function updateSectionCount() {
+        const list = getFilteredProducts();
+        document.getElementById("product-count").textContent = list.length + (list.length === 1 ? " منتج" : " منتجات");
       }
 
       function applyTheme(themeKey, colorName) {
@@ -933,10 +1261,8 @@
         currentCategory = cat;
         currentIndex = 0;
 
-        const list = getFilteredProducts();
         document.getElementById("active-section-title").textContent = CATEGORY_LABELS[cat] || "المنتجات";
-        document.getElementById("product-count").textContent = list.length + (list.length === 1 ? " منتج" : " منتجات");
-
+        updateSectionCount();
         renderShowcase();
 
         if (scrollToSection) {
@@ -976,7 +1302,7 @@
         document.getElementById("item-cat-label").textContent = CATEGORY_LABELS[item.cat] || item.cat;
         document.getElementById("shape-caption").textContent =
           `شكل ${currentIndex + 1} من ${list.length}: ${item.title}`;
-        document.getElementById("item-price").textContent = `${item.pricePi.toFixed(1)} Pi`;
+        document.getElementById("item-price").textContent = `${Number(item.pricePi).toFixed(1)} Pi`;
 
         const stage = document.getElementById("media-stage");
         if (item.image) {
@@ -1005,11 +1331,138 @@
             id: product.id,
             title: product.title,
             color: colorName,
-            pricePi: product.pricePi,
-            qty: 1
+            pricePi: Number(product.pricePi),
+            qty: 1,
+            image: product.image || "",
+            icon: product.icon || "✨"
           });
         }
         updateCartUI();
+      }
+
+      function drawSnapshotCard(cartItem, cb) {
+        const activeTheme = THEMES[selectedColor.theme] || THEMES.sky;
+        const canvas = document.createElement("canvas");
+        canvas.width = 720;
+        canvas.height = 540;
+        const ctx = canvas.getContext("2d");
+
+        const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+        grad.addColorStop(0, activeTheme.bgTop);
+        grad.addColorStop(1, activeTheme.bgBot);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(36, 36, canvas.width - 72, canvas.height - 72);
+
+        ctx.fillStyle = activeTheme.primary;
+        ctx.fillRect(36, 36, canvas.width - 72, 74);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 28px system-ui, sans-serif";
+        ctx.textAlign = "right";
+        ctx.fillText("رمز الأناقة — لقطة المنتج", canvas.width - 62, 82);
+
+        const drawDetails = function (loadedImg) {
+          if (loadedImg) {
+            ctx.drawImage(loadedImg, 64, 134, 240, 240);
+          } else {
+            ctx.fillStyle = activeTheme.primary;
+            ctx.fillRect(64, 134, 240, 240);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = "bold 88px system-ui, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText(cartItem.icon || "✨", 184, 282);
+          }
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "bold 28px system-ui, sans-serif";
+          ctx.fillText(cartItem.title.slice(0, 34), canvas.width - 64, 175);
+
+          ctx.fillStyle = activeTheme.primaryDark;
+          ctx.font = "bold 24px system-ui, sans-serif";
+          ctx.fillText("اللون: " + cartItem.color, canvas.width - 64, 225);
+          ctx.fillText("الكمية: " + cartItem.qty, canvas.width - 64, 270);
+          ctx.fillText("السعر: " + (cartItem.pricePi * cartItem.qty).toFixed(1) + " Pi", canvas.width - 64, 315);
+
+          ctx.fillStyle = "#475569";
+          ctx.font = "bold 20px system-ui, sans-serif";
+          ctx.fillText("الدفع بعملة Pi قبل التسليم", canvas.width - 64, 456);
+
+          cb(canvas.toDataURL("image/png"));
+        };
+
+        if (cartItem.image) {
+          const img = new Image();
+          img.crossOrigin = "anonymous";
+          img.onload = function () {
+            drawDetails(img);
+          };
+          img.onerror = function () {
+            drawDetails(null);
+          };
+          img.src = cartItem.image;
+        } else {
+          drawDetails(null);
+        }
+      }
+
+      function captureCartSnapshot(index) {
+        const statusEl = document.getElementById("snapshot-status");
+        const previewEl = document.getElementById("cart-snapshot-preview");
+        const saveLink = document.getElementById("download-snap-link");
+        const shareBtn = document.getElementById("share-snap-btn");
+
+        if (!cart.length) {
+          statusEl.textContent = "أضف منتجاً إلى السلة أولاً لأخذ لقطة له.";
+          previewEl.style.display = "none";
+          saveLink.style.display = "none";
+          shareBtn.style.display = "none";
+          return;
+        }
+
+        const safeIdx = typeof index === "number" && cart[index] ? index : activeSnapIndex;
+        activeSnapIndex = cart[safeIdx] ? safeIdx : 0;
+        const targetItem = cart[activeSnapIndex];
+
+        statusEl.textContent = "جاري تجهيز لقطة: " + targetItem.title + " (" + targetItem.color + ")...";
+        drawSnapshotCard(targetItem, function (dataUrl) {
+          latestSnapDataUrl = dataUrl;
+          previewEl.src = dataUrl;
+          previewEl.style.display = "block";
+          saveLink.href = dataUrl;
+          saveLink.style.display = "inline-block";
+          shareBtn.style.display = "inline-block";
+          statusEl.textContent = "تم أخذ اللقطة! شاركها مع أصدقائك أو احفظها وأرسلها في واتساب.";
+        });
+      }
+
+      async function shareSnapshotWithFriends() {
+        if (!latestSnapDataUrl || !cart[activeSnapIndex]) return;
+        const item = cart[activeSnapIndex];
+        const shareText = `${item.title} — اللون: ${item.color} — السعر: ${(item.pricePi * item.qty).toFixed(1)} Pi`;
+
+        if (navigator.share && navigator.canShare) {
+          try {
+            const res = await fetch(latestSnapDataUrl);
+            const blob = await res.blob();
+            const file = new File([blob], "ramz-alanaqa-product.png", { type: "image/png" });
+            if (navigator.canShare({ files: [file] })) {
+              await navigator.share({
+                title: "رمز الأناقة",
+                text: shareText,
+                files: [file]
+              });
+              return;
+            }
+          } catch (err) {}
+        }
+
+        const saveLink = document.getElementById("download-snap-link");
+        saveLink.click();
+        alert("تم حفظ اللقطة في جهازك؛ يمكنك الآن إرسالها مباشرة لأصدقائك في واتساب أو أي تطبيق.");
       }
 
       function changeQty(index, delta) {
@@ -1017,6 +1470,9 @@
         cart[index].qty += delta;
         if (cart[index].qty <= 0) {
           cart.splice(index, 1);
+          if (activeSnapIndex >= cart.length) {
+            activeSnapIndex = Math.max(0, cart.length - 1);
+          }
         }
         updateCartUI();
         renderCartItems();
@@ -1054,6 +1510,9 @@
         const container = document.getElementById("cart-items-container");
         if (!cart.length) {
           container.innerHTML = `<div class="empty-cart">السلة فارغة حالياً. أضف منتجاً للطلب عبر واتساب.</div>`;
+          document.getElementById("cart-snapshot-preview").style.display = "none";
+          document.getElementById("download-snap-link").style.display = "none";
+          document.getElementById("share-snap-btn").style.display = "none";
           return;
         }
 
@@ -1063,6 +1522,7 @@
               <div>
                 <div class="cart-item-title">${item.title}</div>
                 <div class="cart-item-sub">اللون: ${item.color} • ${(item.pricePi * item.qty).toFixed(1)} Pi</div>
+                <button class="item-snap-mini-btn snap-row-btn" type="button" data-idx="${idx}">لقطة هذا المنتج</button>
               </div>
               <div class="qty-controls">
                 <button class="qty-btn dec-btn" type="button" data-idx="${idx}">-</button>
@@ -1072,6 +1532,12 @@
             </div>
           `;
         }).join("");
+
+        container.querySelectorAll(".snap-row-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            captureCartSnapshot(Number(btn.dataset.idx));
+          });
+        });
 
         container.querySelectorAll(".dec-btn").forEach(function (btn) {
           btn.addEventListener("click", function () {
@@ -1089,12 +1555,133 @@
       function openCart() {
         renderCartItems();
         updateCartUI();
+        if (cart.length) {
+          captureCartSnapshot(activeSnapIndex);
+        }
         document.getElementById("cart-backdrop").classList.add("open");
       }
 
       function closeCart() {
         document.getElementById("cart-backdrop").classList.remove("open");
       }
+
+      function openOwnerStudio() {
+        const pin = prompt("أدخل الرمز السري الخاص بك:");
+        if (pin === null) return;
+        if (pin.trim() !== OWNER_STUDIO_PIN) {
+          alert("الرمز السري غير صحيح.");
+          return;
+        }
+        const panel = document.getElementById("owner-studio-panel");
+        panel.classList.remove("hidden");
+        panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      function lockOwnerStudio() {
+        document.getElementById("owner-studio-panel").classList.add("hidden");
+      }
+
+      document.getElementById("open-studio-btn").addEventListener("click", openOwnerStudio);
+      document.getElementById("lock-studio-btn").addEventListener("click", lockOwnerStudio);
+      document.getElementById("share-snap-btn").addEventListener("click", shareSnapshotWithFriends);
+
+      document.getElementById("studio-image-file").addEventListener("change", function (e) {
+        const file = e.target.files && e.target.files[0];
+        const previewImg = document.getElementById("studio-preview-img");
+        const statusEl = document.getElementById("studio-preview-status");
+        const downloadBtn = document.getElementById("studio-download-photo-btn");
+        const nameInput = document.getElementById("studio-image-name");
+
+        if (!file) {
+          capturedDataUrl = "";
+          generatedFileName = "";
+          previewImg.style.display = "none";
+          downloadBtn.style.display = "none";
+          statusEl.textContent = "التقط صورة بالكاميرا لمعاينتها، ثم أضفها للقسم لتظهر في مكان عرض الصورة.";
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          capturedDataUrl = ev.target.result || "";
+          const chosenCat = document.getElementById("studio-cat").value;
+          generatedFileName = nameInput.value.trim() || (chosenCat + "-" + Date.now() + ".jpg");
+          if (!nameInput.value.trim()) {
+            nameInput.value = generatedFileName;
+          }
+
+          previewImg.src = capturedDataUrl;
+          previewImg.style.display = "block";
+          downloadBtn.href = capturedDataUrl;
+          downloadBtn.download = generatedFileName;
+          downloadBtn.style.display = "inline-flex";
+          statusEl.textContent = "تم التقاط الصورة! يمكنك إضافتها للقسم الآن وتحميلها باسم: " + generatedFileName;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById("studio-add-product-btn").addEventListener("click", function () {
+        const cat = document.getElementById("studio-cat").value;
+        const title = document.getElementById("studio-title").value.trim();
+        const badge = document.getElementById("studio-badge").value.trim() || "تصوير خاص";
+        const priceVal = parseFloat(document.getElementById("studio-price").value);
+        const imageNameInput = document.getElementById("studio-image-name").value.trim() || generatedFileName || "product-photo.jpg";
+
+        if (!title) {
+          alert("اكتب اسم المنتج أولاً.");
+          return;
+        }
+
+        const safePrice = isNaN(priceVal) || priceVal <= 0 ? 2.5 : priceVal;
+        const finalImage = capturedDataUrl || imageNameInput || "";
+
+        const newItem = {
+          id: "custom_" + Date.now(),
+          cat: cat,
+          badge: badge,
+          title: title,
+          pricePi: safePrice,
+          icon: CATEGORY_ICONS[cat] || "✨",
+          image: finalImage
+        };
+
+        customProducts.push(newItem);
+        saveCustomProducts(customProducts);
+
+        selectCategory(cat, false);
+        const filtered = getFilteredProducts();
+        currentIndex = Math.max(0, filtered.length - 1);
+        renderShowcase();
+
+        const repoSnippet = `{ id: "${newItem.id}", cat: "${cat}", badge: "${badge}", title: "${title}", pricePi: ${safePrice.toFixed(1)}, icon: "${newItem.icon}", image: "${imageNameInput}" },`;
+        document.getElementById("studio-exported-code").value = repoSnippet;
+
+        document.getElementById("studio-title").value = "";
+        document.getElementById("studio-image-file").value = "";
+        document.getElementById("studio-image-name").value = "";
+        capturedDataUrl = "";
+        generatedFileName = "";
+        document.getElementById("studio-preview-img").style.display = "none";
+        document.getElementById("studio-download-photo-btn").style.display = "none";
+        document.getElementById("studio-preview-status").textContent =
+          "تمت إضافة الصورة والمنتج إلى قسم (" + CATEGORY_LABELS[cat] + ") في مكان العرض!";
+
+        document.getElementById("showcase-card").scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("studio-clear-custom-btn").addEventListener("click", function () {
+        if (!confirm("هل تريد مسح جميع المنتجات التي أضفتها محلياً من هذا المتصفح؟")) return;
+        customProducts = [];
+        saveCustomProducts(customProducts);
+        currentIndex = 0;
+        updateSectionCount();
+        renderShowcase();
+        document.getElementById("studio-preview-status").textContent = "تم مسح المنتجات المضافة محلياً.";
+      });
+
+      document.getElementById("capture-selected-snap-btn").addEventListener("click", function () {
+        captureCartSnapshot(activeSnapIndex);
+      });
 
       document.getElementById("open-cats-btn").addEventListener("click", openCatsModal);
       document.getElementById("close-cats-btn").addEventListener("click", closeCatsModal);
@@ -1135,9 +1722,12 @@
         if (!cart.length) {
           e.preventDefault();
           alert("أضف منتجاً واحداً على الأقل إلى السلة أولاً.");
+          return;
         }
+        captureCartSnapshot(activeSnapIndex);
       });
 
+      updateSectionCount();
       renderShowcase();
       updateCartUI();
     })();
