@@ -137,7 +137,7 @@
     .container {
       max-width: 960px;
       margin: 18px auto 0;
-      padding: 0 16px 40px;
+      padding: 0 16px 24px;
     }
 
     /* شبكة أفقية متساوية: 4 أقسام فوق و4 أقسام تحت */
@@ -264,6 +264,85 @@
     .nav-group {
       display: flex;
       gap: 10px;
+    }
+
+    /* شريط سفلي بنفسجي بطيء وأعرض مع كتابة بيضاء وإشارة ضوئية داخل الشريط */
+    .bottom-guides-banner {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(90deg, #4c1d95, #7e22ce, #581c87, #7e22ce, #4c1d95);
+      border-top: 2px solid #d8b4fe;
+      border-bottom: 2px solid #c084fc;
+      box-shadow: 0 0 22px rgba(147, 51, 234, 0.45);
+      overflow: hidden;
+      padding: 18px 0;
+      direction: ltr;
+      margin-top: 12px;
+    }
+
+    .banner-light-beacon {
+      position: absolute;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 15%, #e9d5ff 55%, rgba(216, 180, 254, 0) 75%);
+      box-shadow: 0 0 14px #ffffff, 0 0 28px #e879f9;
+      transform: translateY(-50%);
+      pointer-events: none;
+      z-index: 2;
+      animation: beacon-sweep 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes beacon-sweep {
+      0% { left: 4%; opacity: 0.75; }
+      50% { opacity: 1; }
+      100% { left: calc(96% - 22px); opacity: 0.75; }
+    }
+
+    .bottom-marquee-track {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      width: max-content;
+      animation: bottom-guide-scroll 36s linear infinite;
+    }
+
+    .bottom-guides-banner:hover .bottom-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .bottom-marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      padding: 0 48px;
+      white-space: nowrap;
+      color: #ffffff;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.45), 0 2px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .guide-light-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 10px #ffffff, 0 0 20px #f0abfc;
+      flex-shrink: 0;
+      animation: dot-pulse 1.4s ease-in-out infinite;
+    }
+
+    @keyframes dot-pulse {
+      0%, 100% { transform: scale(0.9); opacity: 0.75; }
+      50% { transform: scale(1.25); opacity: 1; }
+    }
+
+    @keyframes bottom-guide-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
     .modal-backdrop {
@@ -414,6 +493,15 @@
     </section>
   </main>
 
+  <div class="bottom-guides-banner" aria-label="إرشادات حول المنتج">
+    <span class="banner-light-beacon" aria-hidden="true"></span>
+    <div class="bottom-marquee-track" id="bottom-marquee-track">
+      <span class="bottom-marquee-item"><span class="guide-light-dot" aria-hidden="true"></span>إرشاد المنتج: تفقد صورة المنتج واسمه وسعره بعملة Pi بدقة قبل الإضافة إلى السلة</span>
+      <span class="bottom-marquee-item"><span class="guide-light-dot" aria-hidden="true"></span>إرشاد الساعات والإكسسوارات والأحذية: تأكد من اختيار النوع والمقاس المناسب لطلبك</span>
+      <span class="bottom-marquee-item"><span class="guide-light-dot" aria-hidden="true"></span>إرشاد الطلب: اكتب اسمك ورقم هاتفك الصحيح داخل السلة لتأكيد الطلب بسرعة عبر واتساب</span>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="cart-modal" aria-hidden="true">
     <div class="modal-box">
       <div class="modal-header">
@@ -436,7 +524,7 @@
 
       <div class="total-box">
         <span id="label-total">الإجمالي:</span>
-        <span id="cart-total">0 Pi</span>
+        <span id="cart-total">0.0 Pi</span>
       </div>
 
       <a id="wa-order-link" class="wa-btn" href="#" target="_blank" rel="noopener noreferrer">
@@ -477,6 +565,11 @@
           "✨ أهلاً بك عزيزي الزبون في رمز الأناقة • أناقة يومية وجودة مختارة ✨",
           "✨ تسوق بسهولة واطلب مباشرة عبر واتساب ✨"
         ],
+        bottomGuides: [
+          "إرشاد المنتج: تفقد صورة المنتج واسمه وسعره بعملة Pi بدقة قبل الإضافة إلى السلة",
+          "إرشاد الساعات والإكسسوارات والأحذية: تأكد من اختيار النوع والمقاس المناسب لطلبك",
+          "إرشاد الطلب: اكتب اسمك ورقم هاتفك الصحيح داخل السلة لتأكيد الطلب بسرعة عبر واتساب"
+        ],
         waHeader: "طلب جديد من متجر رمز الأناقة",
         waName: "الاسم",
         waPhone: "رقم الهاتف",
@@ -509,6 +602,11 @@
         marquee: [
           "✨ Welcome dear customer to Ramz Al-Anaqa • Daily Elegance & Selected Quality ✨",
           "✨ Shop easily and order directly via WhatsApp ✨"
+        ],
+        bottomGuides: [
+          "Product Tip: Check the product image, name, and Pi price carefully before adding to cart",
+          "Watches, Accessories & Shoes Tip: Make sure to confirm the right style and size for your order",
+          "Order Tip: Enter your full name and valid phone number in the cart for fast WhatsApp confirmation"
         ],
         waHeader: "New Order from Ramz Al-Anaqa Store",
         waName: "Name",
@@ -548,6 +646,7 @@
     let cart = [];
 
     const marqueeTrack = document.getElementById("marquee-track");
+    const bottomMarqueeTrack = document.getElementById("bottom-marquee-track");
     const storeTitleEl = document.getElementById("store-title");
     const storeSubtitleEl = document.getElementById("store-subtitle");
     const langToggleBtn = document.getElementById("lang-toggle-btn");
@@ -649,10 +748,13 @@
       labelTotal.textContent = t.totalLabel;
       waOrderLink.textContent = t.waBtn;
 
-      const itemsHtml = [...t.marquee, ...t.marquee]
+      marqueeTrack.innerHTML = [...t.marquee, ...t.marquee]
         .map(text => `<span class="gold-marquee-item">${text}</span>`)
         .join("");
-      marqueeTrack.innerHTML = itemsHtml;
+
+      bottomMarqueeTrack.innerHTML = [...t.bottomGuides, ...t.bottomGuides]
+        .map(text => `<span class="bottom-marquee-item"><span class="guide-light-dot" aria-hidden="true"></span>${text}</span>`)
+        .join("");
 
       renderCategories();
       renderShowcase();
