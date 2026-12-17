@@ -175,7 +175,7 @@
     .gold-marquee-track {
       display: flex;
       width: max-content;
-      animation: gold-scroll 18s linear infinite;
+      animation: gold-scroll-ltr 28s linear infinite;
     }
 
     .gold-marquee-item {
@@ -190,9 +190,9 @@
         0 0 18px rgba(245, 158, 11, 0.65);
     }
 
-    @keyframes gold-scroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    @keyframes gold-scroll-ltr {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
     }
 
     .container {
@@ -366,7 +366,7 @@
       z-index: 1;
       display: flex;
       width: max-content;
-      animation: bottom-guide-scroll 36s linear infinite;
+      animation: bottom-guide-scroll-ltr 52s linear infinite;
     }
 
     .bottom-guides-banner:hover .bottom-marquee-track {
@@ -401,19 +401,19 @@
       50% { transform: scale(1.25); opacity: 1; }
     }
 
-    @keyframes bottom-guide-scroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    @keyframes bottom-guide-scroll-ltr {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
     }
 
-    /* شريط عريض تركوازي فسفوري متغير الألوان يتحرك من اليمين إلى اليسار بدون أسعار وباللغتين */
+    /* شريط عريض تركوازي فسفوري متغير الألوان يتحرك من اليسار إلى اليمين ببطء بدون أسعار وباللغتين */
     .featured-turquoise-strip {
       width: 100%;
       padding: 20px 0;
       margin-top: 10px;
       background: linear-gradient(120deg, #00f5d4, #00bbf9, #2dd4bf, #38bdf8, #34d399, #00f5d4);
       background-size: 400% 400%;
-      animation: turquoise-color-shift 9s ease infinite;
+      animation: turquoise-color-shift 11s ease infinite;
       border-top: 2.5px solid rgba(255, 255, 255, 0.88);
       border-bottom: 2.5px solid rgba(255, 255, 255, 0.88);
       box-shadow: 0 0 24px rgba(0, 245, 212, 0.55);
@@ -442,16 +442,16 @@
       width: max-content;
       gap: 14px;
       padding-left: 14px;
-      animation: turquoise-rtl-scroll 26s linear infinite;
+      animation: turquoise-ltr-scroll 42s linear infinite;
     }
 
     .featured-turquoise-strip:hover .turquoise-marquee-track {
       animation-play-state: paused;
     }
 
-    @keyframes turquoise-rtl-scroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    @keyframes turquoise-ltr-scroll {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
     }
 
     .featured-item-card {
@@ -678,7 +678,7 @@
     </div>
   </div>
 
-  <!-- شريط تركوازي فسفوري عريض متحرك من اليمين إلى اليسار بدون أسعار وباللغتين -->
+  <!-- شريط تركوازي فسفوري عريض متحرك من اليسار إلى اليمين ببطء بدون أسعار وباللغتين -->
   <section class="featured-turquoise-strip" aria-label="الساعات المثبتة والحذاء">
     <h3 class="featured-strip-title" id="featured-strip-title">⌚ الساعات المثبتة والحذاء 👟 • Featured Watches & Shoes</h3>
     <div class="turquoise-marquee-track" id="turquoise-marquee-track"></div>
