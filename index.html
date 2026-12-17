@@ -43,6 +43,67 @@
       box-shadow: 0 6px 20px var(--shadow-primary);
     }
 
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* العلامة التجارية الجديدة برمز Pi على خلفية زرقاء داكنة */
+    .pi-brand-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #0b1930, #1e3a8a);
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.35),
+        inset 0 0 12px rgba(56, 189, 248, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pi-brand-symbol {
+      font-size: 2.3rem;
+      font-weight: 900;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1;
+      animation: pi-seven-colors 10.5s linear infinite;
+    }
+
+    @keyframes pi-seven-colors {
+      0%, 100% {
+        color: #f8fafc;
+        text-shadow: 0 0 8px #ffffff, 0 0 18px #e2e8f0, 0 0 28px #38bdf8;
+      }
+      14% {
+        color: #38bdf8;
+        text-shadow: 0 0 8px #38bdf8, 0 0 18px #0ea5e9;
+      }
+      28% {
+        color: #4ade80;
+        text-shadow: 0 0 8px #4ade80, 0 0 18px #22c55e;
+      }
+      42% {
+        color: #facc15;
+        text-shadow: 0 0 8px #facc15, 0 0 18px #eab308;
+      }
+      57% {
+        color: #fb923c;
+        text-shadow: 0 0 8px #fb923c, 0 0 18px #f97316;
+      }
+      71% {
+        color: #f472b6;
+        text-shadow: 0 0 8px #f472b6, 0 0 18px #ec4899;
+      }
+      85% {
+        color: #c084fc;
+        text-shadow: 0 0 8px #c084fc, 0 0 18px #a855f7;
+      }
+    }
+
     .brand-title h1 {
       font-size: 1.45rem;
       font-weight: 800;
@@ -442,9 +503,14 @@
 </head>
 <body>
   <header>
-    <div class="brand-title">
-      <h1 id="store-title">رمز الأناقة</h1>
-      <p id="store-subtitle">أهلاً بك عزيزي الزبون — تصفح الأقسام وأضف منتجاتك إلى السلة</p>
+    <div class="brand-group">
+      <div class="brand-title">
+        <h1 id="store-title">رمز الأناقة</h1>
+        <p id="store-subtitle">أهلاً بك عزيزي الزبون — تصفح الأقسام وأضف منتجاتك إلى السلة</p>
+      </div>
+      <div class="pi-brand-logo" aria-label="علامة Pi التجارية">
+        <span class="pi-brand-symbol">π</span>
+      </div>
     </div>
     <div class="header-actions">
       <button type="button" class="btn btn-lang" id="lang-toggle-btn">🌐 English</button>
