@@ -104,15 +104,45 @@
       }
     }
 
+    .brand-title {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      align-items: flex-start;
+    }
+
+    /* مستطيل رمز الأناقة بلون بنفسجي */
+    .title-rect-box {
+      display: inline-block;
+      background: #f3e8ff;
+      border: 2px solid #c084fc;
+      border-radius: 12px;
+      padding: 6px 14px;
+      box-shadow: 0 3px 10px rgba(88, 28, 135, 0.25);
+    }
+
     .brand-title h1 {
-      font-size: 1.45rem;
-      font-weight: 800;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: #6b21a8;
+      line-height: 1.2;
+    }
+
+    /* مستطيل الترحيب بلون نص أزرق نيلي */
+    .subtitle-rect-box {
+      display: inline-block;
+      background: #e0e7ff;
+      border: 1.5px solid #818cf8;
+      border-radius: 11px;
+      padding: 6px 12px;
+      box-shadow: 0 3px 10px rgba(30, 58, 138, 0.2);
     }
 
     .brand-title p {
-      font-size: 0.9rem;
-      opacity: 0.92;
-      margin-top: 2px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      line-height: 1.35;
     }
 
     .header-actions {
@@ -615,8 +645,12 @@
   <header>
     <div class="brand-group">
       <div class="brand-title">
-        <h1 id="store-title">رمز الأناقة</h1>
-        <p id="store-subtitle">أهلاً بك عزيزي الزبون — تصفح الأقسام وأضف منتجاتك إلى السلة</p>
+        <div class="title-rect-box">
+          <h1 id="store-title">رمز الأناقة</h1>
+        </div>
+        <div class="subtitle-rect-box">
+          <p id="store-subtitle">أهلاً بك عزيزي الزبون — تصفح الأقسام وأضف منتجاتك إلى السلة</p>
+        </div>
       </div>
       <div class="pi-brand-logo" aria-label="علامة Pi التجارية">
         <span class="pi-brand-symbol">π</span>
@@ -758,7 +792,8 @@
         waPhone: "رقم الهاتف",
         waProducts: "المنتجات",
         waTotal: "الإجمالي",
-        notSpecified: "غير محدد"
+        notSpecified: "غير محدد",
+        receiptTitle: "إيصال طلب — رمز الأناقة"
       },
       en: {
         dir: "ltr",
@@ -797,7 +832,8 @@
         waPhone: "Phone",
         waProducts: "Items",
         waTotal: "Total",
-        notSpecified: "Not specified"
+        notSpecified: "Not specified",
+        receiptTitle: "Order Snapshot — Ramz Al-Anaqa"
       }
     };
 
@@ -1084,6 +1120,69 @@
       updateCartUI();
     }
 
+    function saveOrderSnapshotImage() {
+      try {
+        const t = I18N[currentLang];
+        const name = customerNameInput.value.trim() || t.notSpecified;
+        const phone = customerPhoneInput.value.trim() || t.notSpecified;
+
+        const rows = cart.map((entry, idx) => {
+          const product = PRODUCTS.find(p => p.id === entry.id);
+          if (!product) return null;
+          const lineTotal = product.price * entry.qty;
+          return `${idx + 1}. ${getProductName(product)} — ${entry.qty} × ${formatPi(product.price)} = ${formatPi(lineTotal)}`;
+        }).filter(Boolean);
+
+        let total = 0;
+        cart.forEach(entry => {
+          const product = PRODUCTS.find(p => p.id === entry.id);
+          if (product) total += product.price * entry.qty;
+        });
+
+        const canvas = document.createElement("canvas");
+        const width = 760;
+        const height = 250 + rows.length * 42;
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        ctx.fillStyle = "#f0f9ff";
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.fillStyle = "#0369a1";
+        ctx.fillRect(0, 0, width, 74);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 26px sans-serif";
+        ctx.textAlign = currentLang === "ar" ? "right" : "left";
+        ctx.fillText(t.receiptTitle + " (π)", currentLang === "ar" ? width - 28 : 28, 46);
+
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "bold 20px sans-serif";
+        ctx.fillText(`${t.waName}: ${name}   |   ${t.waPhone}: ${phone}`, currentLang === "ar" ? width - 28 : 28, 114);
+
+        ctx.font = "19px sans-serif";
+        rows.forEach((line, i) => {
+          ctx.fillText(line, currentLang === "ar" ? width - 28 : 28, 162 + i * 42);
+        });
+
+        const totalY = 175 + rows.length * 42;
+        ctx.fillStyle = "#6b21a8";
+        ctx.font = "bold 23px sans-serif";
+        ctx.fillText(`${t.waTotal} ${formatPi(total)}`, currentLang === "ar" ? width - 28 : 28, totalY);
+
+        const dataUrl = canvas.toDataURL("image/png");
+        const downloadLink = document.createElement("a");
+        downloadLink.href = dataUrl;
+        downloadLink.download = `ramz-alanaqa-order-${Date.now()}.png`;
+        document.body.appendChild(downloadLink);
+        downloadLink.click();
+        document.body.removeChild(downloadLink);
+      } catch (_) {}
+    }
+
     function updateWhatsAppLink() {
       const t = I18N[currentLang];
       const name = customerNameInput.value.trim() || t.notSpecified;
@@ -1209,7 +1308,9 @@
     waOrderLink.addEventListener("click", (e) => {
       if (!cart.length) {
         e.preventDefault();
+        return;
       }
+      saveOrderSnapshotImage();
     });
 
     loadSavedState();
