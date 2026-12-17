@@ -45,15 +45,25 @@
 
     .brand-group {
       display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+      max-width: 100%;
+    }
+
+    /* الصف العلوي: مستطيل رمز الأناقة وعلامة Pi بجانبه مباشرة */
+    .title-pi-row {
+      display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
+      max-width: 100%;
     }
 
     /* العلامة التجارية الجديدة برمز Pi على خلفية زرقاء داكنة */
     .pi-brand-logo {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
       background: linear-gradient(145deg, #0b1930, #1e3a8a);
       border: 2px solid rgba(255, 255, 255, 0.28);
       box-shadow:
@@ -66,7 +76,7 @@
     }
 
     .pi-brand-symbol {
-      font-size: 2.3rem;
+      font-size: 1.9rem;
       font-weight: 900;
       font-family: Georgia, "Times New Roman", serif;
       line-height: 1;
@@ -104,45 +114,82 @@
       }
     }
 
-    .brand-title {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      align-items: flex-start;
-    }
-
-    /* مستطيل رمز الأناقة بلون بنفسجي */
+    /* مستطيل رمز الأناقة بلون بنفسجي مع حركة هادئة من اليسار إلى اليمين */
     .title-rect-box {
-      display: inline-block;
+      width: 215px;
+      max-width: 100%;
       background: #f3e8ff;
       border: 2px solid #c084fc;
       border-radius: 12px;
-      padding: 6px 14px;
+      padding: 6px 10px;
       box-shadow: 0 3px 10px rgba(88, 28, 135, 0.25);
+      overflow: hidden;
+      direction: ltr;
     }
 
-    .brand-title h1 {
-      font-size: 1.4rem;
+    .title-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: box-title-scroll-ltr 14s linear infinite;
+    }
+
+    .title-rect-box:hover .title-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .title-rect-box h1,
+    .store-title-item {
+      font-size: 1.35rem;
       font-weight: 900;
       color: #6b21a8;
       line-height: 1.2;
+      white-space: nowrap;
+      padding: 0 18px;
+      direction: rtl;
     }
 
-    /* مستطيل الترحيب بلون نص أزرق نيلي */
+    @keyframes box-title-scroll-ltr {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    /* مستطيل الترحيب بلون نص أزرق نيلي مع حركة هادئة من اليسار إلى اليمين */
     .subtitle-rect-box {
-      display: inline-block;
+      width: 275px;
+      max-width: 100%;
       background: #e0e7ff;
       border: 1.5px solid #818cf8;
       border-radius: 11px;
-      padding: 6px 12px;
+      padding: 6px 10px;
       box-shadow: 0 3px 10px rgba(30, 58, 138, 0.2);
+      overflow: hidden;
+      direction: ltr;
     }
 
-    .brand-title p {
+    .subtitle-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: box-subtitle-scroll-ltr 22s linear infinite;
+    }
+
+    .subtitle-rect-box:hover .subtitle-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .subtitle-rect-box p,
+    .store-subtitle-item {
       font-size: 0.88rem;
       font-weight: 700;
       color: #1e3a8a;
       line-height: 1.35;
+      white-space: nowrap;
+      padding: 0 22px;
+      direction: rtl;
+    }
+
+    @keyframes box-subtitle-scroll-ltr {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
     }
 
     .header-actions {
@@ -644,16 +691,22 @@
 <body>
   <header>
     <div class="brand-group">
-      <div class="brand-title">
-        <div class="title-rect-box">
-          <h1 id="store-title">رمز الأناقة</h1>
+      <div class="title-pi-row">
+        <div class="title-rect-box" aria-label="رمز الأناقة">
+          <div class="title-marquee-track" id="title-marquee-track">
+            <h1 class="store-title-item">رمز الأناقة</h1>
+            <h1 class="store-title-item">رمز الأناقة</h1>
+          </div>
         </div>
-        <div class="subtitle-rect-box">
-          <p id="store-subtitle">أهلاً بك عزيزي الزبون — تصفح الأقسام وأضف منتجاتك إلى السلة</p>
+        <div class="pi-brand-logo" aria-label="علامة Pi التجارية">
+          <span class="pi-brand-symbol">π</span>
         </div>
       </div>
-      <div class="pi-brand-logo" aria-label="علامة Pi التجارية">
-        <span class="pi-brand-symbol">π</span>
+      <div class="subtitle-rect-box" aria-label="رسالة الترحيب">
+        <div class="subtitle-marquee-track" id="subtitle-marquee-track">
+          <p class="store-subtitle-item">أهلاً بك عزيزي الزبون — تصفح الأقسام وأضف منتجاتك إلى السلة</p>
+          <p class="store-subtitle-item">أهلاً بك عزيزي الزبون — تصفح الأقسام وأضف منتجاتك إلى السلة</p>
+        </div>
       </div>
     </div>
     <div class="header-actions">
@@ -871,8 +924,8 @@
     const bottomMarqueeTrack = document.getElementById("bottom-marquee-track");
     const featuredStripTitleEl = document.getElementById("featured-strip-title");
     const turquoiseMarqueeTrackEl = document.getElementById("turquoise-marquee-track");
-    const storeTitleEl = document.getElementById("store-title");
-    const storeSubtitleEl = document.getElementById("store-subtitle");
+    const titleMarqueeTrackEl = document.getElementById("title-marquee-track");
+    const subtitleMarqueeTrackEl = document.getElementById("subtitle-marquee-track");
     const langToggleBtn = document.getElementById("lang-toggle-btn");
     const cartBtnLabel = document.getElementById("cart-btn-label");
 
@@ -1013,8 +1066,14 @@
       document.documentElement.dir = t.dir;
       document.title = t.pageTitle;
 
-      storeTitleEl.textContent = t.storeTitle;
-      storeSubtitleEl.textContent = t.storeSubtitle;
+      titleMarqueeTrackEl.innerHTML =
+        `<h1 class="store-title-item">${t.storeTitle}</h1>` +
+        `<h1 class="store-title-item">${t.storeTitle}</h1>`;
+
+      subtitleMarqueeTrackEl.innerHTML =
+        `<p class="store-subtitle-item">${t.storeSubtitle}</p>` +
+        `<p class="store-subtitle-item">${t.storeSubtitle}</p>`;
+
       langToggleBtn.textContent = t.langBtn;
       cartBtnLabel.textContent = t.cartLabel;
 
