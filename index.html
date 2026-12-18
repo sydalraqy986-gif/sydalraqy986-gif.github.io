@@ -378,6 +378,7 @@
       const text = encodeURIComponent(
         `طلب جديد من رمز الأناقة:\n${lines}\nالإجمالي: ${total} π\nالاسم: ${name}\nالهاتف: ${phone}`
       );
+
       e.currentTarget.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
     };
 
