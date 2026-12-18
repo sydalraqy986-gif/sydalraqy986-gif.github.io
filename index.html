@@ -686,10 +686,28 @@
       color: var(--text-muted);
       padding: 18px 0;
     }
-  </style>
+ </style>
 </head>
 <body>
-  <header>
+ <div class="top-calendar-bar" id="top-calendar-bar" aria-label="التقويم الهجري والميلادي">
+  <div class="cal-dates-group">
+    <span id="cal-gregorian-text">ميلادي: --</span>
+    <span id="cal-hijri-text">هجري: --</span>
+  </div>
+  <div class="cal-controls-group">
+    <button type="button" class="cal-mode-btn active" data-cal-mode="both">هجري + ميلادي</button>
+    <button type="button" class="cal-mode-btn" data-cal-mode="hijri">هجري</button>
+    <button type="button" class="cal-mode-btn" data-cal-mode="gregorian">ميلادي</button>
+    <div class="cal-swatches" aria-label="ألوان التقويم">
+      <button type="button" class="cal-swatch" data-cal-color="#0f172a" style="background:#0f172a"></button>
+      <button type="button" class="cal-swatch" data-cal-color="#0369a1" style="background:#0369a1"></button>
+      <button type="button" class="cal-swatch" data-cal-color="#6b21a8" style="background:#6b21a8"></button>
+      <button type="button" class="cal-swatch" data-cal-color="#0f766e" style="background:#0f766e"></button>
+      <input type="color" id="cal-color-picker" class="cal-color-picker" value="#0f172a" />
+    </div>
+  </div>
+</div>
+ <header>
     <div class="brand-group">
       <div class="title-pi-row">
         <div class="title-rect-box" aria-label="رمز الأناقة">
@@ -1112,6 +1130,8 @@
     renderCategories();
     renderProduct();
     renderCart();
-  </script>
+  
+</script>
 </body>
 </html>
+
