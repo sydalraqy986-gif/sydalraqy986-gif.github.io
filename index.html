@@ -16,8 +16,6 @@
       --text-main: #0f172a;
       --text-muted: #475569;
       --shadow-primary: rgba(2, 132, 199, 0.22);
-      --cal-bg: #0f172a;
-      --cal-text: #f8fafc;
     }
 
     * {
@@ -31,79 +29,6 @@
       min-height: 100vh;
       background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bot) 100%);
       color: var(--text-main);
-    }
-
-    /* شريط التقويم الهجري والميلادي في أعلى المتجر */
-    .top-calendar-bar {
-      background: var(--cal-bg);
-      color: var(--cal-text);
-      padding: 8px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px 12px;
-      border-bottom: 1.5px solid rgba(255, 255, 255, 0.2);
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .cal-dates-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 14px;
-      font-size: 0.86rem;
-      font-weight: 800;
-    }
-
-    .cal-controls-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .cal-mode-btn {
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.14);
-      color: inherit;
-      border-radius: 8px;
-      padding: 4px 10px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .cal-mode-btn.active {
-      background: #ffffff;
-      color: #0f172a;
-      border-color: #ffffff;
-    }
-
-    .cal-swatches {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin-inline-start: 4px;
-    }
-
-    .cal-swatch {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .cal-color-picker {
-      width: 26px;
-      height: 22px;
-      padding: 0;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      border-radius: 6px;
-      background: transparent;
-      cursor: pointer;
     }
 
     header {
@@ -764,27 +689,6 @@
   </style>
 </head>
 <body>
-  <!-- التقويم الهجري والميلادي في أعلى المتجر -->
-  <div class="top-calendar-bar" id="top-calendar-bar" aria-label="التقويم الهجري والميلادي">
-    <div class="cal-dates-group">
-      <span id="cal-gregorian-text">ميلادي: --</span>
-      <span id="cal-hijri-text">هجري: --</span>
-    </div>
-    <div class="cal-controls-group">
-      <button type="button" class="cal-mode-btn active" data-cal-mode="both">هجري + ميلادي</button>
-      <button type="button" class="cal-mode-btn" data-cal-mode="hijri">هجري</button>
-      <button type="button" class="cal-mode-btn" data-cal-mode="gregorian">ميلادي</button>
-      <div class="cal-swatches" aria-label="ألوان التقويم">
-        <button type="button" class="cal-swatch" data-cal-color="#0f172a" style="background:#0f172a" title="داكن"></button>
-        <button type="button" class="cal-swatch" data-cal-color="#0369a1" style="background:#0369a1" title="أزرق"></button>
-        <button type="button" class="cal-swatch" data-cal-color="#6b21a8" style="background:#6b21a8" title="بنفسجي"></button>
-        <button type="button" class="cal-swatch" data-cal-color="#0f766e" style="background:#0f766e" title="زمردي"></button>
-        <button type="button" class="cal-swatch" data-cal-color="#b45309" style="background:#b45309" title="ذهبي"></button>
-        <input type="color" id="cal-color-picker" class="cal-color-picker" value="#0f172a" title="اختر لون التقويم" />
-      </div>
-    </div>
-  </div>
-
   <header>
     <div class="brand-group">
       <div class="title-pi-row">
@@ -799,3 +703,66 @@
         </div>
       </div>
       <div class="subtitle-rect-box" aria-label="رسالة الترحيب">
+        <div class="subtitle-marquee-track" id="subtitle-marquee-track">
+          <p class="store-subtitle-item">أهلاً بك عزيزي الزبون — تصفح الأقسام وأضف منتجاتك إلى السلة</p>
+          <p class="store-subtitle-item">أهلاً بك عزيزي الزبون — تصفح الأقسام وأضف منتجاتك إلى السلة</p>
+        </div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-lang" id="lang-toggle-btn">🌐 English</button>
+      <button type="button" class="btn btn-light" id="open-cart-btn">
+        <span id="cart-btn-label">السلة</span> (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <div class="gold-welcome-banner" aria-hidden="true">
+    <div class="gold-marquee-track" id="marquee-track">
+      <span class="gold-marquee-item">✨ أهلاً بك عزيزي الزبون في رمز الأناقة • أناقة يومية وجودة مختارة ✨</span>
+      <span class="gold-marquee-item">✨ تسوق بسهولة واطلب مباشرة عبر واتساب ✨</span>
+      <span class="gold-marquee-item">✨ أهلاً بك عزيزي الزبون في رمز الأناقة • أناقة يومية وجودة مختارة ✨</span>
+      <span class="gold-marquee-item">✨ تسوق بسهولة واطلب مباشرة عبر واتساب ✨</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <nav class="categories-bar" id="categories-bar"></nav>
+
+    <section class="showcase-card">
+      <div class="showcase-top">
+        <span id="active-cat-title">القسم: الكل</span>
+        <span id="cat-products-count">0 منتج</span>
+      </div>
+
+      <div class="product-stage">
+        <div class="media-box">
+          <img id="prod-image" alt="" />
+          <span id="prod-emoji">🛍️</span>
+        </div>
+        <span class="prod-category" id="prod-category"></span>
+        <h2 class="prod-name" id="prod-name"></h2>
+        <div class="prod-price" id="prod-price"></div>
+        <button type="button" class="btn btn-primary" id="add-to-cart-btn">إضافة إلى السلة</button>
+      </div>
+
+      <div class="nav-controls">
+        <div class="nav-group">
+          <button type="button" class="btn btn-light" id="prev-btn">السابق</button>
+          <button type="button" class="btn btn-light" id="next-btn">التالي</button>
+        </div>
+        <span id="prod-position" style="color: var(--text-muted); font-size: 0.9rem;"></span>
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-guides-banner" aria-label="إرشادات حول المنتج">
+    <span class="banner-light-beacon" aria-hidden="true"></span>
+    <div class="bottom-marquee-track" id="bottom-marquee-track">
+      <span class="bottom-marquee-item"><span class="guide-light-dot" aria-hidden="true"></span>إرشاد المنتج: تفقد صورة المنتج واسمه وسعره بعملة Pi بدقة قبل الإضافة إلى السلة</span>
+      <span class="bottom-marquee-item"><span class="guide-light-dot" aria-hidden="true"></span>إرشاد الساعات والإكسسوارات والأحذية: تأكد من اختيار النوع والمقاس المناسب لطلبك</span>
+      <span class="bottom-marquee-item"><span class="guide-light-dot" aria-hidden="true"></span>إرشاد الطلب: اكتب اسمك ورقم هاتفك الصحيح داخل السلة لتأكيد الطلب بسرعة عبر واتساب</span>
+    </div>
+  </div>
+
+  <!-- شريط تركوازي فسفوري عريض متحرك من
