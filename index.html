@@ -765,4 +765,353 @@
     </div>
   </div>
 
-  <!-- شريط تركوازي فسفوري عريض متحرك من
+  <!--   <!-- شريط تركوازي فسفوري عريض متحرك من اليسار إلى اليمين -->
+  <section class="featured-turquoise-strip" aria-label="مختارات مميزة">
+    <h2 class="featured-strip-title" id="featured-strip-title">Featured Picks — مختارات مميزة</h2>
+    <div class="turquoise-marquee-track" id="turquoise-marquee-track"></div>
+  </section>
+
+  <!-- نافذة السلة -->
+  <div class="modal-backdrop" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <strong id="cart-modal-title">سلة المشتريات</strong>
+        <button type="button" class="btn btn-danger" id="close-cart-btn">✕</button>
+      </div>
+
+      <div id="cart-items"></div>
+
+      <div class="total-box">
+        <span id="cart-total-label">الإجمالي</span>
+        <span id="cart-total-value">0 π</span>
+      </div>
+
+      <div class="customer-fields">
+        <div>
+          <label for="cust-name" id="cust-name-label">الاسم</label>
+          <input type="text" id="cust-name" placeholder="اكتب اسمك" />
+        </div>
+        <div>
+          <label for="cust-phone" id="cust-phone-label">رقم الهاتف</label>
+          <input type="tel" id="cust-phone" placeholder="07xxxxxxxxx" />
+        </div>
+      </div>
+
+      <a class="wa-btn" id="wa-order-btn" href="#" target="_blank" rel="noopener noreferrer">
+        إرسال الطلب عبر واتساب
+      </a>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "9647700000000"; // غيّر الرقم إلى رقمك الحقيقي مع رمز الدولة
+
+    const CATEGORIES = [
+      { id: "all", ar: "الكل", en: "All" },
+      { id: "watches", ar: "ساعات", en: "Watches" },
+      { id: "accessories", ar: "إكسسوارات", en: "Accessories" },
+      { id: "shoes", ar: "أحذية", en: "Shoes" },
+      { id: "bags", ar: "حقائب", en: "Bags" },
+      { id: "perfumes", ar: "عطور", en: "Perfumes" },
+      { id: "glasses", ar: "نظارات", en: "Glasses" },
+      { id: "clothes", ar: "ملابس", en: "Clothes" }
+    ];
+
+    const PRODUCTS = [
+      { id: 1, cat: "watches", nameAr: "ساعة كلاسيكية فاخرة", nameEn: "Classic Luxury Watch", pricePi: 12, emoji: "⌚", image: "" },
+      { id: 2, cat: "accessories", nameAr: "طقم إكسسوارات أنيق", nameEn: "Elegant Accessories Set", pricePi: 6, emoji: "💍", image: "" },
+      { id: 3, cat: "shoes", nameAr: "حذاء رياضي مريح", nameEn: "Comfort Sneakers", pricePi: 9, emoji: "👟", image: "" },
+      { id: 4, cat: "bags", nameAr: "حقيبة يد جلدية", nameEn: "Leather Handbag", pricePi: 11, emoji: "👜", image: "" },
+      { id: 5, cat: "perfumes", nameAr: "عطر شرقي مميز", nameEn: "Signature Oriental Perfume", pricePi: 8, emoji: "🧴", image: "" },
+      { id: 6, cat: "glasses", nameAr: "نظارة شمسية حديثة", nameEn: "Modern Sunglasses", pricePi: 5, emoji: "🕶️", image: "" },
+      { id: 7, cat: "clothes", nameAr: "قميص قطني عصري", nameEn: "Modern Cotton Shirt", pricePi: 7, emoji: "👔", image: "" }
+    ];
+
+    let currentLang = "ar";
+    let activeCategory = "all";
+    let currentIndex = 0;
+    let cart = [];
+
+    const categoriesBar = document.getElementById("categories-bar");
+    const activeCatTitle = document.getElementById("active-cat-title");
+    const catProductsCount = document.getElementById("cat-products-count");
+    const prodImage = document.getElementById("prod-image");
+    const prodEmoji = document.getElementById("prod-emoji");
+    const prodCategory = document.getElementById("prod-category");
+    const prodName = document.getElementById("prod-name");
+    const prodPrice = document.getElementById("prod-price");
+    const prodPosition = document.getElementById("prod-position");
+    const cartCountEl = document.getElementById("cart-count");
+    const cartModal = document.getElementById("cart-modal");
+    const cartItemsEl = document.getElementById("cart-items");
+    const cartTotalValueEl = document.getElementById("cart-total-value");
+    const waOrderBtn = document.getElementById("wa-order-btn");
+
+    function getCategoryLabel(catId) {
+      const found = CATEGORIES.find(c => c.id === catId);
+      if (!found) return catId;
+      return currentLang === "ar" ? found.ar : found.en;
+    }
+
+    function getFilteredProducts() {
+      if (activeCategory === "all") return PRODUCTS;
+      return PRODUCTS.filter(p => p.cat === activeCategory);
+    }
+
+    function applyStaticTranslations() {
+      const isAr = currentLang === "ar";
+      document.documentElement.lang = isAr ? "ar" : "en";
+      document.documentElement.dir = isAr ? "rtl" : "ltr";
+
+      document.getElementById("lang-toggle-btn").textContent = isAr ? "🌐 English" : "🌐 العربية";
+      document.getElementById("cart-btn-label").textContent = isAr ? "السلة" : "Cart";
+      document.getElementById("add-to-cart-btn").textContent = isAr ? "إضافة إلى السلة" : "Add to Cart";
+      document.getElementById("prev-btn").textContent = isAr ? "السابق" : "Previous";
+      document.getElementById("next-btn").textContent = isAr ? "التالي" : "Next";
+      document.getElementById("cart-modal-title").textContent = isAr ? "سلة المشتريات" : "Shopping Cart";
+      document.getElementById("cart-total-label").textContent = isAr ? "الإجمالي" : "Total";
+      document.getElementById("cust-name-label").textContent = isAr ? "الاسم" : "Name";
+      document.getElementById("cust-name").placeholder = isAr ? "اكتب اسمك" : "Enter your name";
+      document.getElementById("cust-phone-label").textContent = isAr ? "رقم الهاتف" : "Phone Number";
+      document.getElementById("cust-phone").placeholder = isAr ? "07xxxxxxxxx" : "07xxxxxxxxx";
+      waOrderBtn.textContent = isAr ? "إرسال الطلب عبر واتساب" : "Send Order via WhatsApp";
+    }
+
+    function renderMarquees() {
+      const titleItems = currentLang === "ar"
+        ? ["رمز الأناقة", "رمز الأناقة"]
+        : ["Ramz Al-Anaqa", "Ramz Al-Anaqa"];
+      document.getElementById("title-marquee-track").innerHTML = titleItems
+        .map(t => `<h1 class="store-title-item">${t}</h1>`)
+        .join("");
+
+      const subItems = currentLang === "ar"
+        ? [
+            "أهلاً بك عزيزي الزبون — تصفح الأقسام وأضف منتجاتك إلى السلة",
+            "أهلاً بك عزيزي الزبون — تصفح الأقسام وأضف منتجاتك إلى السلة"
+          ]
+        : [
+            "Welcome dear customer — Browse categories and add items to your cart",
+            "Welcome dear customer — Browse categories and add items to your cart"
+          ];
+      document.getElementById("subtitle-marquee-track").innerHTML = subItems
+        .map(t => `<p class="store-subtitle-item">${t}</p>`)
+        .join("");
+    }
+
+    function renderFeaturedStrip() {
+      const track = document.getElementById("turquoise-marquee-track");
+      const doubled = [...PRODUCTS, ...PRODUCTS];
+      track.innerHTML = doubled.map(p => `
+        <div class="featured-item-card" data-prod-id="${p.id}">
+          <div class="featured-item-media">
+            ${p.image
+              ? `<img src="${p.image}" alt="${p.nameAr}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline';" />`
+              : ""
+            }
+            <span class="featured-item-emoji" style="${p.image ? "" : "display:inline;"}">${p.emoji}</span>
+          </div>
+          <div class="featured-item-name-ar">${p.nameAr}</div>
+          <div class="featured-item-name-en">${p.nameEn}</div>
+        </div>
+      `).join("");
+
+      track.querySelectorAll(".featured-item-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const id = Number(card.dataset.prodId);
+          const prod = PRODUCTS.find(item => item.id === id);
+          if (!prod) return;
+          activeCategory = "all";
+          const list = getFilteredProducts();
+          currentIndex = Math.max(0, list.findIndex(item => item.id === id));
+          renderCategories();
+          renderProduct();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+      });
+    }
+
+    function renderCategories() {
+      categoriesBar.innerHTML = CATEGORIES.map(cat => `
+        <button
+          type="button"
+          class="cat-pill ${cat.id === activeCategory ? "active" : ""}"
+          data-cat="${cat.id}"
+        >
+          ${currentLang === "ar" ? cat.ar : cat.en}
+        </button>
+      `).join("");
+
+      categoriesBar.querySelectorAll(".cat-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          currentIndex = 0;
+          renderCategories();
+          renderProduct();
+        });
+      });
+    }
+
+    function renderProduct() {
+      const list = getFilteredProducts();
+      const catLabel = getCategoryLabel(activeCategory);
+      activeCatTitle.textContent = currentLang === "ar" ? `القسم: ${catLabel}` : `Category: ${catLabel}`;
+      catProductsCount.textContent = currentLang === "ar" ? `${list.length} منتج` : `${list.length} items`;
+
+      if (!list.length) {
+        prodImage.style.display = "none";
+        prodEmoji.style.display = "inline";
+        prodEmoji.textContent = "🛍️";
+        prodCategory.textContent = catLabel;
+        prodName.textContent = currentLang === "ar" ? "لا توجد منتجات في هذا القسم" : "No products in this category";
+        prodPrice.textContent = "";
+        prodPosition.textContent = "0 / 0";
+        return;
+      }
+
+      if (currentIndex >= list.length) currentIndex = 0;
+      const item = list[currentIndex];
+
+      if (item.image) {
+        prodImage.src = item.image;
+        prodImage.alt = currentLang === "ar" ? item.nameAr : item.nameEn;
+        prodImage.style.display = "block";
+        prodEmoji.style.display = "none";
+        prodImage.onerror = () => {
+          prodImage.style.display = "none";
+          prodEmoji.style.display = "inline";
+          prodEmoji.textContent = item.emoji || "🛍️";
+        };
+      } else {
+        prodImage.style.display = "none";
+        prodEmoji.style.display = "inline";
+        prodEmoji.textContent = item.emoji || "🛍️";
+      }
+
+      prodCategory.textContent = getCategoryLabel(item.cat);
+      prodName.textContent = currentLang === "ar" ? item.nameAr : item.nameEn;
+      prodPrice.textContent = `${item.pricePi} π`;
+      prodPosition.textContent = `${currentIndex + 1} / ${list.length}`;
+    }
+
+    function addToCart(product) {
+      const existing = cart.find(c => c.id === product.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      renderCart();
+    }
+
+    function updateWhatsAppLink() {
+      const name = document.getElementById("cust-name").value.trim();
+      const phone = document.getElementById("cust-phone").value.trim();
+      const total = cart.reduce((sum, item) => sum + item.pricePi * item.qty, 0);
+
+      const lines = cart.map(item => {
+        const title = currentLang === "ar" ? item.nameAr : item.nameEn;
+        return `- ${title} (${item.qty} × ${item.pricePi} π)`;
+      });
+
+      const msg = [
+        `طلب جديد من رمز الأناقة`,
+        name ? `الاسم: ${name}` : "",
+        phone ? `الهاتف: ${phone}` : "",
+        ...lines,
+        `الإجمالي: ${total} π`
+      ].filter(Boolean).join("\n");
+
+      waOrderBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderCart() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPi = cart.reduce((sum, item) => sum + item.pricePi * item.qty, 0);
+      cartCountEl.textContent = String(totalQty);
+      cartTotalValueEl.textContent = `${totalPi} π`;
+
+      if (!cart.length) {
+        cartItemsEl.innerHTML = `<div class="empty-msg">${currentLang === "ar" ? "السلة فارغة حالياً" : "Your cart is empty"}</div>`;
+        updateWhatsAppLink();
+        return;
+      }
+
+      cartItemsEl.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <strong>${currentLang === "ar" ? item.nameAr : item.nameEn}</strong>
+            <div style="font-size:0.85rem;color:#475569;">${item.qty} × ${item.pricePi} π</div>
+          </div>
+          <button type="button" class="btn btn-danger" data-remove-id="${item.id}">
+            ${currentLang === "ar" ? "حذف" : "Remove"}
+          </button>
+        </div>
+      `).join("");
+
+      cartItemsEl.querySelectorAll("[data-remove-id]").forEach(btn => {
+        btn.addEventListener("click", () => removeFromCart(Number(btn.dataset.removeId)));
+      });
+
+      updateWhatsAppLink();
+    }
+
+    document.getElementById("prev-btn").addEventListener("click", () => {
+      const list = getFilteredProducts();
+      if (!list.length) return;
+      currentIndex = (currentIndex - 1 + list.length) % list.length;
+      renderProduct();
+    });
+
+    document.getElementById("next-btn").addEventListener("click", () => {
+      const list = getFilteredProducts();
+      if (!list.length) return;
+      currentIndex = (currentIndex + 1) % list.length;
+      renderProduct();
+    });
+
+    document.getElementById("add-to-cart-btn").addEventListener("click", () => {
+      const list = getFilteredProducts();
+      if (!list.length) return;
+      addToCart(list[currentIndex]);
+    });
+
+    document.getElementById("lang-toggle-btn").addEventListener("click", () => {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      applyStaticTranslations();
+      renderMarquees();
+      renderCategories();
+      renderProduct();
+      renderCart();
+    });
+
+    document.getElementById("open-cart-btn").addEventListener("click", () => {
+      renderCart();
+      cartModal.classList.add("open");
+    });
+
+    document.getElementById("close-cart-btn").addEventListener("click", () => {
+      cartModal.classList.remove("open");
+    });
+
+    cartModal.addEventListener("click", e => {
+      if (e.target === cartModal) cartModal.classList.remove("open");
+    });
+
+    document.getElementById("cust-name").addEventListener("input", updateWhatsAppLink);
+    document.getElementById("cust-phone").addEventListener("input", updateWhatsAppLink);
+
+    applyStaticTranslations();
+    renderMarquees();
+    renderFeaturedStrip();
+    renderCategories();
+    renderProduct();
+    renderCart();
+  </script>
+</body>
+</html>
