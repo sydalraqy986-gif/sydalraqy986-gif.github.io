@@ -1129,7 +1129,77 @@
     renderFeaturedStrip();
     renderCategories();
     renderProduct();
-    renderCart();
+    renderCart();(function () {
+  const bar = document.getElementById("top-calendar-bar");
+  const gEl = document.getElementById("cal-gregorian-text");
+  const hEl = document.getElementById("cal-hijri-text");
+  const picker = document.getElementById("cal-color-picker");
+  if (!bar || !gEl || !hEl) return;
+
+  let mode = localStorage.getItem("ramz_cal_mode") || "both";
+  let color = localStorage.getItem("ramz_cal_color") || "#0f172a";
+
+  function getDates() {
+    const now = new Date();
+    const gregorian = new Intl.DateTimeFormat("ar-IQ-u-ca-gregory", {
+      weekday: "long", year: "numeric", month: "long", day: "numeric"
+    }).format(now);
+    let hijri = "";
+    try {
+      hijri = new Intl.DateTimeFormat("ar-SA-u-ca-islamic-umalqura", {
+        year: "numeric", month: "long", day: "numeric"
+      }).format(now);
+    } catch (_) {
+      hijri = "غير متاح";
+    }
+    return { gregorian, hijri };
+  }
+
+  function applyColor(hex) {
+    color = hex;
+    localStorage.setItem("ramz_cal_color", hex);
+    bar.style.background = hex;
+    const c = hex.replace("#", "");
+    const r = parseInt(c.slice(0, 2), 16) || 0;
+    const g = parseInt(c.slice(2, 4), 16) || 0;
+    const b = parseInt(c.slice(4, 6), 16) || 0;
+    const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+    bar.style.color = lum > 0.62 ? "#0f172a" : "#f8fafc";
+    if (picker) picker.value = hex;
+  }
+
+  function applyMode(next) {
+    mode = next;
+    localStorage.setItem("ramz_cal_mode", mode);
+    gEl.style.display = mode === "hijri" ? "none" : "inline";
+    hEl.style.display = mode === "gregorian" ? "none" : "inline";
+    bar.querySelectorAll(".cal-mode-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.calMode === mode);
+    });
+  }
+
+  const d = getDates();
+  gEl.textContent = "ميلادي: " + d.gregorian;
+  hEl.textContent = "هجري: " + d.hijri;
+  applyColor(color);
+  applyMode(mode);
+
+  bar.querySelectorAll(".cal-mode-btn").forEach((b) =>
+    b.addEventListener("click", () => applyMode(b.dataset.calMode))
+  );
+  bar.querySelectorAll(".cal-swatch").forEach((b) =>
+    b.addEventListener("click", () => applyColor(b.dataset.calColor))
+  );
+  if (picker) picker.addEventListener("input", (e) => applyColor(e.target.value));
+
+  window.getSelectedCalendarText = function () {
+    const cur = getDates();
+    if (mode === "hijri") return "التاريخ الهجري: " + cur.hijri;
+    if (mode === "gregorian") return "التاريخ الميلادي: " + cur.gregorian;
+    return "التاريخ الميلادي: " + cur.gregorian + "\nالتاريخ الهجري: " + cur.hijri;
+  };
+})();
+
   
 </script>
 </body>
